@@ -6,7 +6,7 @@ const LABEL := {
 	"rest":"歇一会", "chat":"聊聊天", "lunch":"吃午饭", "leave":"走出公司",
 	"return":"回家", "dinner":"吃晚饭", "play":"玩游戏", "sleep":"睡觉", "next":"新的一天",
 	"park":"公园里", "snack":"买饭团", "soap":"买香皂", "plant":"摆绿植", "scarf":"戴围巾", "lamp":"摆台灯",
-	"event":"今日小事"
+	"event":"今日小事", "greet":"打招呼"
 }
 
 func header() -> void:
@@ -152,7 +152,7 @@ func pause_menu() -> void:
 		text_at("09:00 前到公司，完成三项工作后下班。",Vector2(640,214),19)
 		text_at("往西走有服装店、小吃店和花店。",Vector2(640,262),19)
 		text_at("路口有红绿灯，红灯时汽车会停下。",Vector2(640,310),19)
-		text_at("进度可以随时保存，下次打开会继续。",Vector2(640,358),19)
+		text_at("靠近路人可以打招呼，天气按天数变化。",Vector2(640,358),19)
 		cta(Rect2(402,410,210,64),"重新开始","confirm","",true)
 		cta(Rect2(636,410,242,64),"继续游戏","pause","E")
 		cta(Rect2(402,492,476,68),"保存并退出","quit")

@@ -3,6 +3,7 @@ extends SceneTree
 ## With a display add -- --capture to inspect the layered frames in docs.
 const Road = preload("res://scripts/traffic.gd")
 const Outfits = preload("res://scripts/outfit_regions.gd")
+const LifeScript = preload("res://scripts/life.gd")
 var game
 var failed := 0
 var capture := false
@@ -57,8 +58,38 @@ func roads() -> void:
 				if p.distance_to(dest)<1: break
 			expect(p.distance_to(dest)<1,"route "+str(dest)+" stopped at "+str(p)+" start "+str(phase))
 
+func old_save() -> void:
+	var cfg := ConfigFile.new()
+	cfg.set_value("game", "day", 3)
+	cfg.set_value("game", "minutes", 500)
+	cfg.set_value("game", "coins", 40)
+	cfg.set_value("game", "morning_coins", 40)
+	cfg.set_value("game", "needs", [10, 20, 30, 40, 50])
+	cfg.set_value("game", "place", "street")
+	cfg.set_value("game", "flags", {"coffee": true})
+	cfg.set_value("game", "work", 1)
+	cfg.set_value("game", "position", Vector2(100, 334))
+	cfg.set_value("game", "distance", 12.0)
+	cfg.set_value("game", "panel", "")
+	cfg.set_value("game", "muted", false)
+	cfg.set_value("game", "rank", 1)
+	cfg.set_value("game", "xp", 2)
+	cfg.set_value("game", "scarf", false)
+	cfg.set_value("game", "plant", true)
+	cfg.set_value("game", "lamp", false)
+	cfg.set_value("game", "coat", true)
+	cfg.set_value("game", "hat", false)
+	var path := "user://continuity_old.cfg"
+	expect(cfg.save(path) == OK, "write old save")
+	var born = LifeScript.new()
+	born.load_game(path)
+	expect(born.coins == 40 and born.place == "street" and born.coat and not born.hat and born.rank == 1 and born.plant, "old save fields")
+	expect(born.greet_note == "" and not born.flags.has("greet"), "new street fields stay unset")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+
 func run() -> void:
 	capture = "--capture" in OS.get_cmdline_user_args()
+	old_save()
 	roads()
 	game = load("res://main.tscn").instantiate()
 	game.testing = true

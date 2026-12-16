@@ -50,6 +50,7 @@ const CLIPS := {
 	"coffee": ["coffee", 20, 1.7],
 	"bread": ["bread", 20, 1.7],
 	"chat": ["chat", 20, 1.4],
+	"greet": ["chat", 20, 1.4],
 	"play": ["play", 28, 2.3],
 	"rest": ["rest", 20, 1.55],
 	"sleep": ["flop", 20, 1.75],
@@ -326,16 +327,90 @@ func draw_vehicles_and_people() -> void:
 			draw_texture_rect(tex("town/cab_up"),Rect2(center-Traffic.UP_SIZE/2,Traffic.UP_SIZE),false)
 		elif item.has("kind"):
 			var feet := Vector2(item.x-camera_x,item.y)
-			shadow(feet,70,16,0.35)
 			var step := sin(float(item.phase))
+			if int(item.get("pet", 2)) < 2:
+				draw_pet(feet + Vector2(-float(item.dir) * 36.0, 8.0), int(item.pet), float(item.phase))
+			shadow(feet,70,16,0.35)
 			image_at("town/pal%d" % item.kind,feet-Vector2(0,3*absf(step)),
 				123 if item.y<400 else 139,0.91,Traffic.mirror_walker(item.dir),0.047*step)
 		else:
 			var wheel := Vector2(item.x-camera_x,item.y)
 			shadow(wheel-Vector2(0,6),276,49,0.55)
 			draw_set_transform(wheel,0,Vector2(item.dir,1))
-			draw_texture_rect(tex("town/cab_side"),Rect2(Vector2(-140,-137),Traffic.SIDE_SIZE),false)
+			draw_side_vehicle(int(item.get("style", 0)))
 			draw_set_transform(Vector2.ZERO)
+
+func draw_side_vehicle(style: int) -> void:
+	if style == 0:
+		draw_texture_rect(tex("town/cab_side"), Rect2(Vector2(-140, -137), Traffic.SIDE_SIZE), false)
+		return
+	var body := Color("6f8fbf") if style == 1 else Color("e07a4c")
+	var glass := Color("d7eef8")
+	disk(Vector2(-78, -8), 16, Color("2b3036"))
+	disk(Vector2(78, -8), 16, Color("2b3036"))
+	disk(Vector2(-78, -8), 7, Color("d5dde4"), Color("2b3036"), 1.4)
+	disk(Vector2(78, -8), 7, Color("d5dde4"), Color("2b3036"), 1.4)
+	if style == 1:
+		box(Rect2(-128, -86, 246, 70), 12, body, INK, 2)
+		box(Rect2(-18, -112, 108, 32), 8, Color("e8eef2"), INK, 2)
+		box(Rect2(-6, -104, 36, 18), 3, glass, INK, 1.4)
+		box(Rect2(38, -104, 36, 18), 3, glass, INK, 1.4)
+	else:
+		box(Rect2(-136, -124, 272, 110), 14, body, INK, 2)
+		for i in 4:
+			box(Rect2(-112 + i * 58, -108, 42, 26), 4, glass, INK, 1.4)
+		box(Rect2(108, -78, 22, 52), 4, Color("f3e2c4"), INK, 1.4)
+
+func draw_pet(at: Vector2, kind: int, phase: float) -> void:
+	var bob := 2.2 * absf(sin(phase - 0.7))
+	var p := at + Vector2(0, -bob)
+	var fur := Color("e7b15a") if kind == 0 else Color("f7f4ee")
+	shadow(p, 34, 9, 0.28)
+	disk(p + Vector2(0, -9), 10, fur)
+	disk(p + Vector2(9, -16), 6.5, fur)
+	if kind == 0:
+		disk(p + Vector2(5, -21), 3.2, Color("c4843a"))
+		disk(p + Vector2(13, -21), 3.2, Color("c4843a"))
+		stroke([p + Vector2(-12, -8), p + Vector2(-18, -14)], fur, 3)
+	else:
+		polygon([p + Vector2(5, -24), p + Vector2(8, -16), p + Vector2(3, -16)], fur)
+		polygon([p + Vector2(13, -24), p + Vector2(16, -16), p + Vector2(11, -16)], fur)
+		stroke([p + Vector2(-10, -10), p + Vector2(-16, -8), p + Vector2(-12, -4)], fur, 2.4)
+	disk(p + Vector2(11, -16), 1.3, INK, INK, 1)
+
+func paint_sky() -> void:
+	var kind := posmod(life.day, 4)
+	if kind == 0:
+		return
+	if kind == 1:
+		draw_rect(SCREEN, Color(0.72, 0.8, 0.9, 0.1))
+		for i in 5:
+			var x := fmod(elapsed * 16.0 + i * 280.0, 1500.0) - 90.0
+			draw_circle(Vector2(x, 78 + (i % 3) * 16), 26, Color(1, 1, 1, 0.28), true, -1, true)
+			draw_circle(Vector2(x + 22, 86 + (i % 3) * 16), 18, Color(1, 1, 1, 0.22), true, -1, true)
+	elif kind == 2:
+		draw_rect(SCREEN, Color(0.45, 0.55, 0.68, 0.16))
+		for i in 42:
+			var x := fmod(i * 97.0 + elapsed * 460.0, 1360.0) - 20.0
+			var y := fmod(i * 53.0 + elapsed * 520.0, 760.0) - 20.0
+			draw_line(Vector2(x, y), Vector2(x - 7, y + 16), Color(0.82, 0.9, 0.98, 0.55), 1.6, true)
+	else:
+		draw_rect(SCREEN, Color(0.86, 0.91, 0.96, 0.18))
+		for i in 36:
+			var x := fmod(i * 113.0 + elapsed * 36.0, 1360.0) - 20.0
+			var y := fmod(i * 71.0 + elapsed * 48.0, 760.0) - 20.0
+			draw_circle(Vector2(x, y), 2.4, Color(1, 1, 1, 0.85), true, -1, true)
+
+func offer_greet() -> void:
+	if life.flags.has("greet"):
+		return
+	var npc: Dictionary = traffic.nearest_walker(life.position)
+	if npc.is_empty():
+		return
+	var sx: float = float(npc.x) - camera_x
+	if sx < 70 or sx > 1210:
+		return
+	chip(Vector2(sx, npc.y - 108), "greet", "打招呼", "social")
 
 func signal_lamp(world_x: float, world_y: float, vertical: bool) -> void:
 	var p := Vector2(world_x - camera_x, world_y)
@@ -381,6 +456,7 @@ func street() -> void:
 		for origin in [0.0, -2560.0]:
 			for x in [207,611,1096,1470,1873,2364]:
 				draw_texture_rect(shade_tex, Rect2(x + origin - camera_x - 125, 60, 250, 290), false, Color("ffb34157"))
+	paint_sky()
 	if timer > 0 or paused or life.panel != "": return
 	facade(Life.CAFES[0], "shop0", "餐厅", "food")
 	facade(Life.CAFES[1], "shop1", "咖啡馆", "cup")
@@ -405,8 +481,12 @@ func street() -> void:
 		var target_pos := destination - Vector2(camera_x, 0)
 		draw_arc(target_pos, 16 + 2 * sin(elapsed * 8), 0, TAU, 28, Color("fff9e3"), 3, true)
 		draw_circle(target_pos, 5, GOLD, true, -1, true)
+	offer_greet()
 	if note_time <= 0:
-		var msg := "沿人行道走，过马路请走斑马线。点公园可自动前往"
+		var sky_name: String = ["晴天", "多云", "小雨", "小雪"][posmod(life.day, 4)]
+		var msg := sky_name + "。沿人行道走，过马路请走斑马线。"
+		if not life.flags.has("greet"):
+			msg += "靠近路人可以打招呼。"
 		if has_route: msg = "正在前往目的地，按方向键可接管"
 		strip(msg)
 

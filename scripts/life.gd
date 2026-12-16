@@ -31,6 +31,7 @@ var lamp := false
 var coat := false
 var hat := false
 var venue := 1
+var greet_note := ""
 
 func clock() -> String:
 	return "%02d:%02d" % [minutes / 60, minutes % 60]
@@ -229,12 +230,15 @@ func act(id: String) -> String:
 			var pick := day % 3
 			change(0, 10, EVENT_DELTA[pick])
 			return EVENT_TEXT[pick]
+		"greet":
+			change(0, 8, [-1, -2, 0, 14, 6])
+			return greet_note if greet_note != "" else "路人跟你点了点头。"
 	return ""
 
 func execute(id: String) -> String:
 	if id in ["bread", "coffee", "team", "bonus", "jianbing", "milktea"]:
 		panel = ""
-	if id in ["wash", "breakfast", "chat", "snooze", "lunch", "play", "dinner", "team", "bonus", "coffee", "bread", "snack", "soap", "event", "jianbing", "milktea", "bouquet"]:
+	if id in ["wash", "breakfast", "chat", "snooze", "lunch", "play", "dinner", "team", "bonus", "coffee", "bread", "snack", "soap", "event", "jianbing", "milktea", "bouquet", "greet"]:
 		flags[id] = true
 	return act(id)
 

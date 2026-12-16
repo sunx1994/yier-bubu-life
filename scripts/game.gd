@@ -3,7 +3,7 @@ extends "res://scripts/hud.gd"
 const Sounds = preload("res://scripts/sounds.gd")
 const LENGTHS := {"wash":1.9}
 const PRICES := {"coffee":12,"bread":8,"snack":6,"soap":5,"plant":18,"lamp":15,"scarf":16,"coat":22,"hat":14,"jianbing":7,"milktea":9,"bouquet":10}
-const HELD := ["wash","lunch","work","dinner","play","breakfast","snooze","rest","chat","sleep","park","snack","soap","plant","scarf","lamp"]
+const HELD := ["wash","lunch","work","dinner","play","breakfast","snooze","rest","chat","sleep","park","snack","soap","plant","scarf","lamp","greet"]
 var audio := Sounds.new()
 var testing := false
 var pending := ""
@@ -336,6 +336,20 @@ func interact(id: String) -> void:
 	if id == "west":
 		route(CLOTH.x, 400, "")
 		return
+	if id == "greet":
+		if life.flags.has("greet"):
+			message("今天已经打过招呼了。")
+			play_cue("no")
+			return
+		var npc: Dictionary = traffic.nearest_walker(life.position)
+		if npc.is_empty():
+			message("路人走远了。")
+			play_cue("no")
+			return
+		var lines: Array = ["路人说：今天风挺舒服。", "路人说：过马路记得看灯。", "路人说：西街新开了花店。"]
+		if int(npc.get("pet", 2)) < 2:
+			lines = ["路人说：它很乖，你可以摸摸。", "路人说：宠物也喜欢在这边散步。"]
+		life.greet_note = lines[(life.day + int(npc.kind)) % lines.size()]
 	if id in ["guide","entrance"]:
 		route(life.target(),334,"return" if life.flags.has("off") else "enter")
 		return

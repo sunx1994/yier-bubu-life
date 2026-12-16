@@ -10,19 +10,31 @@ const UP_SIZE := Vector2(140,224)
 const EDGE := 2740.0
 const FOOT_ROOM := 28.0
 const HALF_CAR := SIDE_SIZE.x * 0.47 + FOOT_ROOM
+const TALK_RANGE := 86.0
 var taxi_y := 840.0
 var cars := []
 var walkers := []
 
 func _init() -> void:
-	for item in [[240,1,155],[1680,-1,135],[-590,1,160],[-1880,-1,125],[980,1,118]]:
+	# style is paint-only. Every body keeps the same wheelbase, so footprint and yielding stay shared.
+	for item in [[240,1,155,0],[1680,-1,135,1],[-590,1,160,2],[-1880,-1,125,0],[980,1,118,1]]:
 		var east: bool = item[1] > 0
 		cars.append({"x":float(item[0]), "y":395.0 if east else 455.0,
-			"dir":float(item[1]), "speed":float(item[2])})
+			"dir":float(item[1]), "speed":float(item[2]), "style":int(item[3])})
 	for i in 8:
 		walkers.append({"x":-2300.0+i*640.0, "y":321.0 if i%2==0 else 508.0,
 			"dir":1.0 if i%2==0 else -1.0, "speed":40.0+(i%3)*11.0,
-			"kind":i%3, "phase":i*0.8})
+			"kind":i%3, "phase":i*0.8, "pet":0 if i%4==0 else 1 if i%4==1 else 2})
+
+func nearest_walker(p: Vector2) -> Dictionary:
+	var best := {}
+	var best_d := TALK_RANGE
+	for npc in walkers:
+		var gap := Vector2(npc.x, npc.y).distance_to(p)
+		if gap < best_d:
+			best_d = gap
+			best = npc
+	return best
 
 static func mirror_walker(direction: float) -> bool:
 	# pal0, pal1 and pal2 all face left in their source textures.
