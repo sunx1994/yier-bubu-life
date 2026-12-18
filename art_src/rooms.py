@@ -476,26 +476,27 @@ def office():
     plant(2.391,.433,.007,1.517)
     return plate
 
-jobs=set(args) & {'bedroom','bedroom_night','office'}
-for room_name in ('bedroom','bedroom_night'):
-    if not jobs or room_name in jobs:
-        setup(room_name)
-        bedroom()
-        spot('bed', (3.15, 3.46, 1.05))
-        spot('rug', (2.35, 1.55, 0.08))
-        spot('alarm', (0.92, 1.84, 1.12))
-        spot('door', (0.12, 0.74, 1.35))
-        spot('table', (4.9, 5.25, 1.15))
-        saveimage(room_name)
+if __name__ == "__main__":
+    jobs=set(args) & {'bedroom','bedroom_night','office'}
+    for room_name in ('bedroom','bedroom_night'):
+        if not jobs or room_name in jobs:
+            setup(room_name)
+            bedroom()
+            spot('bed', (3.15, 3.46, 1.05))
+            spot('rug', (2.35, 1.55, 0.08))
+            spot('alarm', (0.92, 1.84, 1.12))
+            spot('door', (0.12, 0.74, 1.35))
+            spot('table', (4.9, 5.25, 1.15))
+            saveimage(room_name)
 
-if not jobs or 'office' in jobs:
-    setup('office')
-    desk=office()
-    spot('chair', (4.36, 2.35, 1.05))
-    spot('desk', (5.2, 1.7, 1.15))
-    saveimage('office')
-    for ob in sc.objects:
-        if ob.type=='MESH' and ob.name not in desk.objects:
-            ob.visible_camera=False
-    sc.render.film_transparent=True
-    saveimage('desk')
+    if not jobs or 'office' in jobs:
+        setup('office')
+        desk=office()
+        spot('chair', (4.36, 2.35, 1.05))
+        spot('desk', (5.2, 1.7, 1.15))
+        saveimage('office')
+        for ob in sc.objects:
+            if ob.type=='MESH' and ob.name not in desk.objects:
+                ob.visible_camera=False
+        sc.render.film_transparent=True
+        saveimage('desk')
