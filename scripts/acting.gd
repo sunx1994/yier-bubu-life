@@ -35,9 +35,12 @@ func setup(host: Node) -> void:
 func stage_work(life: Life) -> void:
 	# Preview only. No progress, wages or story transitions are written mid-shot.
 	var forecast := Life.new()
+	forecast.place = "office"
+	forecast.flags = life.flags.duplicate()
 	forecast.minutes = life.minutes
 	forecast.needs = life.needs.duplicate()
 	forecast.work = life.work
+	forecast.job = life.job_index()
 	forecast.execute("work")
 	target_time = forecast.minutes
 	target_stats = forecast.needs
@@ -84,7 +87,7 @@ func cutaway(c, seconds: float) -> bool:
 		c.box(Rect2(p-Vector2(73,41),Vector2(146,82)),39,c.CREAM,c.INK,3,4)
 		var tired: bool = c.life.needs[1]<55
 		c.icon("cup" if tired else "pc",p-Vector2(0,12),1.19)
-		c.text_at("想喝咖啡" if tired else ["回完这封…","再改一页…","检查一遍…"][c.life.work],p+Vector2(0,19),18)
+		c.text_at("想喝咖啡" if tired else Life.SHIFTS[c.life.job_index()].thought[c.life.work],p+Vector2(0,19),18)
 
 	return true
 
@@ -106,18 +109,18 @@ func bed_action(c, action: String, t: float, bed: Sprite2D, rug: Vector2, start:
 			frame = int(f)%20
 			var u := smoothstep(9.0,17.0,f)
 			p = p.lerp(rug,u)
-			lift = 49*sin(PI*u)
+			lift = 26*sin(PI*u)
 			rot *= 1.0-smoothstep(1.0,7.0,f)
-			side = lerpf(side,241,u)
+			side = lerpf(side,126,u)
 		"sleep":
 			clip = "flop"
 			frame = mini(19,int(t*20))
 			var u := smoothstep(4.0,13.0,20*t)
 			p = start.lerp(p,u)
-			lift = 68*sin(PI*u)
+			lift = 34*sin(PI*u)
 			rot *= smoothstep(7.0,13.0,20*t)
-			side = lerpf(241,side,u)
+			side = lerpf(126,side,u)
 			tint = Color(0.91,0.79,0.75)
-	var contact := clampf(rot/0.2,0,1)
-	c.shadow(p+Vector2(5,-17*contact),157+95*contact,44+24*contact,0.41-lift*0.004)
+	var contact := clampf(rot/0.075,0,1)
+	c.shadow(p+Vector2(5,-17*contact),88+57*contact,22+16*contact,0.41-lift*0.004)
 	c.bear_frame("motion/%s/%02d" % [clip,frame],p-Vector2(0,lift),side,0.9375,false,rot,tint)

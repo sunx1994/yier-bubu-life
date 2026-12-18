@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3]
 
 [ext_resource path="res://scripts/game.gd" type="Script" id="1_game"]
-[ext_resource path="res://assets/bedroom.png" type="Texture2D" id="2_home"]
+[ext_resource path="res://assets/flat/day.png" type="Texture2D" id="2_home"]
 [ext_resource path="res://assets/bear/sleep.png" type="Texture2D" id="3_bear"]
 
 [node name="BearDay" type="Node2D"]
@@ -11,24 +11,24 @@ script = ExtResource("1_game")
 
 [node name="Bedroom" type="Sprite2D" parent="BedroomLayout"]
 position = Vector2(640, 360)
-scale = Vector2(0.888889, 0.888889)
+scale = Vector2(0.71428571, 0.71428571)
 texture = ExtResource("2_home")
 
 [node name="SleepPose" type="Sprite2D" parent="BedroomLayout"]
-position = Vector2(647, 380)
-rotation = 0.2
-scale = Vector2(0.84375, 0.84375)
+position = Vector2(1033, 335)
+rotation = 0.075
+scale = Vector2(0.53, 0.53)
 texture = ExtResource("3_bear")
 offset = Vector2(0, -140)
 
 [node name="Rug" type="Marker2D" parent="BedroomLayout"]
-position = Vector2(474, 461)
+position = Vector2(924, 412)
 
 [node name="Alarm" type="Marker2D" parent="BedroomLayout"]
-position = Vector2(401, 323)
+position = Vector2(984, 176)
 
 [node name="Door" type="Marker2D" parent="BedroomLayout"]
-position = Vector2(279, 315)
+position = Vector2(576, 144)
 
 [node name="Breakfast" type="Marker2D" parent="BedroomLayout"]
-position = Vector2(874, 340)
+position = Vector2(286, 227)

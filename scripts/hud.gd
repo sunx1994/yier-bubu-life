@@ -2,10 +2,13 @@ extends "res://scripts/world.gd"
 
 const LABEL := {
 	"wake":"起床", "snooze":"再睡一会", "wash":"去洗漱", "breakfast":"吃早餐", "out":"出门上班",
-	"cafe":"进咖啡店", "enter":"坐下开工", "coffee":"喝咖啡", "bread":"吃面包", "work":"工作中",
+	"cafe":"进咖啡店", "enter":"进大楼", "lift":"乘电梯", "director":"去见老板", "meeting":"开会",
+	"assist":"帮同事", "team":"找同事", "bonus":"补做任务", "raise":"申请加薪", "coffee":"喝咖啡", "bread":"吃面包", "work":"工作中",
 	"rest":"歇一会", "chat":"聊聊天", "lunch":"吃午饭", "leave":"走出公司",
 	"return":"回家", "dinner":"吃晚饭", "play":"玩游戏", "sleep":"睡觉", "next":"新的一天",
 	"park":"公园里", "snack":"买饭团", "soap":"买香皂", "plant":"摆绿植", "scarf":"戴围巾", "lamp":"摆台灯",
+	"sofa":"添靠垫", "shelf":"放书架", "kitchen":"添调味组", "lease":"签租约", "cook":"吃煎蛋面", "visit":"请朋友来",
+	"stove":"煎鸡蛋", "fridge":"开冰箱", "prep":"备菜", "relax":"窝沙发", "read":"读书", "bath":"泡个澡",
 	"event":"今日小事", "greet":"打招呼"
 }
 
@@ -13,6 +16,8 @@ func header() -> void:
 	paper(Rect2(26,22,250,64),30)
 	icon("moon" if life.minutes>=1080 else "sun",Vector2(65,54),1.02)
 	var time_text := acting.work_clock(life.minutes,duration-timer) if animation=="work" else life.clock()
+	if animation=="train": time_text=city.clock(self)
+	if animation=="lift": time_text = Lobby.clock(self)
 	text_at(time_text,Vector2(136,54),30,INK,1,true)
 	stroke([Vector2(187,41),Vector2(187,67)],Color("d9c4ae"),2)
 	text_at("第 %d 天" % life.day,Vector2(230,53),18)
@@ -48,32 +53,44 @@ func footer() -> void:
 		if w>1:
 			box(Rect2(x+1.5,657.5,w,13),7,c)
 			if w>9: box(Rect2(x+5,659,w-8,3.5),2,Color("fff9d56b"))
-	var id: String = life.primary()
-	var caption: String = LABEL.get(id,"")
+	var id := suggested()
+	var caption := flat.caption(id,life)
+	if caption.is_empty(): caption = LABEL.get(id,"")
+	if life.place=="street" and id in store.Catalog.DOORS: caption="进"+store.Catalog.TITLES[store.Catalog.DOORS[id]]
+	if life.place=="store": caption=store.caption(self,id)
+	if life.place=="office": caption = hq.caption(self,id)
+	if life.place=="lobby": caption = "排队上楼" if life.queue_minutes() else "乘梯上楼"
+	if id.begins_with("gate"): caption="进地铁站"
+	if id in City.HIGHLIGHTS: caption=City.HIGHLIGHTS[id][1]
+	if id=="continue_route": caption="停止导航"
 	if id == "guide": caption = "往家走" if life.flags.has("off") else "去公司"
 	if id == "work": caption = life.work_name()
-	if life.panel == "cafe":
+	if life.panel=="outing":
 		paper(Rect2(1032,604,222,89),28)
-		text_at("选好了再离开",Vector2(1143,648),20)
-	elif life.panel == "mart":
+		text_at("约朋友",Vector2(1143,648),20)
+	elif life.panel in ["atlas","metro"]:
 		paper(Rect2(1032,604,222,89),28)
-		text_at("挑一件带回家",Vector2(1143,648),20)
-	elif life.panel == "snackbar":
+		text_at("选择目的地",Vector2(1143,648),20)
+	elif life.panel == "boss":
 		paper(Rect2(1032,604,222,89),28)
-		text_at("现做现卖",Vector2(1143,648),20)
-	elif life.panel == "cloth":
+		text_at("选择处理方式",Vector2(1143,648),20)
+	elif life.panel == "jobs":
 		paper(Rect2(1032,604,222,89),28)
-		text_at("可以换上身",Vector2(1143,648),20)
+		text_at("选择岗位",Vector2(1143,648),20)
 	elif timer > 0:
 		var r := Rect2(1032,604,222,89)
 		paper(r,28)
 		var task: String = life.work_name() if animation=="work" else LABEL.get(animation,"稍等一下")
+		if life.place=="store": task=store.TASK.get(animation,"稍等一下")
+		if animation=="pay" and store.crowd.is_coffee(store,self): task="制作拿铁" if timer>1.35 else "接过咖啡"
+		if animation=="train": task="乘坐地铁"
+		if animation in City.HIGHLIGHTS: task=City.HIGHLIGHTS[animation][1]
 		text_at(task,Vector2(1143,636),21)
 		box(Rect2(1058,662,170,9),5,Color("e4d7c5"))
 		box(Rect2(1058,662,170*(1-timer/maxf(duration,0.01)),9),5,TEAL)
 	else:
 		cta(Rect2(1032,604,222,88),caption,id,"E",false,26)
-	if note_time>0 and note!="" and timer<=0: strip(note)
+	if note_time>0 and note!="" and timer<=0 and life.place not in ["home","night","bed","office","lobby"]: strip(note)
 
 func dim() -> void:
 	buttons.clear()
@@ -93,42 +110,59 @@ func wash_cut() -> void:
 	box(Rect2(365,551,550*(1-timer/duration),9),5,PALETTE[2])
 
 func boss() -> void:
+	# Keep the conversation on the actual floor, with the manager and the bear in view.
+	buttons.clear()
+	paper(Rect2(153,226,672,328),30)
+	disk(Vector2(218,289),39,Color("edcc95"),INK,2)
+	draw_texture_rect_region(tex("hq/people/6"),Rect2(178,246,80,80),Rect2(64,56,112,111))
+	text_at("老板的临时任务",Vector2(277,270),25,INK,HORIZONTAL_ALIGNMENT_LEFT)
+	text_at("“%s”" % Life.SHIFTS[life.job_index()].request,Vector2(277,313),19,INK,HORIZONTAL_ALIGNMENT_LEFT)
+	stroke([Vector2(186,349),Vector2(790,349)],Color("e4d2bd"),1.3)
+	cta(Rect2(187,373,288,72),"回工位做","bonus","1",false,23)
+	cta(Rect2(501,373,288,72),"找"+Life.TEAMS[life.partner_dept()],"team","2",true,22)
+	text_at("40 分钟   奖金 +20   精力 −15",Vector2(331,487),18)
+	text_at("15 分钟   社交 +18   精力 −3",Vector2(645,487),18)
+
+func career_menu() -> void:
 	dim()
-	paper(Rect2(288,54,704,608),32)
-	var n := mini(int(elapsed*11)%18,7)
-	if dressed():
-		# The original two-shot has baked-in pyjamas. Show the manager and the
-		# player's own reaction side by side, even after loading a saved choice.
-		acting.load_work_frames()
-		var frame := 14+int(elapsed*9)%10
-		var crop := Rect2(204,0,690,612)
-		var slot := Rect2(312,79,324,288)
-		if not acting.frames.is_empty():
-			draw_texture_rect_region(acting.frames[frame],slot,crop)
-			clothes("close/%02d"%frame,slot,crop)
+	paper(Rect2(196,62,888,590),32)
+	text_at("人才市场", Vector2(242,112),30,INK,HORIZONTAL_ALIGNMENT_LEFT)
+	var tomorrow := life.work > 0 or life.flags.has("off")
+	var timing := "明天生效" if tomorrow else "今天生效"
+	text_at("转职%s，保留职级和加薪" % timing,Vector2(412,116),18,FAINT,HORIZONTAL_ALIGNMENT_LEFT)
+	cta(Rect2(948,91,92,40),"返回","cancel","",true,17)
+	for col in [["公司与岗位",243],["日薪",605],["精力消耗",716],["最早下班",824]]:
+		text_at(col[0],Vector2(col[1],176),16,FAINT,HORIZONTAL_ALIGNMENT_LEFT if col[1]==243 else HORIZONTAL_ALIGNMENT_CENTER)
+	for i in 3:
+		var y := 201+118*i
+		var current := i==life.job_index()
+		var selected := i==life.next_job()
+		var shift: Dictionary = Life.SHIFTS[i]
+		var mark: Color = CAREER_COLORS[i]
+		box(Rect2(226,y,828,106),19,Color("e8f5ed") if selected else Color("fffcf6"),TEAL if selected else Color("e5d2bc"),2)
+		box(Rect2(242,y+21,6,64),3,mark)
+		text_at(Life.JOB_NAME[i],Vector2(264,y+33),22,INK,HORIZONTAL_ALIGNMENT_LEFT)
+		box(Rect2(418,y+16,60,32),16,mark)
+		text_at(shift.role,Vector2(448,y+32),16,Color.WHITE)
+		text_at(" · ".join(shift.tasks),Vector2(264,y+72),16,FAINT,HORIZONTAL_ALIGNMENT_LEFT)
+		icon("coin",Vector2(577,y+52),0.79)
+		text_at(str(life.offer(i)),Vector2(616,y+52),22,INK,HORIZONTAL_ALIGNMENT_CENTER,true)
+		text_at("−%d" % (3*shift.energy),Vector2(716,y+52),20)
+		text_at(life.finish_time(i),Vector2(824,y+52),20,INK,HORIZONTAL_ALIGNMENT_CENTER,true)
+		if selected:
+			text_at("在职" if current else "明日入职",Vector2(964,y+52),19,TEAL)
 		else:
-			paint_bear("sit",Vector2(474,364),282)
-		draw_texture_rect_region(tex("clips/boss%02d"%n),Rect2(644,79,324,288),Rect2(450,0,444,395))
-	else:
-		clip("boss",n,Rect2(312,79,656,288))
-	text_at("老板的临时任务",Vector2(640,408),27)
-	text_at("“周报里还差一张图，下班前能补上吗？”",Vector2(640,453),20,FAINT)
-	cta(Rect2(332,502,294,74),"自己加把劲","bonus")
-	cta(Rect2(654,502,294,74),"找同事帮忙","team","",true)
-	text_at("奖金 +20    精力 −15",Vector2(479,615),18)
-	text_at("社交 +18    精力 −3",Vector2(801,615),18)
-
-func shop_menu() -> void:
-	if note_time>0 and note!="": strip(note)
-
-func mart_menu() -> void:
-	if note_time>0 and note!="": strip(note)
+			cta(Rect2(894,y+27,140,49),"继续留任" if current else "转到这里","join%d" % i,"",current,18)
+	text_at("日薪已含职级和加薪。精力按三项工作合计，临时任务另算。",Vector2(640,590),17,FAINT)
 
 func report() -> void:
 	dim()
 	paper(Rect2(367,95,546,529),36)
 	bear_frame("bear/front",Vector2(640,212),118,0.94)
 	text_at("第 %d 天结束啦  ·  %s" % [life.day, life.rank_name()],Vector2(640,249),26)
+	var job_line := life.job_name()
+	if life.next_job() != life.job_index(): job_line += "   ·   明天去"+Life.JOB_NAME[life.next_job()]
+	text_at(job_line, Vector2(640,282),18,FAINT)
 	var net: int = life.coins-life.morning_coins
 	for i in 4:
 		var y := 314+i*48
@@ -149,26 +183,51 @@ func pause_menu() -> void:
 		cta(Rect2(654,470,221,70),"重新开始","reset")
 	else:
 		text_at("打工熊的一天",Vector2(640,150),32)
-		text_at("09:00 前到公司，完成三项工作后下班。",Vector2(640,214),19)
-		text_at("往西走有服装店、小吃店和花店。",Vector2(640,262),19)
-		text_at("路口有红绿灯，红灯时汽车会停下。",Vector2(640,310),19)
-		text_at("靠近路人可以打招呼，天气按天数变化。",Vector2(640,358),19)
+		if life.place in ["office","lobby"]:
+			text_at("9 点后到楼下要多排 12 分钟，迟到扣 10 金币。",Vector2(640,214),19)
+			text_at("点同事或按 C 看同事录，聊兴趣、约午饭。",Vector2(640,262),19)
+			text_at("同事求助可以跳过，开会和见老板属于当日任务。",Vector2(640,310),19)
+			text_at("三项工作完成后，点电梯下楼。",Vector2(640,358),19)
+		elif life.place=="store":
+			text_at("点地面或用方向键走，点商品可自动走近。",Vector2(640,214),19)
+			text_at("书店可坐下翻页，买回家的书晚上还能读。",Vector2(640,262),19)
+			text_at("影院先买票、检票，再走到座位观看。",Vector2(640,310),19)
+			text_at("点出口回街上，同行的朋友会跟着你。",Vector2(640,358),19)
+		elif life.place in ["home","night","bed"]:
+			text_at("点地板走动，点家具自动走近并互动。",Vector2(640,214),19)
+			text_at("WASD 或方向键可以随时改道，E 做右下角的事。",Vector2(640,262),19)
+			text_at("做饭时依次用冰箱、砧板、灶台和餐桌。",Vector2(640,310),19)
+			text_at("早上洗漱后从玄关出门，晚上点床结束一天。",Vector2(640,358),19)
+		else:
+			text_at("09:00 前到公司，完成三项工作后下班。",Vector2(640,214),19)
+			text_at("M 开地图，B 租还电动车，每次骑行 2 金币。",Vector2(640,262),19)
+			text_at("点乘地铁去最近的站，单程 3 金币。",Vector2(640,310),19)
+			text_at("下班按 C 约朋友逛店，再按 C 道别。",Vector2(640,358),19)
 		cta(Rect2(402,410,210,64),"重新开始","confirm","",true)
 		cta(Rect2(636,410,242,64),"继续游戏","pause","E")
 		cta(Rect2(402,492,476,68),"保存并退出","quit")
 
 func draw_ui() -> void:
 	header()
+	if life.place in ["bed","home","night"]: flat.header(self)
 	footer()
 	if timer > 0:
 		buttons.clear()
 		if animation == "wash": wash_cut()
-	elif life.panel == "cafe":
-		shop_menu()
-	elif life.panel == "mart":
-		mart_menu()
+	elif life.panel in store.PANELS:
+		store.menu(self)
+	elif life.panel=="metro":
+		city.metro_menu(self)
+	elif life.panel=="atlas":
+		city.atlas(self)
+	elif life.panel=="outing":
+		city.outing_menu(self)
 	elif life.panel == "boss":
 		boss()
+	elif life.place=="office" and life.panel in Life.Colleagues.PANELS:
+		hq.social_menu(self)
+	elif life.panel == "jobs":
+		career_menu()
 	elif life.place == "report":
 		report()
 	if paused: pause_menu()

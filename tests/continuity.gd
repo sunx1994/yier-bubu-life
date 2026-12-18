@@ -87,9 +87,46 @@ func old_save() -> void:
 	expect(born.greet_note == "" and not born.flags.has("greet"), "new street fields stay unset")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 
+func careers() -> void:
+	var intern = LifeScript.new()
+	expect(intern.total_pay() == 100, "intern pay")
+	intern.flags.bonus = true
+	expect(intern.total_pay() == 120, "bonus stays 20")
+	intern.flags.late = true
+	expect(intern.total_pay() == 110, "late still costs 10")
+	var moved = LifeScript.new()
+	moved.job = 2
+	moved.rank = 1
+	moved.raised = 1
+	expect(moved.salary_base() == 115 + 15 + 8 and moved.job_name() == "北窗出版社", "raise and publisher")
+	moved.act("join0")
+	expect(moved.job == 0 and moved.salary_base() == 100 + 15 + 8, "can return to the first office")
+
+func home_life() -> void:
+	var plain = LifeScript.new()
+	plain.coins = 158
+	plain.new_day()
+	expect(plain.coins == 158 and not plain.lease, "starter home has no rent")
+	var rented = LifeScript.new()
+	rented.coins = 40
+	rented.lease = true
+	rented.new_day()
+	expect(rented.coins == 32 and rented.lease, "daily rent")
+
+func reach(id:String) -> void:
+	game.request(id)
+	for i in 100:
+		if game.room_dest.x<0: return
+		game._process(.1)
+
+func perform(id:String) -> void:
+	reach(id)
+	game._process(7.)
+
 func run() -> void:
 	capture = "--capture" in OS.get_cmdline_user_args()
 	old_save()
+	careers()
 	roads()
 	game = load("res://main.tscn").instantiate()
 	game.testing = true
@@ -116,14 +153,15 @@ func run() -> void:
 	game.interact("guide")
 	for i in 110:
 		game._process(0.1)
-		if l.place=="office": break
+		if l.place=="lobby": break
+	perform("lift")
 	expect(l.place=="office","arrived")
 	game._process(0.4)
 	await snapshot("seat")
 	game._process(1)
 	await snapshot("office-wear")
 	for n in 3:
-		game.interact("work")
+		reach("work")
 		game._process(.32)
 		await snapshot("wide%d"%n)
 		game._process(.62)
@@ -133,14 +171,16 @@ func run() -> void:
 		game._process(1.5)
 		expect(l.work==n+1 and l.hat and l.coat and l.scarf,"equipped shift "+str(n))
 		if n==0:
-			game.interact("lunch")
+			reach("lunch")
 			game._process(1)
 			await snapshot("noodles")
 			game._process(2)
+			perform("meeting")
 		if n==1:
+			perform("director")
 			await snapshot("manager")
-			game.interact("team")
-	game.interact("leave")
+			perform("team")
+	reach("leave")
 	game._process(1)
 	game._process(0.1)
 	await snapshot("return-wear")

@@ -41,10 +41,15 @@ func tex(key: String) -> Texture2D:
 			textures[key] = load(path)
 	return textures[key]
 
+var lens:=Transform2D.IDENTITY
+
+func local_frame(anchor:=Vector2.ZERO,rot:=0.,size:=Vector2.ONE) -> void:
+	draw_set_transform_matrix(lens*Transform2D(rot,size,0.,anchor))
+
 func image_at(key: String, anchor: Vector2, side: float, foot := 0.9375, flip := false, rot := 0.0, tint := Color.WHITE) -> void:
-	draw_set_transform(anchor, rot, Vector2(-1 if flip else 1, 1))
+	local_frame(anchor, rot, Vector2(-1 if flip else 1, 1))
 	draw_texture_rect(tex(key), Rect2(-side*0.5, -side*foot, side, side), false, tint)
-	draw_set_transform(Vector2.ZERO)
+	local_frame(Vector2.ZERO)
 
 func shadow(center: Vector2, w: float, h: float, opacity := 0.32) -> void:
 	draw_texture_rect(shade_tex, Rect2(center-Vector2(w,h)*0.5, Vector2(w,h)), false, Color(0.18,0.11,0.12,opacity))
@@ -90,7 +95,7 @@ func disk(center: Vector2, radius: float, col: Color, edge := INK, weight := 2.3
 	draw_circle(center,radius,edge,false,weight,true)
 
 func icon(id: String, pos: Vector2, scale_factor := 1.0, ink := INK) -> void:
-	draw_set_transform(pos, 0, Vector2.ONE*scale_factor)
+	local_frame(pos, 0, Vector2.ONE*scale_factor)
 	var o := Vector2.ZERO
 	match id:
 		"sun":
@@ -151,6 +156,12 @@ func icon(id: String, pos: Vector2, scale_factor := 1.0, ink := INK) -> void:
 			disk(o,12,Color("fff6de"),ink,2.4)
 			stroke([Vector2(0,-7),o,Vector2(5,3)],ink,2.6)
 			for x in [-1,1]: stroke([Vector2(7*x,-14),Vector2(13*x,-9)],ink,3.6)
+		"book":
+			for side in [-1,1]:
+				var pts := [o+Vector2(0,-9),Vector2(side*14,-12),Vector2(side*14,9),Vector2(0,12),Vector2(0,-9)]
+				polygon(pts,Color("9bd3be"))
+				stroke(pts,ink,2.3)
+				stroke([Vector2(side*4,-3),Vector2(side*10,-4)],ink,1.4)
 		"pc":
 			box(Rect2(-14,-12,28,20),4,Color("84c6de"),ink,2)
 			stroke([Vector2(-8,1),Vector2(-2,-6)],Color("bceaf1"),2.2)
@@ -168,7 +179,7 @@ func icon(id: String, pos: Vector2, scale_factor := 1.0, ink := INK) -> void:
 			box(Rect2(-3,4,6,9),1,ink)
 		"close":
 			for x in [-1,1]: stroke([Vector2(x*7,-7),Vector2(-x*7,7)],ink,3)
-	draw_set_transform(Vector2.ZERO)
+	local_frame(Vector2.ZERO)
 
 func hit(r: Rect2, id: String) -> bool:
 	buttons.append({"rect":r,"id":id})

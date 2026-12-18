@@ -23,6 +23,16 @@ func frames(n: int) -> void:
 		game._process(1.0/24.0)
 		cursor += 1
 
+func reach(id:String) -> void:
+	game.request(id)
+	for i in 100:
+		if game.room_dest.x<0: return
+		game._process(.1)
+
+func perform(id:String) -> void:
+	reach(id)
+	game._process(7.)
+
 func start() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.size() == 2 and args[0] == "--frames": dest = args[1]
@@ -43,10 +53,11 @@ func start() -> void:
 	game.interact("guide")
 	for i in 100:
 		game._process(0.1)
-		if game.life.place=="office": break
+		if game.life.place=="lobby": break
+	perform("lift")
 	await frames(32)
 	var previous := int(game.life.minutes)
-	game.interact("work")
+	reach("work")
 	verify(game.acting.frames.size()==24,"24 workstation poses")
 	await frames(24)
 	verify(game.displayed[1] < game.life.needs[1] and game.life.minutes==previous, "HUD previews the cost, no early commit")
@@ -58,17 +69,16 @@ func start() -> void:
 	game.interact("work")
 	await frames(57)
 	verify(game.life.work==1 and game.life.minutes==previous+155,"exactly one transaction")
-	game.interact("lunch")
-	game._process(3)
-	game.interact("work")
-	game._process(3)
-	game.interact("team")
-	game.interact("work")
-	game._process(3)
+	perform("lunch")
+	perform("meeting")
+	perform("work")
+	perform("director")
+	perform("team")
+	perform("work")
 	var salary := int(game.life.coins)
 	game.interact("work")
 	verify(game.timer == 0 and game.life.work == 3 and game.life.coins == salary,"no fourth shift or double pay")
-	game.interact("leave")
+	reach("leave")
 	verify(game.acting.frames.is_empty(), "release close-up on exit")
 	game._process(1)
 	game.interact("guide")
