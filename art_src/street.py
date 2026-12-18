@@ -481,6 +481,10 @@ sc.render.resolution_x=2560;sc.render.resolution_y=720
 sc.render.resolution_percentage=50 if preview else 100
 sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGB'
 sc.render.filepath=str(root/'assets'/('street_west.png' if west else 'street.png'))
+if '--district' in sys.argv:
+    sys.path.insert(0,str(root/'art_src'))
+    import district
+    district_name=district.build(sys.modules[__name__])
 bpy.context.view_layer.update()
 for ob in letters:ob.select_set(True)
 bpy.context.view_layer.objects.active=letters[0]
@@ -495,5 +499,6 @@ for area in bpy.context.screen.areas:
 if not preview:
     bpy.context.preferences.filepaths.save_version=0
     name='street_west.blend' if west else 'street.blend'
+    if '--district' in sys.argv:name=district_name
     bpy.ops.wm.save_as_mainfile(filepath=str(root/'art_src'/name),compress=True)
 bpy.ops.render.render(write_still=True)
