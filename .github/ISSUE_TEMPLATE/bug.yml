@@ -1,34 +1,130 @@
 name: Bug
-description: 游戏坏了、卡住、显示不对或测试失败
+description: 卡住、显示错、数值不对、存档坏了或测试失败
 title: "[Bug] "
 labels: ["bug"]
 body:
-  - type: textarea
-    id: what
+  - type: markdown
     attributes:
-      label: 发生了什么
-      placeholder: 实际结果，以及你期望的结果
+      value: |
+        请尽量按下面填。位置、复现步骤和期望结果最重要。
+        先确认是最新的 `main`。本游戏目前按 **macOS + Godot 4** 开发和测试。
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 现在错成什么样。卡住的话写卡在哪一幕、还能不能点。
+      placeholder: 例如：在松果咖啡排队时点离队，小熊卡在柜台前，方向键无效。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+      description: 按现在的玩法说明，这时应该怎样。
+      placeholder: 例如：按 E 或点离队后，小熊离开队伍，可以继续走路。
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
       label: 怎么复现
-      placeholder: 1. 打开游戏 2. 走到…… 3. 按……
+      description: 从打开游戏写到出错。能稳定复现请写「每次都会」；偶尔出现请写大概频率。
+      placeholder: |
+        1. 双击「打工熊的一天.app」或在 Godot 里按 F5
+        2. 用当天存档出门
+        3. 按 M 去咖啡馆，点拿铁再去收银台排队
+        4. 队伍还没轮到时按 E 离队
+        5. ……
+    validations:
+      required: true
+  - type: dropdown
+    id: place
+    attributes:
+      label: 出现在哪
+      multiple: true
+      options:
+        - 家里 / 厨房
+        - 街道 / 地图 / 电动车
+        - 地铁
+        - 公司一楼 / 电梯
+        - 八楼办公室 / 同事
+        - 室内店铺 / 咖啡馆 / 影院
+        - 界面 / 存档 / 结算
+        - 测试脚本 / 烘焙素材
+        - 不确定
+    validations:
+      required: true
+  - type: dropdown
+    id: launch
+    attributes:
+      label: 怎么运行的
+      options:
+        - 双击 打工熊的一天.app
+        - Godot 编辑器里运行（F5）
+        - 命令行跑 tests/*.gd
+        - 其他
+    validations:
+      required: true
+  - type: dropdown
+    id: save
+    attributes:
+      label: 存档情况
+      options:
+        - 新游戏
+        - 旧存档继续玩
+        - 测试存档 / 命令行测试
+        - 不确定
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 游戏版本
+      description: README 或 `project.godot` 里的版本。从 GitHub 下载请贴 commit 或日期。
+      placeholder: 例如 0.1 / main 的 fa9032f
     validations:
       required: true
   - type: input
     id: godot
     attributes:
       label: Godot 版本
-      placeholder: 例如 4.5 / 4.8
+      placeholder: 例如 4.5、4.8
+    validations:
+      required: true
   - type: input
     id: os
     attributes:
       label: 系统
-      placeholder: 例如 macOS 15
+      placeholder: 例如 macOS 15.x
+    validations:
+      required: true
+  - type: input
+    id: clock
+    attributes:
+      label: 出错时的游戏内时间（若知道）
+      placeholder: 例如 第二天 08:50，刚出家门
+  - type: dropdown
+    id: local_changes
+    attributes:
+      label: 本地是否改过代码或素材
+      options:
+        - 没有，就是仓库里的版本
+        - 改过，下面补充里说明
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: 截图或录像
+      description: 直接拖进这里。能配上出错前几秒最好。
+  - type: textarea
+    id: log
+    attributes:
+      label: 控制台或报错
+      description: Godot 输出、断言失败、测试脚本打印的内容。没有就留空。
+      render: shell
   - type: textarea
     id: extra
     attributes:
       label: 补充
-      placeholder: 截图、存档是否全新、是否改过代码
+      description: 是否有同事同行、当天是否吃过饭、是否骑车/坐地铁，或其他你觉得有关的事。

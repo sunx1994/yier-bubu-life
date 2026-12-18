@@ -1,22 +1,79 @@
 name: 想法
-description: 新玩法、文案、美术或开发体验
+description: 新玩法、文案、美术、关卡流程或开发体验
 title: "[想法] "
 labels: ["enhancement"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        大改动请先开 Issue 再写代码。能说明「现在哪里不顺」比只写功能名更有用。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 类型
+      options:
+        - 玩法 / 数值
+        - 关卡流程 / 一天节奏
+        - 文案 / 引导
+        - 美术 / 动画 / 音效
+        - 办公室 / 同事
+        - 街区 / 交通
+        - 店铺
+        - 家里 / 做饭
+        - 开发体验 / 测试 / 文档
+        - 其他
+    validations:
+      required: true
   - type: textarea
     id: idea
     attributes:
       label: 想加什么
-      placeholder: 一句话说清楚
+      description: 用几句话说清楚玩家或开发者会多出哪一步。
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: 现在怎样
+      description: 当前版本里相关的做法。没有对应功能就写「没有」。
     validations:
       required: true
   - type: textarea
     id: why
     attributes:
-      label: 为什么
-      placeholder: 现在哪里不顺，加上之后会怎样
+      label: 为什么值得做
+      description: 卡关、重复劳动、和新手说明冲突，或和现有系统能接上。
+    validations:
+      required: true
   - type: textarea
     id: how
     attributes:
       label: 若已有思路
-      placeholder: 大概改哪些脚本或场景，没有也可以留空
+      description: 大概动哪些脚本、场景或测试。没有也可以写「没有」。
+      placeholder: 例如：shops.gd 的排队、life.gd 的 flags、tests/cafe.gd
+  - type: dropdown
+    id: size
+    attributes:
+      label: 你估计的工作量
+      options:
+        - 很小（文案、数值、一处交互）
+        - 中等（一个场景里的完整流程）
+        - 很大（跨家里/公司/街区，或改存档）
+        - 不确定
+    validations:
+      required: true
+  - type: dropdown
+    id: pr
+    attributes:
+      label: 你是否打算自己提 PR
+      options:
+        - 先讨论，不一定写代码
+        - 想自己做，等这里说可以再开始
+        - 已经在写，PR 随后会开
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充
+      description: 参考截图、类似游戏、需要一起改的旧存档行为等。
