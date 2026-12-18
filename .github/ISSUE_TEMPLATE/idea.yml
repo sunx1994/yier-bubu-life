@@ -1,0 +1,22 @@
+name: 想法
+description: 新玩法、文案、美术或开发体验
+title: "[想法] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: 想加什么
+      placeholder: 一句话说清楚
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 为什么
+      placeholder: 现在哪里不顺，加上之后会怎样
+  - type: textarea
+    id: how
+    attributes:
+      label: 若已有思路
+      placeholder: 大概改哪些脚本或场景，没有也可以留空

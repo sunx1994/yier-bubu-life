@@ -115,7 +115,11 @@
 - [main.tscn](main.tscn) 提供全屋预览和交互定位点。[game.gd](scripts/game.gd) 管理操作和动作，[life.gd](scripts/life.gd) 管理时间、属性和存档，[world.gd](scripts/world.gd) 绘制场景，[hud.gd](scripts/hud.gd) 绘制界面。
 - [运行截图](docs/) 包含 [卧室](docs/flat-start.png)、[办公室](docs/hq-floor.png)、[回家](docs/flat-night.png) 等实机画面。
 
+代码和素材使用 [MIT](LICENSE) 协议。报问题或交代码见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
 ## 给后续开发者
+
+下面命令里的 `GODOT` 默认是 `/Applications/Godot.app/Contents/MacOS/Godot`。若安装在别处，先执行 `export GODOT=/你的路径/Godot`。
 
 1. 用 `art_src/flat.blend` 预览全屋。只添道具时先找同色系、低面数、拆分部件的家具。换整栋要重新校准镜头、地面坐标、门洞和遮挡。正式游戏不需要实时加载 Blender 场景。
 2. 新家具先在 `art_src/flat.py` 或 `art_src/flat_kitchen.py` 安排位置。按平面坐标向右为 x 正向、向下为 y 正向。碰撞范围、交互站位和路线由 `scripts/flat.gd` 提供。图标命中、昼夜层、遮挡和动作在 `scripts/flat_view.gd`。鼠标与键盘统一走 `game.request()`，到位后执行动作。直接用 `interact()` 可能跳过走路。
@@ -124,7 +128,7 @@
 5. 只有需要重烘住宅时才执行下方第一组命令。脚本会重建 flat.blend，手改前先另存。修改了家具外形后，检查前景遮挡层、图标与碰撞是否仍然对应。
 
 ```sh
-GODOT="$HOME/Downloads/google download/Godot.app/Contents/MacOS/Godot"
+GODOT="${GODOT:-/Applications/Godot.app/Contents/MacOS/Godot}"
 /Applications/Blender.app/Contents/MacOS/Blender -b -t 5 --python-exit-code 1 -P art_src/flat.py -- day night mask open upgrades
 "$GODOT" --headless --path . --script tests/bake_flat.gd
 "$GODOT" --headless --path . --import
@@ -139,7 +143,7 @@ GODOT="$HOME/Downloads/google download/Godot.app/Contents/MacOS/Godot"
 只有重做楼层美术才需要以下命令。它们会重建两份 Blender 工程与图片，请把手改模型先另存。若只改任务、数值或文案，无需重新渲染。
 
 ```sh
-GODOT="$HOME/Downloads/google download/Godot.app/Contents/MacOS/Godot"
+GODOT="${GODOT:-/Applications/Godot.app/Contents/MacOS/Godot}"
 BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
 "$BLENDER" -b -t 5 --python-exit-code 1 -P art_src/hq.py -- office mask lobby opened
 "$BLENDER" -b -t 5 --python-exit-code 1 -P art_src/hq_people.py
@@ -157,7 +161,7 @@ BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
 - 重建以下素材会覆盖对应文件，手改过的模型请先另存。正常游玩不需要运行这些命令。
 
 ```sh
-GODOT="$HOME/Downloads/google download/Godot.app/Contents/MacOS/Godot"
+GODOT="${GODOT:-/Applications/Godot.app/Contents/MacOS/Godot}"
 BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
 "$BLENDER" -b --factory-startup -t 4 --python-exit-code 1 -P art_src/street.py -- --district
 "$BLENDER" -b --factory-startup -t 4 --python-exit-code 1 -P art_src/street.py -- --district --west
@@ -170,7 +174,7 @@ BLENDER=/Applications/Blender.app/Contents/MacOS/Blender
 在项目根目录用终端复测。最后两条会短暂打开游戏窗口，另存一份测试存档并在测试结束时清理。
 
 ```sh
-GODOT="$HOME/Downloads/google download/Godot.app/Contents/MacOS/Godot"
+GODOT="${GODOT:-/Applications/Godot.app/Contents/MacOS/Godot}"
 for test in city colleagues hq flat careers neighbors continuity run shot kitchen
 do
     "$GODOT" --headless --path . --script "tests/$test.gd" || break
@@ -188,7 +192,7 @@ done
 - 在项目根目录运行以下测试。第一项检查交易、碰撞、存档、同行与旧进度，第二项使用真实按钮走完一趟，截图保存在 `docs/shops-*.png`。二者都用测试角色。
 
 ```sh
-GODOT="$HOME/Downloads/google download/Godot.app/Contents/MacOS/Godot"
+GODOT="${GODOT:-/Applications/Godot.app/Contents/MacOS/Godot}"
 "$GODOT" --headless --path . --script tests/shop_routes.gd
 "$GODOT" --path . --audio-driver Dummy --resolution 1280x720 --script tests/stores.gd -- --shots
 ```
@@ -202,7 +206,7 @@ GODOT="$HOME/Downloads/google download/Godot.app/Contents/MacOS/Godot"
 - 下面的命令使用独立测试角色。第一条让每家店运行 60 秒模拟时间，再检查退队、暂停、余额不足、恢复订单和端杯路线。第二条实际点击咖啡馆的按钮并将截图放入 `docs`。额外传入 `--capture` 可在 `frames` 生成 24 帧每秒的原始画面和同步 WAV。
 
 ```sh
-GODOT="$HOME/Downloads/google download/Godot.app/Contents/MacOS/Godot"
+GODOT="${GODOT:-/Applications/Godot.app/Contents/MacOS/Godot}"
 "$GODOT" --headless --path . --script tests/checkout.gd
 "$GODOT" --path . --audio-driver Dummy --resolution 1280x720 --script tests/cafe.gd -- --shots
 ```
