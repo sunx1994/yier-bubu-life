@@ -44,6 +44,7 @@ def mat(x,y,w,d,c):
     B(x,y,.014,w,d,.024,c,.012)
     B(x,y,.029,w-.12,d-.12,.012,iv,.005)
     B(x,y,.039,w-.22,d-.22,.01,c,.005)
+FOOD=('restaurant','cafe','snackbar','bakery')
 def build():
     hq.foundation(20,10)
     group('Parquet and threshold')
@@ -98,7 +99,9 @@ def build():
         plant(x,.826,0,1.675)
         plant(x,1.43,0,1.141)
     group('Table mat')
-    mat(16.374,7.29,4.132,2.764,tone)
+    if shop in FOOD:
+        for y in (4.75,8.125): mat(16.375,y,4.04,2.28,tone)
+    else: mat(16.374,7.29,4.132,2.764,tone)
     # A flat woven rug, with embroidered border and a clover monogram.
     group('Inlaid wayfinding')
     base={'cafe':'c2d3ba','cloth':'ddc4dd','mart':'b8d2d0','restaurant':'edb594','snackbar':'f3c68f','flower':'efd1c6','bakery':'efd3a3'}[shop]
@@ -142,7 +145,22 @@ def table(x,y):
         T(u,y,.313,.383,.503,dark,11)
         T(u,y,.584,.448,.11,tone)
         T(u,y,.657,.436,.071,accent)
-    if shop=='flower':vase(x,y,1.022,coral,1.32)
+        if shop in FOOD:
+            # Bent wooden chair backs with upholstered cushions.
+            for v in (-.245,.245):
+                R((u+side*.31,y+v,.39),(u+side*.405,y+v,1.062),.042,brown)
+            B(u+side*.39,y,.967,.149,.819,.362,dark,.069,(0,side*.12,0))
+            B(u+side*.32,y,.985,.105,.724,.288,tone,.049)
+            B(x+side*.397,y+.063,1.025,.694,.83,.011,iv,.004)
+            B(x+side*.397,y+.063,1.034,.643,.777,.011,paper,.004)
+            for i in (-1,1):B(x+side*.397,y+.063+i*.321,1.042,.633,.024,.008,tone,.003)
+    if shop in FOOD:
+        # Keep two clear landing areas for plates.
+        T(x,y-.5,1.035,.178,.026,oak)
+        for i in (-1,1):
+            T(x+i*.082,y-.51,1.139,.064,.192,iv if i==-1 else dark)
+            T(x+i*.082,y-.51,1.244,.067,.045,brass)
+    elif shop=='flower':vase(x,y,1.022,coral,1.32)
     elif shop=='cloth':
         for j in range(3):B(x-.127,y,1.082+j*.12,.705,.492,.12,[dark,accent,tone][j],.058)
         B(x+.352,y-.032,1.224,.369,.396,.42,iv)
@@ -156,6 +174,7 @@ def table(x,y):
         mug(x-.374,y+.184,1.021,dark,.89)
         mug(x+.407,y-.155,1.021,tone,.9)
         vase(x-.049,y-.406,1.021,coral,.814)
+    if y<6: return
     group('Corner plant')
     plant(19.26,9.043,0,1.577)
     plant(18.77,9.418,0,1.081)
@@ -230,6 +249,18 @@ def bay(x,j):
         B(x,.776,2.491,4.357,.086,.052,gold,.011)
         for i in [-1,0,1]:S(x+i*1.43,.823,2.621,.073,.051,.07,'ffdd91')
     light(x,1.04,2.23,5.,'ffc481',.548)
+    if shop=='restaurant' and j==1:
+        group('Open kitchen')
+        for i in range(7):
+            for h in range(4):
+                B(x+(i-3)*.558,.273,1.053+h*.361,.547,.062,.354,'f0c191' if (h+i)%2 else iv,.014)
+        for side in (-1,1):
+            u=x+side*1.628
+            R((u,.58,2.7),(u,.58,2.248),.026,brass)
+            T(u,.58,2.155,.211,.197,dark,5)
+            S(u,.58,2.064,.132,.132,.105,'fff1a6')
+            for i in range(3): T(u+(i-1)*.29,.692,1.03,.124,.544,[tone,iv,sage][i])
+        return
     if shop=='cloth': clothes(x,j)
     elif shop=='flower': florist(x,j)
     else:
@@ -302,7 +333,10 @@ def render(key):
     sc.cycles.samples=6;sc.cycles.max_bounces=3
     build()
     for j,x in enumerate([3.5,10.,16.5]):bay(x,j)
-    table(16.375,7.375)
+    if shop in FOOD:
+        table(16.375,4.75)
+        table(16.375,8.125)
+    else: table(16.375,7.375)
     service()
     for screen in bpy.data.screens:
         for area in screen.areas:
