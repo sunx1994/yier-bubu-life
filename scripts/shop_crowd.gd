@@ -2,6 +2,8 @@ extends RefCounted
 ## One FIFO and a single till per store. Negative ID is the player, NPC
 ## purchases are purely local and never call Life or spend player money.
 const FloorPlan=preload("res://scripts/hq.gd")
+const Dining=preload("res://scripts/dining.gd")
+var dining:=Dining.new()
 const YOU:=-1
 const CAPACITY:=4
 const LATTE_TIME:=6.6
@@ -19,6 +21,10 @@ class Shopper extends "res://scripts/indoor.gd":
 	var comparing:=false
 	var picked:=false
 	var bought:=false
+	var finished:=false
+	var chair:=-1
+	var at_table:=0.
+	var stay:=0.
 	var delay:=0.
 	var spent:=0.
 	var total:=0.
@@ -29,9 +35,22 @@ class Shopper extends "res://scripts/indoor.gd":
 		goal=target
 		plan(feet,target)
 
+	func via(points:Array) -> void:
+		var path:=PackedVector2Array()
+		var start:=feet
+		points.append(goal)
+		for p in points:
+			plan(start,p)
+			path.append_array(route.slice(cursor))
+			start=p
+		route=path
+		cursor=0
+
 	func arrived() -> bool:
 		return cursor>=route.size() and feet.distance_to(goal)<.1
 
+var linked:=false
+var leaving:Array[Shopper]=[]
 var patrons:Array[Shopper]=[]
 var line:Array[int]=[]
 var clock:=0.
@@ -60,9 +79,18 @@ func reset(s,day:int) -> void:
 	till=s.spots.cash
 	cinema=s.kind=="cinema"
 	look_offset=(day+s.Catalog.TITLES.keys().find(s.kind)*3)%5
+	if linked:
+		dining.reset(s)
+		look_offset=0
+		return
 	var first:=1 if cinema or s.kind=="cafe" else look_offset%3
 	arrive(s,first,true)
 	if not cinema: arrive(s,(first+1)%3,true)
+	dining.reset(s)
+	if s.kind=="restaurant":
+		# The kitchen is already open when the bear comes through the door.
+		arrive(s,(first+2)%3,true)
+		dining.seated_at_open(s,patrons.back())
 
 func place(index:int) -> Vector2:
 	if cinema: return MOVIE_LINE[index]
@@ -90,18 +118,29 @@ func is_coffee(s,c) -> bool:
 
 func progress(c) -> float:
 	if service!=null: return service.spent/service.total
-	if player_turn() and c.animation in ["pay","ticket"] and c.duration>0.: return 1.-c.timer/c.duration
+	if player_turn() and c.animation in ["pay","ticket","demo"] and c.duration>0.: return 1.-c.timer/c.duration
 	return -1.
 
 func browse_at(s,shelf:int) -> Vector2:
 	if cinema: return MOVIE_DISPLAYS[shelf]
+	if s.kind=="restaurant" and shelf==1: return Vector2(8.5,4.125)
 	return s.spots[s.RACKS[shelf]]+Vector2(1.25 if shelf!=2 else -1.25,.125)
 
 func arrive(s,shelf:int,already_inside:=false,entry:=Vector2.ZERO) -> void:
 	var guest:=Shopper.new()
-	guest.grid=s.grid
 	guest.id=next_id
 	next_id+=1
+	admit(s,guest,shelf,already_inside,entry)
+
+func admit(s,guest:Shopper,shelf:int,already_inside:bool,entry:Vector2) -> void:
+	guest.grid=s.grid
+	guest.picked=false
+	guest.bought=false
+	guest.finished=false
+	guest.moving=false
+	guest.spent=0.
+	guest.stalled=0.
+	guest.at_table=0.
 	guest.shelf=shelf
 	guest.comparing=not cinema and guest.id>=3 and (guest.id+look_offset)%3==0
 	var pos:=browse_at(s,shelf)
@@ -144,6 +183,8 @@ func navigate(guest:Shopper,c,dt:float) -> void:
 	var before:=guest.feet
 	guest.moving=false
 	if guest.arrived(): return
+	if dining.tray!=null and dining.phase in ["deliver","present"] and guest.stage in ["leaving","find_seat","wait_seat"]:
+		if guest.feet.distance_to(dining.staff_pos)<1.62: return
 	if guest.stage=="queue" and guest.goal==till and YOU not in line and c.room_pos.distance_to(till)<1.05 and clock-idle_since<=.85:
 		return
 	var old_cursor:=guest.cursor
@@ -172,8 +213,12 @@ func navigate(guest:Shopper,c,dt:float) -> void:
 
 func tick(s,c,dt:float) -> void:
 	clock+=dt
-	try_arrival(s,c)
+	if not linked: try_arrival(s,c)
 	for guest in patrons:
+		if dining.seated(guest) or guest.stage=="find_seat":
+			if guest.stage=="find_seat": navigate(guest,c,dt)
+			dining.visit(s,guest,dt)
+			continue
 		if guest.stage=="queue":
 			var target:=place(line.find(guest.id))
 			# Someone admiring their purchase should never lock the till.
@@ -206,6 +251,7 @@ func tick(s,c,dt:float) -> void:
 					service=guest
 					guest.stage="service"
 					guest.total=4.55 if is_coffee(s,c) else 2.45+.23*(guest.id%3)
+					if s.kind=="restaurant": guest.total=1.72
 			"service":
 				guest.spent+=dt
 				if guest.spent>=guest.total:
@@ -216,14 +262,25 @@ func tick(s,c,dt:float) -> void:
 					idle_since=clock
 					guest.go("clear",Vector2(2.625,5.375) if cinema else Vector2(6.75,9.125))
 			"clear":
-				if guest.arrived():
-					guest.go("leaving",s.spots.shop_exit-Vector2(.75,0))
+				if not guest.arrived(): continue
+				if s.kind in s.Catalog.FOOD or cinema or s.kind in s.NOOK:
+					if not dining.reserve(s,guest):
+						# The next party waits clear of the queue until a seat frees up.
+						var wait_at:=Vector2(3.625,7.875) if cinema else Vector2(11.75,5.5)
+						if patrons.any(func(g):return g.stage=="wait_seat" and g.goal==wait_at):
+							wait_at+=Vector2(1.4,0.)
+						guest.go("wait_seat",wait_at)
+				else: guest.go("leaving",s.spots.shop_exit-Vector2(.75,0))
+			"wait_seat":
+				dining.reserve(s,guest)
 			"leaving":
 				if guest.arrived(): guest.stage="gone"
 	for i in range(patrons.size()-1,-1,-1):
 		if patrons[i].stage=="gone":
+			if linked: leaving.append(patrons[i])
 			patrons.remove_at(i)
 			departures+=1
+	dining.tick(s,c,dt)
 	if YOU in line and c.room_action=="cash":
 		var goal:=place(line.find(YOU))
 		if goal!=c.room_dest: c.target_floor(goal,"cash")
@@ -233,3 +290,11 @@ func tick(s,c,dt:float) -> void:
 		if cue_index!=segment:
 			cue_index=segment
 			c.play_cue(["grinder","espresso","foam","cup"][segment])
+	elif player_turn() and c.animation in ["pay","demo","ticket"]:
+		var t:=progress(c)
+		var cue:String={"books":"stamp","record":"392","gallery":"paper","mart":"scan",
+			"cinema":"stamp","cloth":"paper","flower":"paper","bakery":"paper",
+			"snackbar":"mix" if s.selection(c.life)==1 else "toss","restaurant":"stamp","cafe":"cup"}.get(s.kind,"tap")
+		if cue_index<0 and t>(.18 if s.kind in ["snackbar","mart"] else .4):
+			cue_index=0
+			c.play_cue(cue)

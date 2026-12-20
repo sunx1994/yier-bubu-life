@@ -194,7 +194,7 @@ func draw(c) -> void:
 func header(c) -> void:
 	var here := room(c.room_pos)
 	var tip := "点家具互动，或用方向键走动"
-	if c.life.place=="bed": here="卧室"; tip="新的一天，从伸个懒腰开始"
+	if c.life.place=="bed": here="卧室"; tip="周末不用上班，去松果商场集章吧" if c.life.weekend() else "新的一天，从伸个懒腰开始"
 	elif c.animation=="stove": tip="滋啦……翻一面就好了"
 	elif c.animation in ["cook","breakfast"] and ingredient(c.life)=="plate": tip="面汤还烫，先吹一吹"
 	elif c.animation=="bath": tip="水温刚刚好"
@@ -207,6 +207,7 @@ func header(c) -> void:
 	elif ingredient(c.life)=="hand": tip="手里有鸡蛋，去砧板备菜"
 	elif ingredient(c.life)=="board": tip="备好菜了，去灶台煎蛋"
 	elif ingredient(c.life)=="plate": tip="煎蛋面好了，去餐桌吃吧"
+	elif c.life.place=="home" and c.life.flags.has("wash") and c.life.weekend(): tip="今天休息，出门后按 M 选松果商场"
 	elif c.life.place=="home" and c.life.flags.has("wash"): tip="9 点前到公司，记得吃早餐" if not c.life.flags.has("breakfast") else "准备好了，从玄关出门"
 	elif c.life.place=="night" and not c.life.flags.has("cook") and not c.life.flags.has("dinner"): tip="打开冰箱做晚饭，或点餐桌直接吃"
 	var w := clampf(c.face.get_string_size(tip,0,-1,17).x+148,284,629)

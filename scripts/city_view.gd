@@ -20,6 +20,7 @@ func pill(c,at:Vector2,title:String,id:String,symbol:String,selected:=false) -> 
 	c.text_at(title,Vector2(r.position.x+42,at.y),18,text,HORIZONTAL_ALIGNMENT_LEFT)
 
 func district(p:Vector2) -> String:
+	if p.y<-340 and p.x>=2840: return "松果广场"
 	if p.y<-340: return "北街口" if p.x>=0 else "西花巷"
 	if p.y<300: return "银杏路" if p.x>=0 else "花市路"
 	if p.y>705: return "滨河公园" if p.x>0 else "柳岸长堤"
@@ -80,6 +81,10 @@ func gates(c,cam:Vector2,labels:bool) -> void:
 
 func points(c,cam:Vector2) -> void:
 	gates(c,cam,true)
+	var mall_at:Vector2=c.Mall.DOOR-cam
+	if mall_at.x>70 and mall_at.x<1210 and mall_at.y>130:
+		c.hit(Rect2(mall_at-Vector2(156,225),Vector2(312,234)),"mall")
+		pill(c,mall_at-Vector2(0,minf(181.,mall_at.y-111.)),"松果商场","mall","heart",true)
 	for key in HIGHLIGHTS:
 		var data:Array=HIGHLIGHTS[key]
 		var p:Vector2=data[0]-cam
@@ -111,6 +116,8 @@ func points(c,cam:Vector2) -> void:
 	if c.note_time<=0:
 		var hint:="M 打开地图，B 骑车。沿路口人行道往北逛街，往南到河边。"
 		if p.y< -340: hint="北街步行区   ·   点店铺逛一逛，沿路口两边往南回主街。"
+		if p.x>2600 and p.y< -340: hint="松果广场    ·    逛三层商场，坐扶梯去二楼抓娃娃。"
+		elif c.life.weekend() and p.y>=300 and p.y<=400: hint="周末快乐！按 M 选松果商场，或乘地铁到松果广场站。"
 		elif p.y>680: hint="滨河步道   ·   往南到河边，往北沿斑马线回主街。"
 		if bikes(c.life): hint="骑行中   ·   WASD 控制方向，B 还车，进入目的地自动还车。"
 		if c.has_route: hint="正在"+("骑车" if bikes(c.life) else "步行")+"前往目的地   ·   按方向键可改道"
@@ -118,7 +125,7 @@ func points(c,cam:Vector2) -> void:
 
 func metro_menu(c) -> void:
 	c.dim()
-	c.paper(Rect2(205,92,870,490),30)
+	c.paper(Rect2(205,92,870,510),30)
 	c.box(Rect2(227,109,826,79),22,DEEP)
 	c.disk(Vector2(275,148),24,VANILLA,VANILLA,1)
 	c.text_at("M",Vector2(275,148),28,MINT,1,true)
@@ -126,7 +133,7 @@ func metro_menu(c) -> void:
 	c.text_at("单程  3 金币",Vector2(872,148),20,Color("ffdf92"))
 	c.hit(Rect2(978,122,55,52),"cancel")
 	c.icon("close",Vector2(1006,148),.9,VANILLA)
-	c.stroke([Vector2(279,228),Vector2(279,476)],MINT,8.)
+	c.stroke([Vector2(279,228),Vector2(279,538)],MINT,8.)
 	for i in STOPS.size():
 		var y:=228.+62*i
 		var here:=i==from_stop
@@ -142,7 +149,7 @@ func metro_menu(c) -> void:
 			c.box(Rect2(890,y-19,131,38),17,MINT if can else c.FAINT)
 			c.text_at("乘车  "+str(i+1) if can else "余额不足",Vector2(955,y),18,Color.WHITE)
 		else: c.text_at("当前站",Vector2(955,y),18,MINT)
-	c.text_at("选择目的地或按数字 1–5 乘车     ·     Esc 出站" if c.life.coins>=FARE else "金币不足，可以按 Esc 出站步行。",Vector2(640,540),18,c.FAINT)
+	c.text_at("选择目的地或按数字 1–6 乘车     ·     Esc 出站" if c.life.coins>=FARE else "金币不足，可以按 Esc 出站步行。",Vector2(640,581),16,c.FAINT)
 
 func atlas(c) -> void:
 	c.dim()
@@ -161,23 +168,28 @@ func atlas(c) -> void:
 		for y in [217,331,451]: c.disk(Vector2(x,y),10,Color("ffbc66"),Color("faf8ec"),2)
 	var nodes:=[
 		[184,203,"画室","gallery","heart"],[378,245,"西花巷","gate0","M"],[546,203,"唱片店","record","sound"],
-		[702,203,"书店","books","book"],[878,245,"北街口","gate4","M"],[1062,203,"电影院","cinema","heart"],
+		[702,203,"书店","books","book"],[878,245,"北街口","gate4","M"],[889,196,"电影院","cinema","heart"],
 		[185,320,"服装店","cloth","heart"],[359,320,"人才市场","jobs","pc"],[542,320,"办公园区","gate1","M"],
 		[737,320,"公司","guide","pc"],[894,320,"咖啡馆","shop1","cup"],[1072,320,"松果里","gate2","M"],
 		[176,380,"花店","flower","clean"],[395,380,"小吃店","snackbar","food"],[590,380,"便利店","mart","food"],[773,380,"餐厅","shop0","food"],[1052,380,"烘焙坊","bakery","food"],
 		[186,441,"柳岸长堤","harbor","clean"],[530,441,"水果摊","fruit","food"],
-		[707,441,"看小鸭","ducks","heart"],[1007,441,"滨河公园","gate3","M"]]
+		[707,441,"看小鸭","ducks","heart"],[1007,441,"滨河公园","gate3","M"],
+		[1072,196,"松果商场","mall","heart"],[1072,246,"松果广场","gate5","M"]]
 	if c.life.flags.has("off"): nodes[9]=[737,320,"回家","guide","home"]
 	for entry in nodes:
-		pill(c,Vector2(entry[0],entry[1]),entry[2],"pin_"+entry[3],entry[4],entry[4]=="M")
+		pill(c,Vector2(entry[0],entry[1]),entry[2],"pin_"+entry[3],entry[4],entry[4]=="M" or entry[3]=="mall")
 	c.text_at("柳    河",Vector2(230,518),20,MINT)
-	c.text_at("北  ↑       绿色 M 为地铁入口    ·    到站后选乘车方向",Vector2(762,518),17,DEEP)
+	c.text_at("北  ↑      M 为地铁入口    ·    乘到松果广场站可逛商场",Vector2(762,518),17,DEEP)
 
 func train(c) -> void:
 	var t:float=RIDE-c.timer
 	var platform:=c.tex("city/metro_platform") as Texture2D
 	c.draw_texture_rect(platform,c.SCREEN,false)
-	c.disk(Vector2(476+82*(from_stop if t<4.2 else to_stop),172),6,c.GOLD,c.GOLD,1)
+	# Extend the original five-stop platform sign for the plaza.
+	c.box(Rect2(443,154,394,36),15,DEEP)
+	c.stroke([Vector2(476,172),Vector2(806,172)],Color("74cbba"),3.)
+	for i in STOPS.size(): c.draw_circle(Vector2(476+i*66,172),4.,VANILLA)
+	c.disk(Vector2(476+66*(from_stop if t<4.2 else to_stop),172),6,c.GOLD,c.GOLD,1)
 	var off:= -1570*pow(1.-smoothstep(.24,1.92,t),1.3)+1570*pow(smoothstep(3.84,5.46,t),1.3)
 	c.draw_texture_rect(c.tex("city/metro_train"),Rect2(-256+off,80,1792,304),false)
 	var slide:=smoothstep(1.89,2.29,t)*(1.-smoothstep(3.32,3.75,t))
@@ -213,7 +225,8 @@ func outing_menu(c) -> void:
 	var where:String="散步"
 	if dest in HIGHLIGHTS: where=HIGHLIGHTS[dest][1]
 	elif dest in c.store.Catalog.TITLES: where="去"+c.store.Catalog.TITLES[dest]
-	c.text_at("下班啦，约谁一起"+where+"？",Vector2(640,155),26,DEEP)
+	elif dest=="mall": where="逛松果商场"
+	c.text_at(("周末啦，约谁一起" if c.life.weekend() else "下班啦，约谁一起")+where+"？",Vector2(640,155),26,DEEP)
 	var hint:="一起完成活动可获好感 +8、社交 +12，每天一次"
 	if bikes(c.life): hint="邀请后自动还车，和朋友一起步行"
 	c.text_at(hint,Vector2(640,195),18,c.FAINT)

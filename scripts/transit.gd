@@ -4,9 +4,9 @@ extends RefCounted
 const Social=preload("res://scripts/colleagues.gd")
 const RIVERS:=["ducks","harbor"]
 const OUTING_LINES:=["这个角度适合拍照！","要不要一起拍张照？","下次一起去听现场吧。","河边的花也开啦！","今天的故事真有趣。","记下了，下次再来！"]
-const STOPS := ["西花巷","办公园区","松果里","滨河公园","北街口"]
-const NEAR := ["画室 · 烘焙坊","公司 · 便利店","家 · 咖啡馆","河堤 · 果摊","书店 · 影院"]
-const GATES := [Vector2(-1280,-682),Vector2(-98,334),Vector2(2621,334),Vector2(1845,923),Vector2(1280,-682)]
+const STOPS := ["西花巷","办公园区","松果里","滨河公园","北街口","松果广场"]
+const NEAR := ["画室 · 烘焙坊","公司 · 便利店","家 · 咖啡馆","河堤 · 果摊","书店 · 影院","松果商场 · 抓娃娃"]
+const GATES := [Vector2(-1280,-682),Vector2(-98,334),Vector2(2621,334),Vector2(1845,923),Vector2(1280,-682),Vector2(3090,-682)]
 const FARE := 3
 const RENT := 2
 const RIDE := 5.5
@@ -75,6 +75,8 @@ func finish_visit(c,id:String) -> void:
 func near_action(c) -> String:
 	if c.has_route: return "continue_route"
 	var p:Vector2=c.life.position
+	if p.distance_to(c.Mall.DOOR)<93.: return "mall"
+	if c.life.flags.get("arrived_at",-1)==5 and p.distance_to(GATES[5])<65.: return "mall"
 	if c.store.recent!="": return "guide"
 	for k in HIGHLIGHTS:
 		if p.distance_to(HIGHLIGHTS[k][0])<89 and (k in c.store.Catalog.DOORS or not c.life.flags.has(k)): return k
@@ -88,7 +90,7 @@ func available(l) -> Array:
 	var people:=[]
 	if not l.flags.has("off") or l.flags.has("outing_done"): return people
 	for i in 6:
-		if not Social.absent(l,i) and Social.score(l,i)>=Social.FRIEND: people.append(i)
+		if (l.weekend() or not Social.absent(l,i)) and Social.score(l,i)>=Social.FRIEND: people.append(i)
 	return people
 
 func begin_visit(c,id:String) -> void:

@@ -20,7 +20,8 @@ func header() -> void:
 	if animation=="lift": time_text = Lobby.clock(self)
 	text_at(time_text,Vector2(136,54),30,INK,1,true)
 	stroke([Vector2(187,41),Vector2(187,67)],Color("d9c4ae"),2)
-	text_at("第 %d 天" % life.day,Vector2(230,53),18)
+	text_at(life.weekday(),Vector2(230,42),17,TEAL if life.weekend() else INK)
+	text_at("第 %d 天" % life.day,Vector2(230,64),14,FAINT)
 	paper(Rect2(971,25,139,57),28)
 	icon("coin",Vector2(1005,54),1)
 	text_at(str(life.coins),Vector2(1059,53),25,INK,1,true)
@@ -58,6 +59,8 @@ func footer() -> void:
 	if caption.is_empty(): caption = LABEL.get(id,"")
 	if life.place=="street" and id in store.Catalog.DOORS: caption="进"+store.Catalog.TITLES[store.Catalog.DOORS[id]]
 	if life.place=="store": caption=store.caption(self,id)
+	if id=="mall": caption="进商场"
+	if life.place=="mall": caption=mall.caption(self,id)
 	if life.place=="office": caption = hq.caption(self,id)
 	if life.place=="lobby": caption = "排队上楼" if life.queue_minutes() else "乘梯上楼"
 	if id.begins_with("gate"): caption="进地铁站"
@@ -65,7 +68,10 @@ func footer() -> void:
 	if id=="continue_route": caption="停止导航"
 	if id == "guide": caption = "往家走" if life.flags.has("off") else "去公司"
 	if id == "work": caption = life.work_name()
-	if life.panel=="outing":
+	if life.place=="mall" and life.panel!="":
+		paper(Rect2(1032,604,222,89),28)
+		text_at(mall.panel_tip(self),Vector2(1143,648),19)
+	elif life.panel=="outing":
 		paper(Rect2(1032,604,222,89),28)
 		text_at("约朋友",Vector2(1143,648),20)
 	elif life.panel in ["atlas","metro"]:
@@ -82,7 +88,11 @@ func footer() -> void:
 		paper(r,28)
 		var task: String = life.work_name() if animation=="work" else LABEL.get(animation,"稍等一下")
 		if life.place=="store": task=store.TASK.get(animation,"稍等一下")
+		if animation=="table": task=store.crowd.dining.status()
+		if animation=="demo": task="店员试音" if store.kind=="record" else "装框中"
+		if animation=="pay" and store.kind=="restaurant": task="正在下单"
 		if animation=="pay" and store.crowd.is_coffee(store,self): task="制作拿铁" if timer>1.35 else "接过咖啡"
+		if life.place=="mall": task=mall.task(self)
 		if animation=="train": task="乘坐地铁"
 		if animation in City.HIGHLIGHTS: task=City.HIGHLIGHTS[animation][1]
 		text_at(task,Vector2(1143,636),21)
@@ -160,16 +170,20 @@ func report() -> void:
 	paper(Rect2(367,95,546,529),36)
 	bear_frame("bear/front",Vector2(640,212),118,0.94)
 	text_at("第 %d 天结束啦  ·  %s" % [life.day, life.rank_name()],Vector2(640,249),26)
-	var job_line := life.job_name()
+	var job_line := ("周末休息  ·  松果商场集章 %d / 3"%mall.stamps(life)) if life.weekend() else life.job_name()
 	if life.next_job() != life.job_index(): job_line += "   ·   明天去"+Life.JOB_NAME[life.next_job()]
 	text_at(job_line, Vector2(640,282),18,FAINT)
 	var net: int = life.coins-life.morning_coins
 	for i in 4:
 		var y := 314+i*48
 		icon(["clock","pc","coin","heart"][i],Vector2(445,y),0.88)
-		text_at(["上班打卡","今日工资","今日结余","小熊心情"][i],Vector2(479,y),20,INK,0)
+		var labels:=["上班打卡","今日工资","今日结余","小熊心情"]
+		if life.weekend(): labels=["休息日","集章奖励","今日结余","小熊心情"]
+		text_at(labels[i],Vector2(479,y),20,INK,0)
 		var value: String = ["迟到了" if life.flags.has("late") else "准时",
 			"+%d" % life.total_pay(), "%+d" % net, "美滋滋" if life.needs[4] >= 60 else "想放个假"][i]
+		if life.weekend() and i==0: value=life.weekday()
+		if life.weekend() and i==1: value="+%d"%(Mall.BONUS if life.flags.has("mall_bonus") else 0)
 		text_at(value,Vector2(838,y),21,TEAL,2)
 	cta(Rect2(447,516,386,69),"新的一天","next","E")
 
@@ -188,21 +202,26 @@ func pause_menu() -> void:
 			text_at("点同事或按 C 看同事录，聊兴趣、约午饭。",Vector2(640,262),19)
 			text_at("同事求助可以跳过，开会和见老板属于当日任务。",Vector2(640,310),19)
 			text_at("三项工作完成后，点电梯下楼。",Vector2(640,358),19)
+		elif life.place=="mall":
+			text_at("点店招走到门口，WASD 或方向键可以改道。",Vector2(640,214),19)
+			text_at("坐扶梯换层，或在观光电梯里选楼层。",Vector2(640,262),19)
+			text_at("二楼抓娃娃，三楼拍照。按 M 看导览和集章进度。",Vector2(640,310),18)
+			text_at("一楼南门通往松果广场。",Vector2(640,358),19)
 		elif life.place=="store":
 			text_at("点地面或用方向键走，点商品可自动走近。",Vector2(640,214),19)
 			text_at("书店可坐下翻页，买回家的书晚上还能读。",Vector2(640,262),19)
 			text_at("影院先买票、检票，再走到座位观看。",Vector2(640,310),19)
-			text_at("点出口回街上，同行的朋友会跟着你。",Vector2(640,358),19)
+			text_at("点出口回到来时的街道或商场楼层。",Vector2(640,358),19)
 		elif life.place in ["home","night","bed"]:
 			text_at("点地板走动，点家具自动走近并互动。",Vector2(640,214),19)
 			text_at("WASD 或方向键可以随时改道，E 做右下角的事。",Vector2(640,262),19)
 			text_at("做饭时依次用冰箱、砧板、灶台和餐桌。",Vector2(640,310),19)
 			text_at("早上洗漱后从玄关出门，晚上点床结束一天。",Vector2(640,358),19)
 		else:
-			text_at("09:00 前到公司，完成三项工作后下班。",Vector2(640,214),19)
+			text_at("周末不打卡，松果商场集齐三枚章可以领奖。" if life.weekend() else "09:00 前到公司，完成三项工作后下班。",Vector2(640,214),19)
 			text_at("M 开地图，B 租还电动车，每次骑行 2 金币。",Vector2(640,262),19)
 			text_at("点乘地铁去最近的站，单程 3 金币。",Vector2(640,310),19)
-			text_at("下班按 C 约朋友逛店，再按 C 道别。",Vector2(640,358),19)
+			text_at("周末或下班按 C 约朋友，再按 C 道别。",Vector2(640,358),19)
 		cta(Rect2(402,410,210,64),"重新开始","confirm","",true)
 		cta(Rect2(636,410,242,64),"继续游戏","pause","E")
 		cta(Rect2(402,492,476,68),"保存并退出","quit")
@@ -214,6 +233,8 @@ func draw_ui() -> void:
 	if timer > 0:
 		buttons.clear()
 		if animation == "wash": wash_cut()
+	elif life.place=="mall" and life.panel!="":
+		mall.menu(self)
 	elif life.panel in store.PANELS:
 		store.menu(self)
 	elif life.panel=="metro":

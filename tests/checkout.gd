@@ -39,6 +39,8 @@ func run() -> void:
 	var sales:=0
 	for kind in store.Catalog.TITLES:
 		open_store(kind)
+		var dine_in:bool=kind in store.Catalog.FOOD or kind in store.NOOK or kind=="cinema"
+		var dining=crowd.dining
 		var prev:={}
 		var seen:={}
 		var minutes:int=life.minutes
@@ -56,11 +58,22 @@ func run() -> void:
 				if g.id in prev: check(g.feet.distance_to(prev[g.id])<.30,"teleport")
 				prev[g.id]=g.feet
 				seen[g.stage]=true
+				if g.chair>=0:
+					check(dining.seats[g.chair]==g.id,"double-booked seat")
+				if g.stage=="eat": check(g.bought and g.chair>=0,"seated without order")
+				if g.stage=="leaving" and dine_in: check(g.finished and g.chair<0,"left before standing up")
 				if g.stage=="service":
 					check(g.picked and crowd.line.front()==g.id and crowd.service==g and g.arrived(),"out of order")
 				if g.stage=="leaving": check(g.bought and g.id not in crowd.line,"no goods")
 		for state in ["arriving","browse","queue","service","clear","leaving"]:
 			check(state in seen,"never reached "+state)
+		if dine_in:
+			for state in ["find_seat","settle","eat","rise"]:
+				check(state in seen,"never reached "+state)
+		if kind in store.Catalog.FOOD: check(dining.guest_meals>=crowd.departures,"skipped meal")
+		if kind=="restaurant":
+			check("wait_food" in seen and "wait_seat" in seen,"never waited for seat or food")
+			check(dining.served>=dining.guest_meals,"ate before delivery")
 		check(crowd.sales>=6 and crowd.departures>=5,"stalled")
 		check(life.coins==126 and life.minutes==minutes and life.needs==needs and life.flags=={"shop":kind},"customer changed player data")
 		sales+=crowd.sales

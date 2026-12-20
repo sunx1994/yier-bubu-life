@@ -1,4 +1,5 @@
 extends "res://scripts/shops.gd"
+const Scene=preload("res://scripts/dining_view.gd")
 const Film = preload("res://scripts/cinema_show.gd")
 const TASK := {"ticket":"取票中","check_ticket":"检票中","show":"正在放映","sit_read":"翻开书页","meal":"享用中","pay":"结账中","listen":"试听中","discuss":"坐一会儿","corn":"取爆米花"}
 const NAVY := Color("173b46")
@@ -9,6 +10,10 @@ func draw(c) -> void:
 	var l=c.life
 	crowd.focus(self,c)
 	c.draw_texture_rect(c.tex("shops/"+kind),c.SCREEN,false)
+	if kind=="restaurant": Scene.kitchen(c,crowd.dining,crowd.clock)
+	if kind in NOOK:
+		c.shadow(Plan.screen(Vector2(10.,5.375)),219,70,.28)
+		c.draw_texture_rect(c.tex("diner/lounge"),Rect2(512,288,256,160),false)
 	if kind=="cinema":
 		var passed:bool=l.flags.has("checked")
 		var pole:=Vector2(512,267)
@@ -24,11 +29,13 @@ func draw(c) -> void:
 		c.draw_circle(p,5.,c.TEAL)
 	var hero:Vector2=c.room_pos
 	var friend:=pal.feet
-	var sitting:bool=c.animation in ["show","meal","sit_read","listen","discuss"] or l.panel=="reader"
+	var sitting:bool=c.animation in ["show","meal","table","sit_read","listen","discuss"] or l.panel=="reader"
 	if sitting:
-		var to_hero:=Vector2(13.5,6.375) if kind=="cinema" else Vector2(15.25,7.75) if kind in NOOK else Vector2(15.125,7.375)
-		var to_pal:=Vector2(14.875,6.375) if kind=="cinema" else Vector2(17.75,7.75) if kind in NOOK else Vector2(17.625,7.375)
+		var to_hero:=Vector2(13.5,6.375) if kind=="cinema" else Vector2(15.25,7.75) if kind in NOOK else Vector2(15.125,Dining.PLAYER_Y if kind in Catalog.FOOD else 7.375)
+		var to_pal:=Vector2(14.875,6.375) if kind=="cinema" else Vector2(17.75,7.75) if kind in NOOK else Vector2(17.625,Dining.PLAYER_Y if kind in Catalog.FOOD else 7.375)
 		var k:=1. if l.panel=="reader" else smoothstep(0.,.54 if kind=="cinema" else .79,c.duration-c.timer)
+		if c.animation=="table": k=smoothstep(0.,.68,crowd.dining.player_time)
+		if c.animation=="meal" and kind=="restaurant": k=1.
 		hero=hero.lerp(to_hero,k)
 		# The companion steps around the far side of the shared table.
 		friend=friend.lerp(to_pal,k)
@@ -36,14 +43,16 @@ func draw(c) -> void:
 	# can occlude someone walking along the aisle behind it.
 	var actors:=[{"at":Plan.screen(hero).y,"type":"hero"},{"at":0. if kind=="cinema" else 374.,"type":"desk"}]
 	if pal.who(l)>=0: actors.append({"at":Plan.screen(friend).y,"type":"friend"})
+	if kind=="restaurant": actors.append({"at":Plan.screen(crowd.dining.staff_pos).y,"type":"waiter"})
 	for guest in crowd.patrons:
-		actors.append({"at":Plan.screen(guest.feet).y,"type":"customer","guest":guest})
+		actors.append({"at":Plan.screen(crowd.dining.guest_position(self,guest)).y,"type":"customer","guest":guest})
 	actors.sort_custom(func(a,b): return a.at<b.at)
 	for actor in actors:
 		match actor.type:
 			"hero": draw_player(c,hero,sitting)
-			"friend": draw_friend(c,friend,sitting and (l.panel=="reader" or c.duration-c.timer>.36))
+			"friend": draw_friend(c,friend,sitting and (l.panel=="reader" or (c.animation=="table" and crowd.dining.player_time>.36) or (c.animation=="meal" and kind=="restaurant") or c.duration-c.timer>.36))
 			"desk": crowd.draw_till(self,c)
+			"waiter": Scene.waiter(c,crowd.dining,crowd)
 			"customer": crowd.draw_patron(c,self,actor.guest)
 	crowd.draw_handoff(self,c)
 	c.lens=Transform2D.IDENTITY
@@ -88,12 +97,7 @@ func draw_player(c,p:Vector2,sitting:bool) -> void:
 		else:
 			var anchor:=foot-Vector2(0,12.+1.6*sin(4.*t))
 			if c.animation=="meal":
-				var item:=selected_id(c.life)
-				var clip:="coffee" if item in ["coffee","milktea"] else "lunch" if kind=="restaurant" else "bread"
-				var key:String=c.motion_key(clip)
-				if item=="coffee":
-					c.bear_frame("staff/sip_"+key.get_file(),anchor,116.,.9375,true,0.,Color.WHITE,key)
-				else: c.bear_frame(key,anchor,116.,.9375,true)
+				Scene.player_meal(c,self,anchor)
 			elif c.animation=="discuss": c.bear_frame(c.motion_key("chat"),anchor,119.,.9375,true)
 			else:
 				c.paint_bear("sit",anchor,112.,false)
@@ -117,7 +121,7 @@ func draw_player(c,p:Vector2,sitting:bool) -> void:
 			if c.animation=="pay":
 				foot.x-=7.*sin(PI*smoothstep(.71,.998,crowd.progress(c)))
 		var holding:bool=kind=="cafe" and c.life.flags.get("paid_cafe",-1)==0
-		var reaching:bool=c.animation=="pay" and crowd.progress(c)>.757
+		var reaching:bool=c.animation in ["pay","demo"] and crowd.progress(c)>.757
 		var behind:bool=pose.begins_with("back")
 		if holding and behind: crowd.carry(c,foot,flip,bob,true)
 		if reaching or holding:
@@ -133,10 +137,9 @@ func draw_player(c,p:Vector2,sitting:bool) -> void:
 		if holding:
 			if not behind: crowd.carry(c,foot,flip,bob,false)
 		elif kind in Catalog.FOOD and c.life.flags.has("paid_"+kind):
-			var bag:=foot+Vector2(27 if flip else -27,-18-bob)
-			c.draw_arc(bag-Vector2(0,9),6,PI,TAU,12,c.INK,2,true)
-			c.box(Rect2(bag-Vector2(10,10),Vector2(20,21)),4,HONEY,Color("925c44"),1,2)
-			c.icon("cup" if kind=="cafe" else "food",bag,.45)
+			var at:=foot+Vector2(23 if flip else -23,-25-bob)
+			if kind=="restaurant": crowd.prop(c,7,at,45.,-.17)
+			else: Specialty.item(c,self,selection(c.life),at,46.)
 		if kind=="books" and selection(c.life)>=0 and c.animation!="pay":
 			var cover:=Color(Catalog.BOOKS[selection(c.life)][2])
 			var at:=foot+Vector2(22 if flip else -22,-23-bob)
@@ -162,6 +165,10 @@ func top(c) -> void:
 		hint+="  ·  已付款" if l.flags.has("paid_"+kind) else "  ·  待结账"
 	var service_hint:=crowd.instruction(self,c)
 	if service_hint!="": hint=service_hint
+	if kind=="restaurant":
+		if label(l)=="": hint="先选一道菜，再到左边下单"
+		if l.flags.has("paid_restaurant") and c.animation!="table":
+			hint=label(l)+("  ·  请慢用" if c.animation=="meal" else "  ·  右下角入座等菜")
 	if waiting: hint="等"+pal.title(l)+"走到座位旁"
 	c.box(Rect2(298,24,654,55),26,NAVY,Color("fff0c6"),1,3)
 	c.text_at(title,Vector2(368,51),21,HONEY)
@@ -185,21 +192,22 @@ func markers(c) -> void:
 		if not l.flags.has("cinema"):
 			c.city.pill(c,Vector2(885,339),"第 2 排入座","seat","heart",next=="seat")
 		c.hit(Rect2(215,452,211,85),"shop_exit")
-		c.city.pill(c,Vector2(326,498),"出口","shop_exit","left",next=="shop_exit")
+		c.city.pill(c,Vector2(326,498),("回商场" if c.life.flags.has("mall_floor") else "出口"),"shop_exit","left",next=="shop_exit")
 	else:
 		for i in 3:
 			var loc:=Vector2(310+i*344,119+i*18)
 			var txt:String=Catalog.DISPLAYS[kind][i]
+			if kind=="restaurant" and i==1: loc=Vector2(788,122)
 			var sym:String={"books":"book","record":"sound","gallery":"heart","cloth":"heart","flower":"clean","cafe":"cup"}.get(kind,"food")
 			c.hit(Rect2(loc.x-117,loc.y,234,158),RACKS[i])
 			c.city.pill(c,loc,txt,RACKS[i],sym,next==RACKS[i])
 		c.hit(Rect2(124,337,276,161),"cash")
-		c.hit(Rect2(855,395,231,123),"seat")
+		c.hit(Rect2(845,418 if kind in Catalog.FOOD else 395,237,128),"seat")
 		c.hit(Rect2(527,485,184,56),"shop_exit")
-		var cashier:="问店员" if kind in ["record","gallery"] else "收银台"
+		var cashier:=caption(c,"cash") if kind in ["record","gallery"] else "收银台"
 		c.city.pill(c,Vector2(198,300 if kind in NOOK else 265),cashier,"cash","social" if cashier=="问店员" else "coin",next=="cash")
-		c.city.pill(c,Vector2(972,371),caption(c,"seat"),"seat","book" if kind=="books" else "heart",next=="seat")
-		c.city.pill(c,Vector2(619,523),"出口","shop_exit","left",next=="shop_exit")
+		c.city.pill(c,Vector2(962,546) if kind in Catalog.FOOD else Vector2(972,371),caption(c,"seat"),"seat","book" if kind=="books" else "heart",next=="seat")
+		c.city.pill(c,Vector2(619,523),("回商场" if c.life.flags.has("mall_floor") else "出口"),"shop_exit","left",next=="shop_exit")
 
 func frame(c,r:Rect2,title:String) -> void:
 	c.paper(r,30)

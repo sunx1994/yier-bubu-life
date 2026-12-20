@@ -36,6 +36,11 @@ func _init() -> void:
 			"dir":1. if i%2==0 else -1., "speed":32.+(i%3)*12.,
 			"kind":i%3,"phase":i*.84,"pet":0 if i%6==0 else 1 if i%5==0 else 2,"walkway":true})
 
+	for i in 4:
+		walkers.append({"x":2730.+i*415., "y":-505. if i%2 else -605.,
+			"dir":1. if i<2 else -1., "speed":38.+i*6., "kind":i%3,
+			"phase":i*.93, "pet":2, "walkway":true})
+
 static func terrace_path(x: float) -> float:
 	# Walk in front of the cafe furniture, including its copy on West Street.
 	var gap := absf(fposmod(x,2560.0)-878.0)
@@ -169,8 +174,9 @@ func tick(delta: float, time: float, feet: Vector2, companion:=Vector2.INF) -> v
 			npc.x = curb
 			npc.phase = 0.0
 			continue
-		npc.x = clampf(npc.x+npc.dir*npc.speed*delta,-2480,2500)
+		var limit:=4370 if npc.y<0 else 2500
+		npc.x = clampf(npc.x+npc.dir*npc.speed*delta,-2480,limit)
 		if npc.y >= SOUTH and not npc.has("walkway"): npc.y = terrace_path(npc.x)
 		if npc.x <= -2480: npc.dir = 1.0
-		elif npc.x >= 2500: npc.dir = -1.0
+		elif npc.x >= limit: npc.dir = -1.0
 		npc.phase += delta*npc.speed/7.0

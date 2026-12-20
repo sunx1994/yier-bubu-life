@@ -4,7 +4,8 @@ extends RefCounted
 const Road = preload("res://scripts/traffic.gd")
 const TILE := 20
 const WEST := -2460
-const EAST := 2780
+const EAST := 4380
+const MAIN_EAST := 2780
 const TOP := -704
 const BOTTOM := 1304
 const BLOCKS := [
@@ -17,6 +18,7 @@ var cursor:=0
 
 static func open(p:Vector2) -> bool:
 	if p.x<WEST or p.x>EAST or p.y<TOP or p.y>BOTTOM: return false
+	if p.x>MAIN_EAST: return p.y<=-385
 	var dx:=absf(absf(p.x)-1280.)
 	if p.y < 320:
 		return p.y<=-385 or (dx>=141 and dx<=195)
@@ -33,7 +35,7 @@ static func open(p:Vector2) -> bool:
 
 func build() -> void:
 	if grid.region.size.x!=0: return
-	grid.region=Rect2i(-123,-35,263,101)
+	grid.region=Rect2i(-123,-35,343,101)
 	grid.cell_size=Vector2.ONE*TILE
 	grid.diagonal_mode=AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	grid.default_compute_heuristic=AStarGrid2D.HEURISTIC_OCTILE

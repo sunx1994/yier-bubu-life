@@ -13,6 +13,8 @@ const CINEMA_BLOCKS := [Rect2(0,0,7.6,3.125),Rect2(0,5.125,2.125,3.75),
 	Rect2(9.75,3.75,8.875,1.375),Rect2(9.75,6.125,8.875,1.375),Rect2(9.75,8.5,8.875,1.5)]
 const GATE := Rect2(7.125,3.875,.875,2.75)
 const TRACKS := [[392,493,587,659,587,440,349,392],[523,659,784,880,784,659,587,523],[294,440,587,659,587,440,330,392]]
+const Specialty=preload("res://scripts/specialty.gd")
+const Dining=preload("res://scripts/dining.gd")
 const Crowd=preload("res://scripts/service_view.gd")
 var crowd:=Crowd.new()
 var pal := Companion.new()
@@ -32,6 +34,9 @@ func clear() -> void:
 
 func restore(c) -> void:
 	var l=c.life
+	if crowd.linked and (l.place!="store" or not l.flags.has("mall_floor")):
+		crowd.player_leaves()
+		crowd=Crowd.new()
 	if l.panel in PANELS: l.panel=""
 	if l.place=="street":
 		if l.panel in ["cafe","mart","cloth","snackbar"]: l.panel=""
@@ -44,19 +49,29 @@ func restore(c) -> void:
 		l.panel=""
 		return
 	fresh=true
+	layout(l)
+	if l.flags.has("mall_floor"):
+		c.mall.flow.prepare(c.mall,l)
+		crowd=c.mall.flow.branches[kind].crowd
+	else:
+		crowd.reset(self,l.day)
+	var p=l.flags.get("shop_feet")
+	c.room_pos=p if p is Vector2 and p.is_finite() and can_stand(p) and not locked(l,p) else spots.shop_exit
+	pal.reset(Vector2(nearest(c.room_pos+Vector2(1.75,0)))/GRID)
+	if locked(l,pal.feet): pal.reset(c.room_pos-Vector2(1.75,0))
+
+func layout(l) -> void:
 	spots={"shop_exit":Vector2(10,8.875),"cash":Vector2(6.5,7.5),"seat":Vector2(13.5,7.5)}
 	for j in 3: spots[RACKS[j]]=Vector2(3.5+j*6.5,3.25 if kind in NOOK else 2.625)
 	if kind=="cinema":
 		spots={"shop_exit":Vector2(4.5,8.875),"cash":Vector2(3.5,3.5),"popcorn":Vector2(1.5,3.5),
 			"verify":Vector2(6.625,5.25),"seat":Vector2(13.5,5.625)}
+	elif kind in Catalog.FOOD:
+		spots.seat=Vector2(14.25,Dining.PLAYER_Y)
+		if kind=="restaurant": spots.rack1=Vector2(10.,4.)
 	elif kind not in NOOK:
 		spots.seat=Vector2(14.25,7.375)
 	configure(l)
-	crowd.reset(self,l.day)
-	var p=l.flags.get("shop_feet")
-	c.room_pos=p if p is Vector2 and p.is_finite() and can_stand(p) and not locked(l,p) else spots.shop_exit
-	pal.reset(Vector2(nearest(c.room_pos+Vector2(1.75,0)))/GRID)
-	if locked(l,pal.feet): pal.reset(c.room_pos-Vector2(1.75,0))
 
 func configure(l) -> void:
 	if kind=="cinema":
@@ -66,7 +81,14 @@ func configure(l) -> void:
 	elif kind in NOOK:
 		build_grid(Vector2i(20,10),Plan.YAW,Rect2(.5,1.625,19,7.875),[
 			Rect2(1.25,1.5,4.5,1.5),Rect2(7.75,1.5,4.5,1.5),Rect2(14.25,1.5,4.5,1.5),
-			Rect2(0,5.125,6.125,4.875),Rect2(13.875,5.125,6.125,4.875)])
+			Rect2(0,5.125,6.125,4.875),Rect2(13.875,5.125,6.125,4.875),
+			Rect2(8.25,4.625,3.5,1.5)])
+	elif kind in Catalog.FOOD:
+		var blocks:=[Rect2(0,5.875,6.125,4.125),Rect2(18.25,8.25,1.75,1.75)]
+		for y in [Dining.GUEST_Y,Dining.PLAYER_Y]:
+			blocks.append(Rect2(14.625,y-1.,3.625,2.125))
+		if kind=="restaurant": blocks.append(Rect2(7.5,0,4.875,3.625))
+		build_grid(Vector2i(20,10),Plan.YAW,Rect2(.5,2.125,19,7.375),blocks)
 	else:
 		build_grid(Vector2i(20,10),Plan.YAW,Rect2(.5,2.125,19,7.375),[
 			Rect2(0,5.875,6.125,4.125),Rect2(14.625,5.875,3.625,2.875),Rect2(18.25,8.25,1.75,1.75)])
@@ -92,6 +114,7 @@ func locked(l,p:Vector2) -> bool:
 	return kind=="cinema" and not l.flags.has("checked") and p.x>=7.125
 
 func entrance(c,shop:String) -> Vector2:
+	if shop=="mall": return c.Mall.DOOR
 	if shop in Catalog.MAIN: return Vector2(Catalog.MAIN[shop],334)
 	return c.City.HIGHLIGHTS[shop][0]
 
@@ -134,10 +157,10 @@ func outside(c,id:String) -> bool:
 		return true
 	if id.begins_with("door_"):
 		var shop:=id.trim_prefix("door_")
-		if shop in Catalog.TITLES: depart(c,shop)
+		if shop in Catalog.TITLES or shop=="mall": depart(c,shop)
 		return true
 	if id=="cafe": id="shop0" if l.position.x<1280 else "shop1"
-	if not (id in Catalog.DOORS or id=="stroll" or id in c.City.RIVERS): return false
+	if not (id in Catalog.DOORS or id in ["mall","stroll"] or id in c.City.RIVERS): return false
 	var key:String=Catalog.DOORS.get(id,id)
 	c.stop_route()
 	c.buttons.clear()
@@ -146,7 +169,7 @@ func outside(c,id:String) -> bool:
 		l.panel="outing"
 		c.play_cue("pop")
 	elif key=="stroll":
-		c.message("下班后可约好感达到 25 的同事，每天一次。")
+		c.message("周末或下班后可约好感达到 25 的同事，每天一次。")
 	elif key in c.City.RIVERS: return false
 	else: depart(c,key)
 	return true
@@ -159,6 +182,13 @@ func depart(c,shop:String) -> void:
 		return
 	c.stop_route()
 	c.City.park(l)
+	if shop=="mall":
+		c.mall.enter(c)
+		return
+	enter_store(c,shop)
+
+func enter_store(c,shop:String) -> void:
+	var l=c.life
 	l.place="store"
 	l.flags.shop=shop
 	l.flags.erase("shop_feet")
@@ -173,6 +203,9 @@ func depart(c,shop:String) -> void:
 
 func leave(c) -> void:
 	var l=c.life
+	if l.flags.has("mall_floor"):
+		c.mall.back_from_store(c,kind)
+		return
 	recent=kind
 	l.position=entrance(c,kind)+Vector2(0,34 if kind not in Catalog.MAIN else 4)
 	l.place="street"
@@ -185,13 +218,14 @@ func leave(c) -> void:
 func seat_peer() -> Vector2:
 	if kind=="cinema": return Vector2(14.875,5.625)
 	if kind in NOOK: return Vector2(17.75,4.75)
-	return Vector2(17.625,5.5)
+	return Vector2(17.625,6.5) if kind in Catalog.FOOD else Vector2(17.625,5.5)
 
 func tick(c,dt:float) -> void:
 	var l=c.life
 	if l.place=="store":
 		if c.room_pos.distance_to(spots.shop_exit)>1.25: fresh=false
 		crowd.tick(self,c,dt)
+		if crowd.linked: c.mall.flow.tick(c.mall,c,dt,kind)
 	if recent!="" and (l.place!="street" or l.position.distance_to(entrance(c,recent))>97.): recent=""
 	if c.animation=="listen":
 		var n:=int((c.duration-c.timer)*3)
@@ -203,7 +237,7 @@ func tick(c,dt:float) -> void:
 		if c.animation!="train": pal.follow_street(c,dt)
 	elif l.place=="store":
 		var target:=Vector2.INF
-		if waiting or c.room_action=="seat" or c.animation in ["show","listen","meal","sit_read","discuss"] or l.panel=="reader":
+		if waiting or c.room_action=="seat" or c.animation in ["show","listen","table","meal","sit_read","discuss"] or l.panel=="reader":
 			target=seat_peer()
 		if Crowd.YOU in crowd.line:
 			target=Vector2(3.5,6.5) if kind=="cinema" else Vector2(7.375,5.5)
@@ -269,11 +303,12 @@ func caption(c,id:String) -> String:
 	if id=="quit_line": return "离开队伍"
 	if id in RACKS: return Catalog.DISPLAYS[kind][RACKS.find(id)]
 	if id=="seat":
+		if kind=="restaurant": return "入座等菜"
 		return {"books":"坐下试读","cinema":"入座观影","gallery":"聊聊画作","record":"放唱片"}.get(kind,"入座享用" if kind in Catalog.FOOD else "坐下休息")
 	if id=="cash":
 		if kind=="cinema": return "售票台"
 		if kind=="books": return "买下这本" if selection(c.life)>=0 else "收银台"
-		if kind in NOOK: return "问店员"
+		if kind in NOOK: return "请店员试音" if kind=="record" else "请店员装框"
 		return "去结账"
 	return {"verify":"检票","popcorn":"爆米花","shop_exit":"离开店铺"}.get(id,"逛逛")
 
@@ -338,12 +373,14 @@ func command(c,id:String) -> bool:
 		if kind=="cinema":
 			if not l.flags.has("ticket"): show_panel(c,"tickets")
 			else: c.message("今天的票已经买好啦。")
-		elif kind in ["record","gallery"]: c.message("先去后排选一件喜欢的作品，再到右边坐下吧。")
+		elif kind in ["record","gallery"]:
+			if selection(l)<0: c.message("先去后排挑一件喜欢的作品吧。")
+			else: start(c,"demo",Specialty.duration(self,c))
 		elif selection(l)<0: c.message("先去后排挑选一下吧。")
 		elif kind=="books" and selection(l) in l.library: c.message("这本书已经在家里了。")
 		elif kind=="books" or not l.flags.has("paid_"+kind): show_panel(c,"take")
 		else: c.message("已经付过钱，去窗边坐下吧。")
-		if l.panel=="": crowd.player_leaves()
+		if l.panel=="" and c.timer<=0: crowd.player_leaves()
 	elif id=="verify":
 		if l.flags.has("checked"): c.message("票已检过，沿过道入座。")
 		elif not l.flags.has("ticket"): c.message("请先去售票台买票。")
@@ -376,7 +413,8 @@ func choose(c,index:int) -> void:
 		return
 	l.flags.selection=index
 	c.play_cue("tap")
-	if kind=="record": c.message("选中「"+label(l)+"」，带去右边试听。")
+	if kind=="record": c.message("可去左边请店员试音，也可以去右边坐下听。")
+	elif kind=="gallery": c.message("可请左边店员装框，或去右边沙发欣赏。")
 	elif kind=="books": c.message("拿到了"+label(l)+"，可以去右边试读，或到左边买下。")
 	elif kind=="gallery": c.message("去右边的沙发坐坐，聊聊这幅画吧。")
 	else: c.message(label(l)+"  ·  %d 金币，去左边收银台结账。"%cost(c,selected_id(l)))
@@ -419,14 +457,15 @@ func panel_input(c,id:String) -> void:
 			c.message("电影票要 12 金币，今天先逛逛吧。")
 		elif not l.flags.has("ticket"):
 			rack=i
-			start(c,"ticket",1.95)
+			start(c,"ticket",Specialty.duration(self,c))
 	elif menu=="take" and i==0:
 		l.panel=""
 		if kind=="books":
 			if l.coins<Catalog.BOOK_COST: c.message("还差 %d 金币。"%(Catalog.BOOK_COST-l.coins))
-			elif selection(l) not in l.library: start(c,"pay",2.3)
+			elif selection(l) not in l.library: start(c,"pay",Specialty.duration(self,c))
 		elif affordable(c,selected_id(l)):
-			start(c,"pay",Crowd.LATTE_TIME if selected_id(l)=="coffee" else 2.3)
+			var seconds:=2.1 if kind=="restaurant" else Specialty.duration(self,c)
+			start(c,"pay",Crowd.LATTE_TIME if selected_id(l)=="coffee" else seconds)
 	if menu in ["tickets","take"] and l.panel=="" and c.timer<=0: crowd.player_leaves()
 	c.buttons.clear()
 	c.save()
@@ -443,6 +482,7 @@ func start(c,id:String,seconds:float) -> void:
 
 func seat(c) -> void:
 	match kind:
+		"restaurant": crowd.dining.order_player(self,c)
 		"cinema": start(c,"show",11.)
 		"books": start(c,"sit_read",1.25)
 		"record":
@@ -463,6 +503,7 @@ func reward(c,id:String,msg:String) -> void:
 
 func celebrate(c,msg:String) -> void:
 	var l=c.life
+	if l.place=="store" and l.flags.has("mall_floor"): c.mall.stamp(l)
 	if pal.who(l)>=0 and not l.flags.has("outing_done"):
 		l.flags.outing_done=true
 		l.change(0,0,[0,0,0,12,4])
@@ -472,6 +513,7 @@ func celebrate(c,msg:String) -> void:
 
 func checkout(c) -> void:
 	var l=c.life
+	var before:int=l.coins
 	var item:=selected_id(l)
 	if kind=="books":
 		if l.coins<Catalog.BOOK_COST or selection(l) in l.library: return
@@ -482,7 +524,8 @@ func checkout(c) -> void:
 		if kind in Catalog.FOOD:
 			l.coins-=cost(c,item)
 			l.flags["paid_"+kind]=selection(l)
-			c.message("接到拿铁啦，去右边坐下慢慢喝。" if item=="coffee" else "已付款，带上"+label(l)+"去右边坐下吧。")
+			if kind=="restaurant": c.message("拿到点菜单啦。去右下角入座，服务员会来上菜。")
+			else: c.message("接到拿铁啦，去右边坐下慢慢喝。" if item=="coffee" else "已付款，带上"+label(l)+"去右边坐下吧。")
 		elif item in Catalog.EXTRA:
 			var data:Array=Catalog.EXTRA[item]
 			l.change(data[0],data[1],data[2])
@@ -492,12 +535,14 @@ func checkout(c) -> void:
 		else:
 			c.message(l.execute(item))
 			l.flags.erase("selection")
+	if l.flags.has("mall_floor") and kind not in Catalog.FOOD and l.coins<before: c.mall.stamp(l)
 	c.play_cue("done")
 
 func finish(c,id:String) -> void:
 	var l=c.life
-	if id in ["pay","ticket"]: crowd.player_leaves()
+	if id in ["pay","ticket","demo"]: crowd.player_leaves()
 	match id:
+		"demo": c.message("店员帮你准备好了，去右边坐坐吧。")
 		"pay": checkout(c)
 		"ticket":
 			if not l.flags.has("ticket") and l.coins>=c.City.HIGHLIGHTS.cinema[4]:

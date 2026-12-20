@@ -15,6 +15,8 @@ const City=preload("res://scripts/city_view.gd")
 var city:=City.new()
 const Store=preload("res://scripts/shop_view.gd")
 var store:=Store.new()
+const Mall=preload("res://scripts/mall_view.gd")
+var mall:=Mall.new()
 var road:=Boulevard.new()
 var step_phase := 0.0
 var walking := false
@@ -92,6 +94,9 @@ const FLOWER := Vector2(-2190, 368)
 const CROSSINGS := Traffic.JUNCTIONS
 
 func paint_world() -> void:
+	if life.place=="mall":
+		mall.draw(self)
+		return
 	if life.place=="store":
 		store.draw(self)
 		return
@@ -119,10 +124,10 @@ func dressed() -> bool:
 	return life.coat or life.scarf or life.hat
 
 # The bear, paw cutout, portrait and film camera all use the same UV transform.
-func clothes(key: String, dst: Rect2, src: Rect2, tint := Color.WHITE) -> void:
-	if not dressed() or not Outfits.LAYERS.has(key): return
+func clothes(key: String, dst: Rect2, src: Rect2, tint := Color.WHITE, outfit:=[]) -> void:
+	if not Outfits.LAYERS.has(key) or (outfit.is_empty() and not dressed()): return
 	var layers: Array = Outfits.LAYERS[key]
-	var enabled := [life.coat,life.scarf,life.hat]
+	var enabled := [life.coat,life.scarf,life.hat] if outfit.is_empty() else outfit
 	for i in 3:
 		var item: Array = layers[i]
 		if not enabled[i] or item.is_empty(): continue
@@ -155,6 +160,7 @@ func blinking() -> bool:
 const CAREER_COLORS := [Color("29867b"), Color("be612b"), Color("436a99")]
 
 func suggested() -> String:
+	if life.place=="mall": return mall.primary(self)
 	if life.place=="store": return store.primary(self)
 	if life.place=="street" and life.panel=="" and timer<=0:
 		return city.near_action(self)
@@ -334,10 +340,12 @@ func signal_lamp(world_x: float, world_y: float, vertical: bool) -> void:
 	disk(p + Vector2(0, -46), 6, Color("5dde78") if grn_on else Color("245038"), INK, 1)
 
 func street() -> void:
-	var evening := life.flags.has("off")
+	var evening := life.minutes>=1080 if life.weekend() else life.flags.has("off")
 	var cam:=Vector2(camera_x,camera_y)
 	if camera_x<0: draw_texture_rect(tex("city/district_west"),Rect2(Vector2(-2560,-1240)-cam,Vector2(2560,2970)),false)
 	if camera_x> -1280: draw_texture_rect(tex("city/district_east"),Rect2(Vector2(0,-1240)-cam,Vector2(2880,2970)),false)
+	if camera_x>1600:
+		draw_texture_rect(tex("mall/plaza"),Rect2(Vector2(2880,-1240)-cam,Vector2(1600,1240)),false)
 	city.gates(self,cam,false)
 	# A parked rental marks the pickup point. Use the same vehicle model as the rider.
 	if not City.bikes(life):

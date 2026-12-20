@@ -8,11 +8,10 @@ class Recording extends "res://scripts/game.gd":
 
 	func play_cue(id:String) -> void:
 		if life.muted: return
-		if id in ["grinder","espresso","foam","cup"] and not audio.sounds.has(id):
-			audio.sounds[id]=audio.cafe_sound(id)
-		if not audio.sounds.has(id): return
+		var sound:=audio.sound_for(id)
+		if sound==null: return
 		samples.resize(2*roundi(elapsed*audio.RATE))
-		samples.append_array(audio.sounds[id].data)
+		samples.append_array(sound.data)
 
 	func finish_audio() -> Error:
 		var wav:=AudioStreamWAV.new()

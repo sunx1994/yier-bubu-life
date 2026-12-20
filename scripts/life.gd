@@ -3,7 +3,7 @@ extends RefCounted
 
 const NAMES = ["饱腹", "精力", "卫生", "社交", "娱乐"]
 const Colleagues = preload("res://scripts/colleagues.gd")
-const SAVE_FIELDS = ["library", "bonds", "day", "minutes", "coins", "morning_coins", "needs", "place", "flags", "work", "position", "distance", "panel", "muted", "rank", "xp", "scarf", "plant", "lamp", "coat", "hat", "job", "raised", "lease", "sofa", "shelf", "kitchen", "friend"]
+const SAVE_FIELDS = ["souvenirs", "library", "bonds", "day", "minutes", "coins", "morning_coins", "needs", "place", "flags", "work", "position", "distance", "panel", "muted", "rank", "xp", "scarf", "plant", "lamp", "coat", "hat", "job", "raised", "lease", "sofa", "shelf", "kitchen", "friend"]
 const JOB_NAME := ["薄荷事务所", "橙页设计室", "北窗出版社"]
 const JOB_BASE := [100, 90, 115]
 # The same shift data drives the offer, the task preview and the final settlement.
@@ -24,7 +24,7 @@ const SHIFTS := [
 const EVENT_TEXT := ["邻居送来一碗热粥。", "早高峰堵了一小会。", "同事请你喝了奶茶。"]
 const EVENT_DELTA := [[18, 4, 0, 6, 4], [0, -8, 0, 0, -4], [-2, 6, 0, 12, 8]]
 const FILE = "user://bear_day_v1.cfg"
-const PLACES = ["bed", "home", "street", "store", "lobby", "office", "night", "report"]
+const PLACES = ["bed", "home", "street", "store", "mall", "lobby", "office", "night", "report"]
 const HOME = 2220.0
 const OFFICE = 370.0
 const CHECK_IN := 9 * 60
@@ -59,6 +59,7 @@ var kitchen := false
 var friend := false
 var bonds := {}
 var library := []
+var souvenirs := {}
 var scarf := false
 var plant := false
 var lamp := false
@@ -66,6 +67,19 @@ var coat := false
 var hat := false
 var venue := 1
 var greet_note := ""
+
+func weekday() -> String:
+	return ["周一","周二","周三","周四","周五","周六","周日"][posmod(day-1,7)]
+
+func weekend() -> bool:
+	# Decide at the start of a day. Older saves already mid-shift finish
+	# that shift normally, even if it falls on a new calendar weekend.
+	return flags.has("weekend") or (place in ["bed","home"] and posmod(day-1,7)>=5)
+
+func start_weekend() -> void:
+	if weekend():
+		flags.weekend=true
+		flags.off=true
 
 func clock() -> String:
 	return "%02d:%02d" % [minutes / 60, minutes % 60]
@@ -154,6 +168,7 @@ func new_day() -> void:
 	work = 0
 	distance = 0
 	place = "bed"
+	start_weekend()
 
 func rank_name() -> String:
 	return ["实习生", "专员", "主管", "经理", "合伙人"][mini(rank, 4)]
@@ -173,6 +188,7 @@ func salary_base() -> int:
 func total_pay() -> int:
 	# Never recalculate an already-paid shift after a raise or a job change.
 	if flags.has("paid"): return int(flags.paid)
+	if weekend(): return 0
 	return salary_base() + (20 if flags.has("bonus") else 0) - (10 if flags.has("late") else 0)
 
 # A single transaction per action, including the boss decision and the paycheck.
@@ -195,9 +211,10 @@ func serve(id:String) -> String:
 func act(id: String) -> String:
 	match id:
 		"wake":
+			start_weekend()
 			place = "home"
 			change(0, 5, [-1, -1, 0, 0, 0])
-			return "早呀，先去洗个脸吧。"
+			return "今天休息！洗漱后去松果商场逛逛吧。" if weekend() else "早呀，先去洗个脸吧。"
 		"snooze":
 			change(0, 30, [-6, 10, 0, 0, 2])
 			return "又睡了半小时，真舒服。"
@@ -212,10 +229,12 @@ func act(id: String) -> String:
 			change(0, 20, [45, 5, -2, 0, 4])
 			return "热乎乎的，吃饱啦！"
 		"out":
+			start_weekend()
 			flags.erase("home_feet")
 			flags.erase("ingredient")
 			place = "street"
 			position = Vector2(HOME, 413)
+			if weekend(): return "今天不用上班，按 M 去松果商场，按 C 约朋友。"
 			return "09:00 前到公司，可步行、骑车或乘地铁。"
 		"cafe":
 			panel = "cafe"
@@ -292,6 +311,7 @@ func act(id: String) -> String:
 		"return":
 			place = "night"
 			flags.erase("partner")
+			if weekend(): return "到家啦，还可以再出门逛逛。"
 			minutes = maxi(minutes, int(SHIFTS[job_index()].end) + 90)
 			return "到家啦，今晚想做什么？"
 		"dinner":
@@ -307,6 +327,7 @@ func act(id: String) -> String:
 			var before := rank
 			var previous_job := job_index()
 			new_day()
+			if weekend(): return weekday()+"休息，松果商场有集章活动！"
 			if job_index() != previous_job:
 				return "今天去%s报到，%s，日薪 %d。" % [job_name(),rank_name(),salary_base()]
 			if rank > before: return "晋升为%s，底薪现在是 %d。" % [rank_name(), salary_base()]
@@ -432,6 +453,7 @@ func act(id: String) -> String:
 	return ""
 
 func execute(id: String) -> String:
+	if id in ["enter","lobby","lift"] and weekend(): return "今天休息，周一再来吧。"
 	if id in Colleagues.CHOICES: return Colleagues.apply(self,id)
 	if id=="chat" and (place!="office" or work>=3 or Colleagues.talked(self,job_index()*2)): return ""
 	if id=="lunch" and (place!="office" or work>=3 or flags.has("lunch")): return ""

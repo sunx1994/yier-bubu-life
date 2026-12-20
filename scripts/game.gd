@@ -23,6 +23,7 @@ func _ready() -> void:
 
 func sync_camera() -> void:
 	store.restore(self)
+	if life.place=="mall": mall.restore(self)
 	if life.place in ["bed", "home", "night"]:
 		flat.setup(life)
 		room_pos = Flat.DOOR if life.place == "night" else Flat.START
@@ -50,11 +51,14 @@ func sync_camera() -> void:
 	vertical = 0
 
 func follow_street() -> void:
-	camera_x=clampf(life.position.x-640,WORLD_LEFT,1600)
-	camera_y=clampf(life.position.y-390,-1240,1010)
+	var north:=life.position.y<=-385
+	camera_x=clampf(life.position.x-640,WORLD_LEFT,3200 if north else 1600)
+	var plaza:=smoothstep(2230.,3220.,life.position.x) if north else 0.
+	camera_y=clampf(life.position.y-390.-131.*plaza,-1240,1010)
 
 func save() -> void:
 	if life.place=="store": life.flags.shop_feet=room_pos
+	if life.place=="mall": life.flags.mall_feet=room_pos
 	if testing: return
 	if life.place in ["home","night"]: life.flags.home_feet = room_pos
 	if life.place=="office": life.flags.office_feet = room_pos
@@ -92,7 +96,8 @@ func _process(delta: float) -> void:
 		if timer > 0:
 			if animation=="work" and not life.muted and not testing:
 				acting.key_tap(duration-timer,minf(duration,duration-timer+delta))
-			timer = maxf(0,timer-delta)
+			# A restaurant order advances with the server, never on a fixed deadline.
+			if animation!="table": timer = maxf(0,timer-delta)
 			if timer <= 0:
 				var done := animation
 				animation = ""
@@ -102,9 +107,10 @@ func _process(delta: float) -> void:
 					pending = ""
 		elif life.place == "street" and life.panel == "":
 			walk(minf(delta,0.1))
-		elif life.place in ["home","night","office","store"] and life.panel == "":
+		elif life.place in ["home","night","office","store","mall"] and life.panel == "":
 			walk_room(minf(delta,0.1))
 		store.tick(self,minf(delta,.1))
+		if life.place=="mall": mall.tick(self,minf(delta,.1))
 		for i in 5:
 			if animation=="work":
 				displayed[i] = lerpf(life.needs[i],acting.target_stats[i],acting.progress(duration-timer))
@@ -116,6 +122,7 @@ func stop_route() -> void:
 	flat.clear()
 	hq.clear()
 	store.clear()
+	mall.clear()
 	destination = Vector2(-1,-1)
 	auto_action = ""
 	has_route = false
@@ -128,13 +135,19 @@ func action_time(id: String) -> float:
 	if CLIPS.has(id): return float(CLIPS[id][2])
 	return float(LENGTHS.get(id, 0.0))
 
+func navigator():
+	match life.place:
+		"mall": return mall
+		"store": return store
+		"office": return hq
+		_: return flat
+
 func walk_room(delta: float, input_dir := Vector2.ZERO) -> void:
 	if not testing:
 		input_dir = Vector2(
 			int(Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT))-int(Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT)),
 			int(Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN))-int(Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP)))
-	var office := life.place=="office"
-	var nav = store if life.place=="store" else (hq if office else flat)
+	var nav = navigator()
 	var was_walking := walking
 	var before := room_pos
 	if input_dir != Vector2.ZERO:
@@ -144,7 +157,7 @@ func walk_room(delta: float, input_dir := Vector2.ZERO) -> void:
 	elif room_dest.x >= 0:
 		room_pos = nav.advance(before, delta)
 	if room_pos.distance_to(Flat.SPOTS.fridge) > 1.2: flat.door_open = false
-	var diff := HQ.screen(room_pos)-HQ.screen(before) if office or life.place=="store" else Flat.screen(room_pos)-Flat.screen(before)
+	var diff := HQ.screen(room_pos)-HQ.screen(before) if life.place in ["office","store","mall"] else Flat.screen(room_pos)-Flat.screen(before)
 	walking = diff.length() > 0.01
 	if walking:
 		if absf(diff.x) > 0.01: facing_right = diff.x > 0
@@ -165,7 +178,7 @@ func walk_room(delta: float, input_dir := Vector2.ZERO) -> void:
 func target_floor(goal: Vector2, id := "") -> bool:
 	if life.place=="store" and id!="cash": store.crowd.player_leaves()
 	stop_route()
-	var nav = store if life.place=="store" else (hq if life.place=="office" else flat)
+	var nav = navigator()
 	if life.place=="store" and store.locked(life,goal):
 		message("先到检票口验票，再进入影厅。")
 		return false
@@ -211,6 +224,7 @@ func route(x: float, y: float, on_arrival: String) -> void:
 func doorway() -> String:
 	if life.place != "street" or life.panel != "" or paused or timer > 0:
 		return ""
+	if life.position.distance_to(Mall.DOOR)<22. and not City.bikes(life): return "mall"
 	if life.position.distance_to(PARK) < 52:
 		return "park"
 	if life.position.y > 325 or life.position.y<320 or City.bikes(life):
@@ -281,6 +295,7 @@ func walk(delta: float, input_dir:=Vector2.ZERO) -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		var key: Key = event.keycode
+		if not paused and timer<=0 and life.place=="mall" and mall.key(self,key): return
 		if not paused and timer<=0 and store.key(self,key): return
 		if not paused and life.place=="office" and hq.social_key(self,key): return
 		if not paused and life.place=="street" and timer<=0:
@@ -291,7 +306,7 @@ func _input(event: InputEvent) -> void:
 			if life.panel=="outing" and key in [KEY_E,KEY_ENTER,KEY_SPACE]:
 				request("alone")
 				return
-			if life.panel=="metro" and key>=KEY_1 and key<=KEY_5:
+			if life.panel=="metro" and key>=KEY_1 and key<=KEY_6:
 				request("rail"+str(key-KEY_1))
 				return
 			if key==KEY_M and life.panel in ["","atlas"]:
@@ -324,7 +339,7 @@ func _input(event: InputEvent) -> void:
 		elif not paused and timer <= 0 and life.panel == "":
 			if life.place=="street" and p.y>=91 and p.y<600:
 				route(p.x+camera_x,p.y+camera_y,"")
-			elif life.place in ["office","store"]:
+			elif life.place in ["office","store","mall"]:
 				var goal := HQ.floor_at(p)
 				if Rect2(0,0,20,10).has_point(goal): target_floor(goal)
 			elif life.place in ["home","night"]:
@@ -341,7 +356,7 @@ func interact(id: String) -> void:
 			paused = not paused
 			audio.stream_paused=paused
 			confirming = false
-			if animation!="pay": play_cue("pop")
+			if animation not in ["pay","table","demo"]: play_cue("pop")
 			save()
 			return
 		"mute":
@@ -383,6 +398,9 @@ func interact(id: String) -> void:
 			return
 	if timer > 0 or paused or id == "": return
 	if life.place=="office" and hq.social_action(self,id): return
+	if life.place=="mall":
+		mall.command(self,id)
+		return
 	if store.command(self,id): return
 	if city.command(self,id): return
 	if life.place=="street" and life.panel=="" and id.begins_with("south"):
@@ -466,7 +484,8 @@ func interact(id: String) -> void:
 		facing_right = traffic.talk_x > life.position.x
 		vertical = 0
 		var weather := ["阳光正好，去公园坐坐吧。", "今天风好舒服。", "雨天路滑，慢点走。", "下雪了，记得戴围巾。"]
-		var lines := ["西街的花开了，去看看吧。","下班啦？明天见！" if life.flags.has("off") else "早呀，今天也加油！",weather[life.day%4]]
+		var hello:="下班啦？明天见！" if life.flags.has("off") else "早呀，今天也加油！"
+		var lines := ["松果广场往北街东边走。","周末去商场集章吧！" if life.weekend() else hello,weather[life.day%4]]
 		life.greet_note = lines[int(npc.kind)]
 		if int(npc.pet) == 0: life.greet_note = "它一见你就摇尾巴！"
 		if int(npc.pet) == 1: life.greet_note = "小白今天也在等你呢。"
@@ -486,6 +505,9 @@ func interact(id: String) -> void:
 	else: commit(id)
 
 func commit(id: String) -> void:
+	if life.place=="mall":
+		mall.finish(self,id)
+		return
 	if life.place=="store":
 		store.finish(self,id)
 		return

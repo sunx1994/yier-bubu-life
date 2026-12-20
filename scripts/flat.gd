@@ -69,6 +69,7 @@ func options(l) -> Array:
 		if l.day>=3 and not l.flags.has("event"): ids.append("event")
 	elif l.place=="night":
 		ids.append("sleep")
+		if l.weekend(): ids.append("out")
 		for key in ["play","visit","bath","relax"]:
 			if not l.flags.has(key): ids.append(key)
 		if not l.library.is_empty() or (l.shelf and not l.flags.has("read")): ids.append("read")
@@ -101,6 +102,8 @@ func primary(c) -> String:
 func caption(id: String, l) -> String:
 	var step := ingredient(l)
 	match id:
+		"out":
+			if l.weekend(): return "出门逛街"
 		"fridge":
 			if not hungry(l): return "关冰箱" if door_open else "查看冰箱"
 			if step=="hand": return "放回鸡蛋"

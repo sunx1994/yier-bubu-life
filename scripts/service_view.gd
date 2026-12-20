@@ -1,13 +1,17 @@
 extends "res://scripts/shop_crowd.gd"
 ## The camera is shared by floor, staff, props and actors. All coordinates
 ## below refer to the unscaled 1280 x 720 counter render.
+const Scene=preload("res://scripts/dining_view.gd")
+const Specialty=preload("res://scripts/specialty.gd")
 const UNIFORM:={"cafe":0,"restaurant":1,"snackbar":1,"bakery":1,"mart":2,"flower":3,"cloth":3,
 	"books":4,"gallery":4,"record":5,"cinema":5}
-const GOODS:={"cafe":[2,12,13],"snackbar":[13,11,10],"restaurant":[10,10,10],"flower":[9,9,9],
-	"books":[6,6,6],"record":[8,8,8],"gallery":[7,7,7],"cloth":[4,14,5],"mart":[15,4,5],
-	"bakery":[13,13,12],"cinema":[7,7,7]}
-
 func focus(s,c) -> void:
+	if s.kind=="restaurant":
+		Scene.focus(c,dining)
+		return
+	if Specialty.handles(s,c,self):
+		Specialty.focus(s,c,self,progress(c))
+		return
 	if c.animation!="pay" or not is_coffee(s,c): return
 	var t:=progress(c)
 	var blend:=smoothstep(0.,.135,t)*(1.-smoothstep(.929,1.,t))
@@ -18,7 +22,10 @@ func focus(s,c) -> void:
 
 func instruction(s,c) -> String:
 	if YOU in line and not player_turn(): return "前面还有 %d 位  ·  正在排队"%line.find(YOU)
+	if c.animation=="table": return s.label(c.life)+"  ·  "+dining.status()
 	if not player_turn(): return ""
+	if progress(c)>=0. and Specialty.handles(s,c,self):
+		return Specialty.hint(s,c,self,progress(c))
 	if c.animation=="pay":
 		if is_coffee(s,c):
 			var t:=progress(c)
@@ -26,14 +33,14 @@ func instruction(s,c) -> String:
 			if t<.54: return "萃取浓缩咖啡"
 			if t<.74: return "倒入热牛奶，拉个爱心"
 			return "你的热拿铁好了，请慢用！"
-		return "正在打包  ·  "+s.label(c.life)
+		return "下单  ·  "+s.label(c.life)+"  ·  领取点菜单"
 	if c.animation=="ticket": return "请收好电影票"
 	if c.room_action=="cash": return "轮到你了，去柜台吧"
 	return ""
 
-func prop(c,id:int,p:Vector2,size:=46.,angle:=0.) -> void:
+func prop(c,id:int,p:Vector2,size:=46.,angle:=0.,alpha:=1.) -> void:
 	c.local_frame(p,angle)
-	c.draw_texture_rect_region(c.tex("staff/goods"),Rect2(-size*.5,-size*.5,size,size),Rect2(id%4*100,id/4*100,100,100))
+	c.draw_texture_rect_region(c.tex("staff/goods"),Rect2(-size*.5,-size*.5,size,size),Rect2(id%4*100,id/4*100,100,100),Color(1.,1.,1.,alpha))
 	c.local_frame()
 
 func steam(c,p:Vector2,k:float) -> void:
@@ -85,9 +92,10 @@ func draw_till(s,c) -> void:
 				x-=1.36*smoothstep(.91,1.,t)
 			bob+=2.25*sin(t*70.) if t<.28 or (t>.68 and t<.84) else 0.
 		else:
-			var reach:=smoothstep(.4,.74,t)*(1.-smoothstep(.89,1.,t))
+			var reach:=smoothstep(.59,.805,t)*(1.-smoothstep(.89,1.,t))
 			x+=reach*(.47 if nook else 1.39)
-			pose=5+int(clock*7)%2 if t<.39 else (12 if t<.55 else (13 if t<.72 else (15 if t>.795 and t<.92 else 14)))
+			if Specialty.handles(s,c,self): pose=Specialty.pose(s,c,self,t)
+			else: pose=5+int(clock*7)%2 if t<.52 else (13 if t<.72 else 15)
 	elif taking or (player_turn() and c.room_action=="cash"):
 		pose=2 if mood<.8 else 5
 	elif mood<1.55 or (clock-idle_since<.94):
@@ -125,19 +133,14 @@ func draw_handoff(s,c) -> void:
 	if service==null and not cinema and t>.71:
 		var reach:=sin(PI*smoothstep(.71,.998,t))
 		dest+=Vector2(-1.-8.*reach,-3.-6.*reach-1.2*sin(c.elapsed*3.))
-	if cinema:
-		if t>.32:
-			var at:=Vector2(367,202).lerp(dest,smoothstep(.42,.88,t))
-			prop(c,7,at,49.,-.18)
+	if Specialty.handles(s,c,self):
+		Specialty.draw(s,c,self,t,dest)
 		return
-	if not is_coffee(s,c):
-		if t<.33: return
-		var slot:int=service.shelf if service!=null else clampi(s.selection(c.life),0,2)
-		var source:=Vector2(315,397) if s.kind in s.NOOK else Vector2(309,384)
-		var at:=source.lerp(Vector2(372,390),smoothstep(.39,.78,t)).lerp(dest,smoothstep(.76,.935,t))
-		at.y-=8.*sin(smoothstep(.33,.93,t)*PI)
-		var item:int=GOODS[s.kind][slot] if t<.53 or s.kind in ["books","record","gallery","flower"] else 4
-		prop(c,item,at,50.*smoothstep(.33,.42,t))
+	if s.kind=="restaurant":
+		if t>.27:
+			var paper:=Vector2(309,389).lerp(Vector2(378,391),smoothstep(.42,.79,t)).lerp(dest,smoothstep(.8,.94,t))
+			paper.y-=8.*sin(PI*smoothstep(.74,.96,t))
+			prop(c,7,paper,55.*smoothstep(.27,.42,t),-.17)
 		return
 	# Brew into a cup, carry it to the worktop, pour a heart, then pass it
 	# to the customer. A single shared trajectory prevents duplicate cups.
@@ -162,8 +165,11 @@ func draw_handoff(s,c) -> void:
 		prop(c,3,jug,43.,tilt*.8)
 	if t>.416: steam(c,cup-Vector2(0,9),smoothstep(.42,.54,t))
 
-func draw_patron(c,s,g:Shopper) -> void:
-	var p:=FloorPlan.screen(g.feet)
+func draw_patron(c,s,g:Shopper,projection:=Vector2.INF,alpha:=1.) -> void:
+	var p:=projection if projection.is_finite() else FloorPlan.screen(dining.guest_position(s,g))
+	if dining.seated(g):
+		Scene.patron(c,s,g,p)
+		return
 	var back:=absf(g.direction.y)>absf(g.direction.x) and g.direction.y<0.
 	var front:=absf(g.direction.y)>absf(g.direction.x) and g.direction.y>0.
 	var frame:=17 if back else (18 if front else 16)
@@ -177,20 +183,30 @@ func draw_patron(c,s,g:Shopper) -> void:
 	var uv:=Rect2(frame%12*144,(((g.id+look_offset)%5)*2+frame/12)*176,144,176)
 	var size:=.775 if not cinema else .70
 	var bob:=1.2*sin(clock*3.1+g.id)
-	c.shadow(p,57,15,.34)
+	c.shadow(p,57,15,.34*alpha)
 	c.local_frame(p+Vector2(0,bob),0.,Vector2(-size if mirror else size,size))
-	c.draw_texture_rect_region(c.tex("staff/visitors"),Rect2(-72,-148,144,176),uv)
+	c.draw_texture_rect_region(c.tex("staff/visitors"),Rect2(-72,-148,144,176),uv,Color(1.,1.,1.,alpha))
 	c.local_frame()
-	var item:int=GOODS[s.kind][g.shelf]
-	if g.stage=="browse" and g.delay<1.32:
+	if g.stage.begins_with("mall_"):
+		if g.bag>=0:
+			var swing:=.16*sin(g.phase*PI/4) if g.moving else .035*sin(clock*4.)
+			prop(c,g.bag,p+Vector2(21 if mirror else -21,-21+bob),48.,swing,alpha)
+	elif g.stage=="browse" and g.delay<1.32:
 		var u:=smoothstep(0.,.28,1.32-g.delay)
 		var at:=p+Vector2(30,-91-6*u+2*sin(clock*5.))
 		c.disk(at,17*u,Color("fff9e7"),Color("8c624d"),1.6)
-		prop(c,item,at,39.*u)
+		goods(c,s,g.shelf,at,41.*u)
 	elif g.stage=="queue" or (g.stage=="service" and progress(c)<.30):
 		var hand:=p+Vector2(19 if mirror else -19,-27+bob)
-		prop(c,item if s.kind not in s.Catalog.FOOD else 7,hand,38.,-.09)
-	elif g.bought:
-		var coffee:bool=s.kind=="cafe" and g.shelf==0
+		if s.kind in s.Catalog.FOOD: prop(c,7,hand,38.,-.09)
+		else: goods(c,s,g.shelf,hand,38.)
+	elif g.bought and not g.finished:
 		var at:=p+Vector2(20 if mirror else -20,-20+bob)
-		prop(c,item if coffee or cinema or s.kind=="flower" else 4+g.id%2,at,42.,sin(g.phase*PI/4.)*.12)
+		if s.kind=="restaurant": prop(c,7,at,38.,-.07)
+		elif s.kind in ["mart","cloth"] or (linked and g.stage=="leaving" and s.kind=="flower"): prop(c,4+g.id%2,at,42.,sin(g.phase*PI/4.)*.12)
+		else: goods(c,s,g.shelf,at,43.)
+
+func goods(c,s,slot:int,at:Vector2,size:float) -> void:
+	if s.kind=="restaurant": Scene.Chef.dish(c,at,slot,size*.6)
+	elif s.kind=="cafe" and slot==0: prop(c,2,at,size)
+	else: Specialty.item(c,s,slot,at,size)

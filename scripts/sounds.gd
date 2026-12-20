@@ -2,6 +2,7 @@ extends AudioStreamPlayer
 ## Tiny, local two-note cues. No sound assets or audio plug-ins required.
 const RATE := 22050
 const NOTES := {"tap":[587,740], "start":[523,659,784], "done":[659,880,987,1318], "sleep":[659,523,392], "no":[349,294], "pop":[740]}
+const KITCHEN:={"chop":1.24,"toss":2.04,"mix":1.8,"bell":.68,"scan":.21,"paper":.43,"stamp":.24}
 var sounds := {}
 
 func _ready() -> void:
@@ -52,9 +53,46 @@ func cafe_sound(cue:String) -> AudioStreamWAV:
 	wav.data=data
 	return wav
 
-func chime(cue: String) -> void:
+func kitchen_sound(cue:String) -> AudioStreamWAV:
+	var length:float=KITCHEN[cue]
+	var rng:=RandomNumberGenerator.new()
+	rng.seed=183
+	var wav:=AudioStreamWAV.new()
+	wav.format=AudioStreamWAV.FORMAT_16_BITS
+	wav.mix_rate=RATE
+	var data:=PackedByteArray()
+	data.resize(int(length*RATE)*2)
+	var low:=0.
+	for i in data.size()/2:
+		var t:=float(i)/RATE
+		var noise:=rng.randf_range(-1.,1.)
+		low=lerpf(low,noise,.26)
+		var sample:=0.
+		match cue:
+			"stamp","chop":
+				var beat:=fmod(t,.25)
+				var tone:=218.+int(t*4.)%3*44. if cue=="chop" else 124.
+				sample=(.62*sin(TAU*tone*beat)+.44*noise+.28*sin(5824.*beat))*exp(-53.*beat)
+			"bell": sample=(sin(5911.*t)+.54*sin(11830.*t)+.29*sin(15538.*t))*exp(-6.*t)*.64
+			"scan": sample=.56*sin(8168.*t)*(1.-smoothstep(.1,.19,t))
+			"paper": sample=(.29*noise+low*.65)*pow(sin(17.*t),2.)
+			"mix","toss":
+				var stir:=pow(absf(sin(5.5*t)),3.)
+				sample=low*(.18+.55*stir)
+				if cue=="toss": sample+=(noise-low)*(.16+.07*stir)+.48*noise*pow(absf(noise),58.)
+		var envelope:=smoothstep(0.,.005,t)*(1.-smoothstep(length-.055,length,t))
+		data.encode_s16(i*2,clampi(int(sample*envelope*16700),-32767,32767))
+	wav.data=data
+	return wav
+
+func sound_for(cue:String) -> AudioStreamWAV:
+	if cue in KITCHEN and not sounds.has(cue): sounds[cue]=kitchen_sound(cue)
 	if cue in ["grinder","espresso","foam","cup"] and not sounds.has(cue):
 		sounds[cue]=cafe_sound(cue)
-	if sounds.has(cue):
-		stream = sounds[cue]
+	return sounds.get(cue)
+
+func chime(cue: String) -> void:
+	var sound:=sound_for(cue)
+	if sound!=null:
+		stream = sound
 		play()
