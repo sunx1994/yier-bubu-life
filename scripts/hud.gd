@@ -1,5 +1,8 @@
 extends "res://scripts/world.gd"
 
+const PhoneView = preload("res://scripts/phone_view.gd")
+var phone := PhoneView.new()
+
 const LABEL := {
 	"wake":"起床", "snooze":"再睡一会", "wash":"去洗漱", "breakfast":"吃早餐", "out":"出门上班",
 	"cafe":"进咖啡店", "enter":"进大楼", "lift":"乘电梯", "director":"去见老板", "meeting":"开会",
@@ -22,24 +25,28 @@ func header() -> void:
 	stroke([Vector2(187,41),Vector2(187,67)],Color("d9c4ae"),2)
 	text_at(life.weekday(),Vector2(230,42),17,TEAL if life.weekend() else INK)
 	text_at("第 %d 天" % life.day,Vector2(230,64),14,FAINT)
-	paper(Rect2(971,25,139,57),28)
-	icon("coin",Vector2(1005,54),1)
-	text_at(str(life.coins),Vector2(1059,53),25,INK,1,true)
+	paper(Rect2(962,27,107,53),26)
+	icon("coin",Vector2(986,54),.84)
+	text_at(str(life.coins),Vector2(1032,53),mini(22,96 / str(life.coins).length()),INK,1,true)
+	phone.hud(self)
 	for i in 2:
-		var r := Rect2(1124+i*73,25,57,57)
+		var r := Rect2(1140+i*62,27,53,53)
 		var hot := hit(r,"mute" if i==0 else "pause")
-		paper(r,28,Color("ffedc0") if hot else CREAM)
+		paper(r,26,Color("ffedc0") if hot else CREAM)
 		icon(("mute" if life.muted else "sound") if i==0 else "pause",r.get_center(),1.09)
 
-func footer() -> void:
-	paper(Rect2(26,603,987,92),29)
-	disk(Vector2(82,648),36,Color("f6d79d"),Color("ab805e"),2.6)
-	var portrait := Rect2(45,611,74,70)
+func bear_portrait(center: Vector2, radius: float) -> void:
+	disk(center,radius,Color("f6d79d"),Color("ab805e"),2.6)
+	var portrait := Rect2(center-Vector2(37,37)*radius/36,Vector2(74,70)*radius/36)
 	var face_uv := Rect2(12,-31,296,280) if life.hat else Rect2(32,0,256,242)
 	var inner := face_uv.intersection(Rect2(0,0,320,320))
 	var factor := portrait.size/face_uv.size
 	draw_texture_rect_region(tex("bear/front"),Rect2(portrait.position+(inner.position-face_uv.position)*factor,inner.size*factor),inner)
 	clothes("bear/front",portrait,face_uv)
+
+func footer() -> void:
+	paper(Rect2(26,603,987,92),29)
+	bear_portrait(Vector2(82,648),36)
 	for i in 5:
 		var x := 142.0+i*174
 		if i>0: draw_line(Vector2(x-15,624),Vector2(x-15,674),Color("dfcbb5"),1.5,true)

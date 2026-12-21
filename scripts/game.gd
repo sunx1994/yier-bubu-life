@@ -6,9 +6,13 @@ const PRICES := {"coffee":12,"bread":8,"snack":6,"soap":5,"plant":18,"lamp":15,"
 const HELD := ["wash","lunch","work","dinner","play","breakfast","snooze","rest","chat","sleep","park","snack","soap","plant","scarf","lamp","greet","sofa","shelf","kitchen","lease","cook","visit","stove","bath","relax","read","meeting","assist","bonus","team","lift","raise","leave"]
 var audio := Sounds.new()
 var testing := false
+var save_path := Life.FILE
 var pending := ""
 var fade := 0.0
 var saved_position := Vector2.ZERO
+
+func prepare_life() -> void:
+	life.phone_preview = testing
 
 func _ready() -> void:
 	# Layout guides remain editable in Godot. Redraw their animated counterparts on the game canvas.
@@ -16,7 +20,9 @@ func _ready() -> void:
 	setup_canvas()
 	acting.setup(self)
 	add_child(audio)
-	if not testing: life.load_game()
+	prepare_life()
+	if not testing: life.load_game(save_path)
+	if Life.Phone.deliver(life): phone.notify()
 	for i in 5: displayed[i] = life.needs[i]
 	sync_camera()
 	queue_redraw()
@@ -62,7 +68,7 @@ func save() -> void:
 	if testing: return
 	if life.place in ["home","night"]: life.flags.home_feet = room_pos
 	if life.place=="office": life.flags.office_feet = room_pos
-	if not life.store_game(): message("无法存档，请检查存储空间。")
+	if not life.store_game(save_path): message("无法存档，请检查存储空间。")
 	saved_position = life.position
 
 func _notification(what: int) -> void:
@@ -77,14 +83,19 @@ func play_cue(id: String) -> void:
 
 func _draw() -> void:
 	buttons.clear()
+	var pointer := mouse
+	if phone.page != "": mouse = Vector2(-1,-1)
 	paint_world()
 	draw_ui()
 	if fade > 0: draw_rect(SCREEN,Color(1.0,0.96,0.87,fade*0.6))
+	mouse = pointer
+	if phone.page != "": phone.draw(self)
 
 func _process(delta: float) -> void:
 	mouse = get_local_mouse_position()
 	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND if button_id(mouse)!="" else Input.CURSOR_ARROW)
-	if not paused:
+	if not paused and phone.page == "":
+		phone.notice_time = maxf(0,phone.notice_time-delta)
 		elapsed += delta
 		if life.place == "night" and (animation == "visit" or life.flags.has("visit")):
 			flat.guest_time += delta
@@ -209,6 +220,9 @@ func approach(id: String) -> bool:
 	return true
 
 func request(id: String) -> void:
+	if phone.page != "" or id == "phone":
+		phone.command(self,id)
+		return
 	if not approach(id): interact(id)
 
 func route(x: float, y: float, on_arrival: String) -> void:
@@ -293,8 +307,17 @@ func walk(delta: float, input_dir:=Vector2.ZERO) -> void:
 	if not walking and saved_position!=life.position: save()
 
 func _input(event: InputEvent) -> void:
+	if phone.page != "":
+		if event is InputEventKey and event.pressed and not event.echo:
+			phone.key(self,event.keycode)
+		elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			phone.command(self,button_id(event.position))
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var key: Key = event.keycode
+		if key == KEY_P:
+			request("phone")
+			return
 		if not paused and timer<=0 and life.place=="mall" and mall.key(self,key): return
 		if not paused and timer<=0 and store.key(self,key): return
 		if not paused and life.place=="office" and hq.social_key(self,key): return
@@ -384,6 +407,8 @@ func interact(id: String) -> void:
 			audio.stop()
 			audio.stream_paused=false
 			life = Life.new()
+			prepare_life()
+			phone = PhoneView.new()
 			life.muted = silent
 			paused = false
 			confirming = false
@@ -518,7 +543,9 @@ func commit(id: String) -> void:
 		city.finish_visit(self,id)
 		return
 	var prev: String = life.place
+	var had_message := not life.phone.is_empty()
 	var result := life.execute(id)
+	if not had_message and Life.Phone.unread(life): phone.notify()
 	if prev != life.place:
 		sync_camera()
 		fade = 1.0

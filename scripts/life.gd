@@ -3,7 +3,8 @@ extends RefCounted
 
 const NAMES = ["饱腹", "精力", "卫生", "社交", "娱乐"]
 const Colleagues = preload("res://scripts/colleagues.gd")
-const SAVE_FIELDS = ["souvenirs", "library", "bonds", "day", "minutes", "coins", "morning_coins", "needs", "place", "flags", "work", "position", "distance", "panel", "muted", "rank", "xp", "scarf", "plant", "lamp", "coat", "hat", "job", "raised", "lease", "sofa", "shelf", "kitchen", "friend"]
+const Phone = preload("res://scripts/phone.gd")
+const SAVE_FIELDS = ["souvenirs", "library", "bonds", "day", "minutes", "coins", "morning_coins", "needs", "place", "flags", "work", "position", "distance", "panel", "muted", "rank", "xp", "scarf", "plant", "lamp", "coat", "hat", "job", "raised", "lease", "sofa", "shelf", "kitchen", "friend", "phone"]
 const JOB_NAME := ["薄荷事务所", "橙页设计室", "北窗出版社"]
 const JOB_BASE := [100, 90, 115]
 # The same shift data drives the offer, the task preview and the final settlement.
@@ -58,6 +59,8 @@ var shelf := false
 var kitchen := false
 var friend := false
 var bonds := {}
+var phone := {}
+var phone_preview := false
 var library := []
 var souvenirs := {}
 var scarf := false
@@ -68,8 +71,8 @@ var hat := false
 var venue := 1
 var greet_note := ""
 
-func weekday() -> String:
-	return ["周一","周二","周三","周四","周五","周六","周日"][posmod(day-1,7)]
+func weekday(on_day: int = day) -> String:
+	return ["周一","周二","周三","周四","周五","周六","周日"][posmod(on_day-1,7)]
 
 func weekend() -> bool:
 	# Decide at the start of a day. Older saves already mid-shift finish
@@ -81,8 +84,8 @@ func start_weekend() -> void:
 		flags.weekend=true
 		flags.off=true
 
-func clock() -> String:
-	return "%02d:%02d" % [minutes / 60, minutes % 60]
+func clock(at_minute: int = minutes) -> String:
+	return "%02d:%02d" % [at_minute / 60, at_minute % 60]
 
 func change(cost: int, duration: int, values: Array) -> void:
 	coins -= cost
@@ -283,6 +286,7 @@ func act(id: String) -> String:
 				minutes = maxi(minutes, shift.end)
 				flags.paid = total_pay()
 				coins += int(flags.paid)
+				Phone.deliver(self)
 				return "%s完成，工资 +%d" % [task,total_pay()]
 			return task + "完成"
 		"lunch":
@@ -480,6 +484,9 @@ func load_game(path := FILE) -> void:
 	if not config.get_value("game", "place", "") in PLACES: return
 	var stats = config.get_value("game", "needs", [])
 	if not stats is Array or stats.size() != 5: return
+	phone = {}
 	for key in config.get_section_keys("game"):
-		if key in SAVE_FIELDS:
+		if key == "phone":
+			phone = Phone.restore(config.get_value("game", key))
+		elif key in SAVE_FIELDS:
 			set(key, config.get_value("game", key))
