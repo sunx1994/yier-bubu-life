@@ -119,14 +119,17 @@ func draw_motion(id: String, anchor: Vector2, side := 250.0, flip := false, rot 
 	bear_frame(motion_key(id), anchor, side, 0.9375, flip, rot)
 
 const Outfits = preload("res://scripts/outfit_regions.gd")
+const PlushOutfits = preload("res://scripts/plush_regions.gd")
+const SequenceOutfits = preload("res://scripts/sequence_regions.gd")
 
 func dressed() -> bool:
 	return life.coat or life.scarf or life.hat
 
 # The bear, paw cutout, portrait and film camera all use the same UV transform.
 func clothes(key: String, dst: Rect2, src: Rect2, tint := Color.WHITE, outfit:=[]) -> void:
-	if not Outfits.LAYERS.has(key) or (outfit.is_empty() and not dressed()): return
-	var layers: Array = Outfits.LAYERS[key]
+	if outfit.is_empty() and not dressed(): return
+	var layers: Array = SequenceOutfits.LAYERS.get(key,PlushOutfits.LAYERS.get(key,Outfits.LAYERS.get(key,[])))
+	if layers.is_empty(): return
 	var enabled := [life.coat,life.scarf,life.hat] if outfit.is_empty() else outfit
 	for i in 3:
 		var item: Array = layers[i]
@@ -144,7 +147,9 @@ func bear_frame(key: String, anchor: Vector2, side: float, foot := 0.9375, flip 
 	local_frame(anchor,rot,Vector2(-1 if flip else 1,1))
 	draw_texture_rect(tex(key),dst,false,tint)
 	# Overscan keeps the pompom visible above the original sprite boundary.
-	clothes(wardrobe_key if wardrobe_key!="" else key,dst.grow(side*48.0/320),Rect2(-48,-48,416,416),tint)
+	# Counter and table poses have their own cutouts for raised sleeves.
+	var clothes_key := key if wardrobe_key=="" or SequenceOutfits.LAYERS.has(key) else wardrobe_key
+	clothes(clothes_key,dst.grow(side*48.0/320),Rect2(-48,-48,416,416),tint)
 	local_frame()
 
 func paint_bear(pose: String, anchor: Vector2, side: float, flip := false, rot := 0.0, tint := Color.WHITE) -> void:

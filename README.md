@@ -156,8 +156,9 @@
 ## 美术与开发
 
 - [网页生图指南](docs/网页生图指南.md) 提供参考帧和可直接复制的提示词。网页生图是可选的。新图先放 [待选素材](docs/待选素材/)。
-- Blender 4.5 工程包含 [小熊动作库](art_src/bear.blend)、[城市街道](art_src/street.blend)、[全屋](art_src/flat.blend)、[八楼办公室](art_src/hq_office.blend) 和 [电梯厅](art_src/hq_lobby.blend)。小熊时间轴上有 27 个标记，可选对应帧预览。建模脚本重新运行会覆盖对应文件，手改前请另存。
-- Godot 使用 [assets](assets/) 的透明动作帧、背景和遮挡层。办公桌、房间与角色是预渲染素材。洗漱过场仍使用提供的视频帧，准备公开发布时可优先替换这组素材。视频无需留在下载目录。
+- 当前小熊以 [短绒静态模型](art_src/bear_plush/bear_plush_static.blend)、[27 帧动作库](art_src/bear_plush/motion_27/bear_plush_27.blend)、[工作特写](art_src/bear_plush/plush_work.blend)、[洗漱](art_src/bear_plush/wash.blend) 和 [骑行](art_src/bear_plush/scooter_plush.blend) 为源文件。起床、餐饮、店铺交接、工位及换装的复现步骤见 [短绒角色说明](art_src/bear_plush/README.md)。保留 [旧版小熊](art_src/bear.blend) 供其他场景的原有烘焙脚本使用。
+- Blender 4.5 工程还包含 [城市街道](art_src/street.blend)、[全屋](art_src/flat.blend)、[八楼办公室](art_src/hq_office.blend) 和 [电梯厅](art_src/hq_lobby.blend)。小熊时间轴上有 27 个标记，可选对应帧预览。建模脚本重新运行会覆盖对应文件，手改前请另存。
+- Godot 使用 [assets](assets/) 的透明动作帧、背景和遮挡层。办公桌、房间与角色是预渲染素材。洗漱过场由短绒小熊的 Blender 场景渲染，保留原有 1.9 秒的播放和交互时序。
 - [main.tscn](main.tscn) 提供全屋预览和交互定位点。[game.gd](scripts/game.gd) 管理操作和动作，[life.gd](scripts/life.gd) 管理时间、属性和存档，[world.gd](scripts/world.gd) 绘制场景，[hud.gd](scripts/hud.gd) 绘制界面。
 - [运行截图](docs/) 包含 [卧室](docs/flat-start.png)、[办公室](docs/hq-floor.png)、[回家](docs/flat-night.png) 等实机画面。
 

@@ -152,7 +152,7 @@ func player(c) -> void:
 				feet=feet.lerp(screen(Vector2(DESKS[c.life.job_index()],7.51)),u)
 				bob=-7.*sin(PI*u)
 				var f:=int((c.duration-c.timer)*c.Acting.FPS)
-				mode="motion/type/%02d"%(f%c.Acting.KEYFRAMES if f<c.Acting.OUT_FRAME else 16+(f-c.Acting.OUT_FRAME))
+				mode="hq/typing/%02d"%(f%c.Acting.KEYFRAMES if f<c.Acting.OUT_FRAME else 16+(f-c.Acting.OUT_FRAME))
 			"leave":
 				mode="bear/back%d"%(int(c.elapsed*9)%4)
 				feet=feet.lerp(screen(Vector2(7.625,.63)),t)
@@ -164,7 +164,9 @@ func player(c) -> void:
 					feet+=Vector2(0,-28.*smoothstep(0.,.2,t)*smoothstep(0.,.2,1.-t))
 				if act=="raise": feet.x+=35.*sin(PI*t)
 			"lunch":
-				mode=c.motion_key(act)
+				# Both solo and invited meals use the pantry, independent of home meals.
+				var frames: int = c.CLIPS[act][1]
+				mode="hq/lunch/%02d"%clampi(int(t*frames),0,frames-1)
 				feet=feet.lerp(screen(Vector2(12.06,3.12)),smoothstep(0.,.18,t)*smoothstep(0.,.18,1.-t))
 				flip=true
 			_: mode=c.motion_key(act)
