@@ -1,5 +1,6 @@
 """Blender 4.5 -b -t 3 --python-exit-code 1 -P art_src/scooter.py
 Default exports the editable bike and all poses. For quick iterations add e.g. -- side park.
+Use -- --plush for the plush library. Its exports stay in bear_plush until installation.
 The same ground anchor (0.5, 0.875) is used for the moped and all clothing layers.
 """
 from pathlib import Path
@@ -7,11 +8,14 @@ from math import pi, sin, cos, radians
 import bpy, bmesh, runpy, sys
 from mathutils import Vector
 base=Path(__file__).resolve().parents[1]
-out=base/'assets'/'city'
+plush='--plush' in sys.argv
+studio=base/'art_src/bear_plush'
+source=studio/'motion_27/bear_plush_27.blend' if plush else base/'art_src/bear.blend'
+out=studio/'local/full/frames/city' if plush else base/'assets/city'
 out.mkdir(parents=True,exist_ok=True)
-todo=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
+todo=[v for v in sys.argv[sys.argv.index('--')+1:] if v!='--plush'] if '--' in sys.argv else []
 wear=runpy.run_path(str(base/'art_src'/'outfits.py'))
-bpy.ops.wm.open_mainfile(filepath=str(base/'art_src'/'bear.blend'),load_ui=False,use_scripts=False)
+bpy.ops.wm.open_mainfile(filepath=str(source),load_ui=False,use_scripts=False)
 s=bpy.context.scene
 s.frame_set(next(m.frame for m in s.timeline_markers if m.name=='idle'))
 s.timeline_markers.clear()
@@ -197,7 +201,7 @@ neck.rotation_euler=(-.05,0,0)
 for d in [-1,1]:
     arm=s.objects['Sleeve '+str(d)]
     arm.location=(d*.426,-.118,.941)
-    arm.scale=(1,1,1.424)
+    arm.scale=(1.08,1.08,1.4) if plush else (1,1,1.424)
     arm.rotation_euler=(-1.403,0,d*.111)
     leg=s.objects['Leg '+str(d)]
     leg.location=(d*.304,-.33,.29)
@@ -227,7 +231,7 @@ stand=[rod('Kickstand',(-.333,.438,.496),(-.529,.507,.018),.037,iris),
 for ob in pieces:
     material=ob.data.materials[0]
     material.diffuse_color=material.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value
-regular=[o for o in s.objects if o.type in ['MESH','CURVE'] and not o.hide_render and o not in pieces]
+regular=[o for o in s.objects if o.type in ['MESH','CURVE','CURVES'] and not o.hide_render and o not in pieces]
 rider=set(bear.children_recursive+[o for o in bike.children if o.name.startswith('Bent knee')])
 angles={'side':74,'back':180,'front':0,'park':74}
 for frame,(view,heading) in enumerate(angles.items(),1):
@@ -249,10 +253,10 @@ guide=bpy.data.texts.get('角色动作说明')
 if guide:
     guide.clear()
     guide.write('骑行小熊   /   薄荷电动车\n\n1  侧面朝右\n2  背面朝北\n3  正面朝南\n4  停车支架\n\n移动 Travel direction 调整整车姿势，Mint 是车架，Panda 是小熊。\n')
-s.render.filepath='//../assets/city/scooter_side.png'
+s.render.filepath='//local/full/frames/city/scooter_side.png' if plush else '//../assets/city/scooter_side.png'
 bpy.context.preferences.filepaths.save_version=0
 if not todo or 'save' in todo:
-    bpy.ops.wm.save_as_mainfile(filepath=str(base/'art_src'/'scooter.blend'),compress=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(studio/'scooter_plush.blend' if plush else base/'art_src/scooter.blend'),compress=True)
 # F12 evaluates all active actions again. Keep the dressed turnaround in
 # the .blend but take manual control of outfit visibility for layer baking.
 eyes=s.objects['Awake'].children_recursive
@@ -260,6 +264,7 @@ lids=s.objects['Asleep'].children_recursive
 for ob in pieces+eyes+lids:
     ob.animation_data_clear()
 for frame,view in enumerate(angles,1):
+    if plush and view=='park': continue
     s.frame_set(frame)
     variants=['base','outfit'] if view=='park' else ['base','coat','scarf','hat','outfit']
     if view in ['front','side']: variants.append('blink')
