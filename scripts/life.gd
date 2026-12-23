@@ -92,6 +92,7 @@ func change(cost: int, duration: int, values: Array) -> void:
 	minutes = mini(1439, minutes + duration)
 	for i in range(5):
 		needs[i] = clampi(needs[i] + values[i], 0, 100)
+	Phone.expire(self)
 
 func travel(step: float, running: bool) -> void:
 	distance += step * (1.25 if running else 1.0)
@@ -172,6 +173,7 @@ func new_day() -> void:
 	distance = 0
 	place = "bed"
 	start_weekend()
+	Phone.expire(self)
 
 func rank_name() -> String:
 	return ["实习生", "专员", "主管", "经理", "合伙人"][mini(rank, 4)]

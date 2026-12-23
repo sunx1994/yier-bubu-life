@@ -442,7 +442,7 @@ func social_bubble(c) -> void:
 	var pos:=screen(Vector2(13.76,2.94) if meal else Vector2(DESKS[i/2]+(-1.83 if i%2==0 else 1.83),7.28))
 	var quote:=Social.response(c.life,i)
 	if meal: quote="我带了小菜，一起吃！" if Social.score(c.life,i)>=Social.FRIEND else "明天也一起吃吧？"
-	elif c.pending=="smalltalk": quote="今天也辛苦啦！" if c.life.minutes>=720 else "早呀，今天也要加油！"
+	elif c.pending=="smalltalk" and not load("res://scripts/dates.gd").due(c.life,i): quote="今天也辛苦啦！" if c.life.minutes>=720 else "早呀，今天也要加油！"
 	var width:float=c.face.get_string_size(quote,0,-1,17).x+38
 	var at:=Vector2(clampf(pos.x,width/2.+18,1262-width/2.),pos.y-(133 if meal else 183)-3*sin(PI*t))
 	c.box(Rect2(at-Vector2(width/2.,20),Vector2(width,40)),19,c.CREAM,c.INK,2,4)

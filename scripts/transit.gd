@@ -67,7 +67,7 @@ func finish_visit(c,id:String) -> void:
 	var item:Array=HIGHLIGHTS[id]
 	c.life.flags[id]=true
 	c.life.change(item[4],item[3],item[5])
-	if c.store.pal.who(c.life)>=0: c.store.celebrate(c,item[6])
+	if c.store.pal.who(c.life)>=0: c.store.celebrate(c,item[6],id)
 	else: c.message(item[6])
 	c.play_cue("pop")
 	c.save()
@@ -102,6 +102,7 @@ func begin_visit(c,id:String) -> void:
 	c.duration=c.timer
 	c.pending=id
 	c.play_cue("tap")
+	c.DateMeet.during(c,id)
 
 func command(c,id:String) -> bool:
 	var l=c.life

@@ -49,6 +49,8 @@ static func allowed(l,i:int,action:String) -> bool:
 	return action in ["topic","smalltalk"] and not talked(l,i)
 
 static func response(l,i:int) -> String:
+	var Dates=load("res://scripts/dates.gd")
+	if Dates.due(l,i): return Dates.followup(l)
 	var entry:Array=PEOPLE[i]
 	if score(l,i)>=CLOSE: return entry[5]
 	return entry[3+(l.day+i)%2]
@@ -65,8 +67,11 @@ static func apply(l,id:String) -> String:
 		var extra:="，朋友加餐，精力多回 8" if perk else "，一起吃了午饭"
 		return award(l,i,15)+extra
 	var deep:=id=="topic"
+	var Dates=load("res://scripts/dates.gd")
+	var date_line: String = Dates.followup(l) if Dates.due(l,i) else ""
 	l.flags["talk%d"%i]=true
 	if i==l.job_index()*2: l.flags.chat=true
+	if date_line!="": l.phone.followup=true
 	if deep: l.change(0,20,[-2,4,0,29,10])
 	else: l.change(0,5,[0,0,0,8,2])
 	return award(l,i,12 if deep else 5)+"，社交 +"+("29" if deep else "8")

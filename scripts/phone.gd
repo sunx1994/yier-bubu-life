@@ -3,6 +3,7 @@ extends RefCounted
 ## filters on acceptance. No daily flags, tickets or rewards are written here.
 
 const Colleagues = preload("res://scripts/colleagues.gd")
+const Dates = preload("res://scripts/dates.gd")
 const LIN_MO := 4
 const TEXT := "周六下午两点，松果商场一楼见？我想看《云上的邮差》。这次我保证不提前猜结局。"
 const INVITATION := {
@@ -38,8 +39,8 @@ static func conflict(l) -> bool:
 	# Today's companion and ticket expire overnight and cannot block tomorrow.
 	if l.phone.is_empty() or l.day != l.phone.day: return false
 	var partner := int(l.flags.get("partner", -1))
-	if partner != LIN_MO and (partner >= 0 or l.flags.has("outing_done")): return true
-	return l.flags.has("ticket") or l.flags.has("cinema")
+	if partner != int(l.phone.contact) and (partner >= 0 or l.flags.has("outing_done")): return true
+	return Dates.busy(l)
 
 static func reply(l, choice: String) -> bool:
 	if not can_reply(l) or not REPLIES.has(choice) or l.phone.reply == choice: return false
@@ -51,10 +52,14 @@ static func reply(l, choice: String) -> bool:
 	l.phone.status = REPLIES[choice]
 	return true
 
+static func expire(l) -> bool:
+	return Dates.expire(l)
+
 static func restore(record) -> Dictionary:
 	if not record is Dictionary: return {}
 	for field in INVITATION:
 		if typeof(record.get(field)) != typeof(INVITATION[field]): return {}
-	if record.contact != LIN_MO or record.day != record.sent_day + 1: return {}
+	if record.contact < 0 or record.contact > 5 or record.day != record.sent_day + 1: return {}
+	if record.contact != LIN_MO and not Dates.owns(record): return {}
 	if record.status != ("pending" if record.reply == "" else REPLIES.get(record.reply)): return {}
 	return record

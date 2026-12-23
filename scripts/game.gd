@@ -96,6 +96,12 @@ func _process(delta: float) -> void:
 	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND if button_id(mouse)!="" else Input.CURSOR_ARROW)
 	if not paused and phone.page == "":
 		phone.notice_time = maxf(0,phone.notice_time-delta)
+		if life.flags.has("date_left"):
+			life.flags.erase("date_left")
+			var who := int(life.phone.get("contact", -1))
+			if who >= 0:
+				message(Life.Colleagues.PEOPLE[who][0]+"：我先回去了，周一办公室见。", 3.2)
+				phone.notify()
 		elapsed += delta
 		if life.place == "night" and (animation == "visit" or life.flags.has("visit")):
 			flat.guest_time += delta
@@ -422,6 +428,9 @@ func interact(id: String) -> void:
 			save()
 			return
 	if timer > 0 or paused or id == "": return
+	if id in ["date_meet", "date_wait"]:
+		DateMeet.handle(self, id)
+		return
 	if life.place=="office" and hq.social_action(self,id): return
 	if life.place=="mall":
 		mall.command(self,id)
@@ -530,6 +539,11 @@ func interact(id: String) -> void:
 	else: commit(id)
 
 func commit(id: String) -> void:
+	if id == "date_meet":
+		var line := DateMeet.greet(self)
+		if line != "": message(line, 3.0)
+		save()
+		return
 	if life.place=="mall":
 		mall.finish(self,id)
 		return

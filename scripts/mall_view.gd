@@ -71,6 +71,7 @@ func people(c) -> void:
 	var actors:=[{"at":Plan.screen(c.room_pos).y,"type":"bear"}]
 	var pal=c.store.pal
 	if pal.who(c.life)>=0: actors.append({"at":Plan.screen(pal.feet).y,"type":"pal"})
+	elif c.DateMeet.visible(c): actors.append({"at":Plan.screen(c.DateMeet.MALL_MEET).y,"type":"date"})
 	for g in guests.patrons:
 		actors.append({"at":Flow.pose(g).y,"type":"guest","guest":g})
 	actors.sort_custom(func(a,b): return a.at<b.at)
@@ -78,6 +79,7 @@ func people(c) -> void:
 		match a.type:
 			"guest": draw_guest(c,guests,a.guest)
 			"pal": pal.draw_walker(c,Plan.screen(pal.feet),131.)
+			"date": c.DateMeet.draw_waiter(c,Plan.screen(c.DateMeet.MALL_MEET),131.)
 			"bear":
 				var p:=Plan.screen(c.room_pos)
 				var flip:bool=c.facing_right

@@ -225,7 +225,9 @@ func chat(c) -> void:
 	c.box(Rect2(778-width,410,width,59),18,MINT,Color("94c6af"),2,2)
 	c.polygon([Vector2(787,430),Vector2(771,431),Vector2(771,446)],MINT)
 	c.text_at(REPLY_TEXT[msg.reply],Vector2(778-width/2,439),21)
-	if has_event(l):
+	if msg.get("left", false) and not msg.get("met", false):
+		c.text_at("对方已经先回去了，周一办公室见",Vector2(640,543),19,MUTED)
+	elif has_event(l):
 		c.cta(Rect2(471,513,338,60),"已记入日历   ·   查看","phone_calendar","",false,20)
 	else:
 		c.text_at("这次没有约成" if msg.status=="declined" else "这条约定已过期",Vector2(640,543),19,MUTED)

@@ -1,6 +1,7 @@
 extends "res://scripts/canvas.gd"
 
 const Acting = preload("res://scripts/acting.gd")
+const DateMeet = preload("res://scripts/date_meet.gd")
 var acting := Acting.new()
 const Life = preload("res://scripts/life.gd")
 var life := Life.new()
@@ -165,6 +166,8 @@ func blinking() -> bool:
 const CAREER_COLORS := [Color("29867b"), Color("be612b"), Color("436a99")]
 
 func suggested() -> String:
+	var date := DateMeet.action(self)
+	if date != "": return date
 	if life.place=="mall": return mall.primary(self)
 	if life.place=="store": return store.primary(self)
 	if life.place=="street" and life.panel=="" and timer<=0:
@@ -219,6 +222,7 @@ func draw_vehicles_and_people() -> void:
 	if absf(Traffic.TAXI_X - camera_x - 640) < 730:
 		actors.append({"taxi":true,"y":traffic.taxi_y+101.0})
 	if store.pal.who(life)>=0: actors.append({"pal":true,"y":store.pal.feet.y})
+	elif DateMeet.visible(self): actors.append({"date":true,"y":DateMeet.waiter_street(self).y})
 	actors.append({"player":true,"y":life.position.y})
 	actors.sort_custom(func(a,b): return a.y < b.y)
 	for item in actors:
@@ -226,6 +230,8 @@ func draw_vehicles_and_people() -> void:
 			street_actor()
 		elif item.has("pal"):
 			store.pal.draw_walker(self,store.pal.feet-Vector2(camera_x,camera_y),195.)
+		elif item.has("date"):
+			DateMeet.draw_waiter(self,DateMeet.waiter_street(self)-Vector2(camera_x,camera_y),195.)
 		elif item.has("taxi"):
 			var center := Vector2(Traffic.TAXI_X-camera_x,traffic.taxi_y-camera_y)
 			var opacity:=smoothstep(-250,-122,traffic.taxi_y)*(1.-smoothstep(738,850,traffic.taxi_y))

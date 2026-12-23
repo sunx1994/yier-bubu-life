@@ -263,7 +263,7 @@ func finish(c,id:String) -> void:
 				l.flags.mall_photo=true
 				l.change(0,10,[0,0,0,4,12])
 				stamp(l)
-				c.store.celebrate(c,"照片洗好啦！")
+				c.store.celebrate(c,"照片洗好啦！","photo")
 			show_panel(c,"postcard")
 		"mall_seal":
 			stamp(l)

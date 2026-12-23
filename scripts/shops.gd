@@ -5,6 +5,8 @@ const Catalog = preload("res://scripts/shop_catalog.gd")
 const Plan = preload("res://scripts/hq.gd")
 const Companion = preload("res://scripts/companion.gd")
 const Social = preload("res://scripts/colleagues.gd")
+const Dates = preload("res://scripts/dates.gd")
+const DateMeet = preload("res://scripts/date_meet.gd")
 const RACKS := ["rack0","rack1","rack2"]
 const NOOK := ["books","gallery","record"]
 const PANELS := ["titles","reader","tickets","goods","take","library","art"]
@@ -200,6 +202,7 @@ func enter_store(c,shop:String) -> void:
 	c.fade=.8
 	c.play_cue("pop")
 	c.save()
+	DateMeet.during(c, shop)
 
 func leave(c) -> void:
 	var l=c.life
@@ -501,13 +504,17 @@ func reward(c,id:String,msg:String) -> void:
 		l.flags[id]=true
 	celebrate(c,msg)
 
-func celebrate(c,msg:String) -> void:
+func celebrate(c,msg:String,shop:="") -> void:
 	var l=c.life
+	if shop=="": shop=kind
 	if l.place=="store" and l.flags.has("mall_floor"): c.mall.stamp(l)
 	if pal.who(l)>=0 and not l.flags.has("outing_done"):
 		l.flags.outing_done=true
 		l.change(0,0,[0,0,0,12,4])
 		msg=Social.award(l,pal.who(l),8)+"，社交 +12"
+	if Dates.finish(l,shop):
+		var after:=DateMeet.after_line(l)
+		if after!="": msg=Social.PEOPLE[int(l.phone.contact)][0]+"："+after
 	c.message(msg,3.)
 	c.play_cue("done")
 

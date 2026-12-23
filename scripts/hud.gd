@@ -12,7 +12,7 @@ const LABEL := {
 	"park":"公园里", "snack":"买饭团", "soap":"买香皂", "plant":"摆绿植", "scarf":"戴围巾", "lamp":"摆台灯",
 	"sofa":"添靠垫", "shelf":"放书架", "kitchen":"添调味组", "lease":"签租约", "cook":"吃煎蛋面", "visit":"请朋友来",
 	"stove":"煎鸡蛋", "fridge":"开冰箱", "prep":"备菜", "relax":"窝沙发", "read":"读书", "bath":"泡个澡",
-	"event":"今日小事", "greet":"打招呼"
+	"event":"今日小事", "greet":"打招呼", "date_meet":"碰面", "date_wait":"等候"
 }
 
 func header() -> void:
@@ -75,6 +75,8 @@ func footer() -> void:
 	if id=="continue_route": caption="停止导航"
 	if id == "guide": caption = "往家走" if life.flags.has("off") else "去公司"
 	if id == "work": caption = life.work_name()
+	if id == "date_meet": caption = "和"+DateMeet.name_of(life)+"碰面"
+	if id == "date_wait": caption = "等候"+DateMeet.name_of(life)
 	if life.place=="mall" and life.panel!="":
 		paper(Rect2(1032,604,222,89),28)
 		text_at(mall.panel_tip(self),Vector2(1143,648),19)
