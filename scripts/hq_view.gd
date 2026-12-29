@@ -1,6 +1,8 @@
 extends "res://scripts/hq.gd"
 
 const Layers = preload("res://scripts/hq_regions.gd")
+var regions := Layers.ITEMS
+var art := "hq/"
 const SIZE := 109.
 const GOLD := Color("ffcc68")
 const NAVY := Color("18364be8")
@@ -20,9 +22,9 @@ func caption(c,id:String) -> String:
 	return c.LABEL.get(id,"")
 
 func layer(c,index:int) -> void:
-	var item: Array=Layers.ITEMS[index]
+	var item: Array=regions[index]
 	var r:Rect2=item[0]
-	c.draw_texture_rect_region(c.tex("hq/front"),Rect2(r.position/1.5,r.size/1.5),Rect2(item[1],r.size))
+	c.draw_texture_rect_region(c.tex(art+"front"),Rect2(r.position/1.5,r.size/1.5),Rect2(item[1],r.size))
 
 func staff(c,idx:int,pos:Vector2) -> void:
 	var phase:float=c.elapsed+idx*.86
@@ -190,11 +192,11 @@ func actors(c) -> void:
 		# Only the empty chair in the middle of each pod can overlap the bear.
 		for i in 3:
 			if absf(c.room_pos.x-DESKS[i])>1.22: continue
-			var r:Rect2=Layers.ITEMS[4+i][0]
+			var r:Rect2=regions[4+i][0]
 			var cx:=screen(Vector2(DESKS[i],7.28)).x*1.5
 			var cut:=Rect2(cx-46,r.position.y,92,r.size.y)
-			var uv:Vector2=Layers.ITEMS[4+i][1]+cut.position-r.position
-			c.draw_texture_rect_region(c.tex("hq/front"),Rect2(cut.position/1.5,cut.size/1.5),Rect2(uv,cut.size))
+			var uv:Vector2=regions[4+i][1]+cut.position-r.position
+			c.draw_texture_rect_region(c.tex(art+"front"),Rect2(cut.position/1.5,cut.size/1.5),Rect2(uv,cut.size))
 	if y<8.84:
 		for i in 3: layer(c,7+i)
 	if c.pending in Social.CHOICES:
@@ -339,9 +341,12 @@ func labels(c) -> void:
 		c.box(Rect2(p.x-w/2,p.y-16,w,32),12,NAVY)
 		c.text_at(high,p,16,c.CREAM)
 
+func backdrop(c) -> void:
+	c.draw_texture_rect(c.tex(art+"office"),c.SCREEN,false)
+
 func draw(c) -> void:
 	if c.animation=="work" and c.acting.cutaway(c,c.duration-c.timer): return
-	c.draw_texture_rect(c.tex("hq/office"),c.SCREEN,false)
+	backdrop(c)
 	actors(c)
 	labels(c)
 	banner(c)
