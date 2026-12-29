@@ -87,7 +87,7 @@ python3 "$P/install.py"
 "$GODOT" --path . --resolution 1280x720 --audio-driver Dummy --script "$P/check_hq.gd" -- "$PWD/$P/local/checks"
 ```
 
-本机的迁移前备份、采集过程和验收媒体保存在 local/ 中，未纳入版本管理。迁移前仓库基线为 `2507eac`。
+本机迁移前的压缩包和大部分录像中间帧已移至[项目外备份](../../docs/项目归档.md)。`local/` 保留录像、源工程、烘焙缓存和对比脚本需要的抽样帧。重新剪辑整套旧帧或统计原帧数时，先从备份取回完整序列到独立目录。迁移前仓库基线为 `2507eac`。
 
 ## 其余短绒动作与剧情镜头
 

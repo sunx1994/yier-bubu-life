@@ -31,4 +31,4 @@
 
 ## 文件整理
 
-[旧店铺和总览归档](旧店铺和总览归档.zip) 保存了旧版咖啡馆、便利店、旧总览、它们的生成脚本和六个 .blend1 自动备份。需要看旧总览时先把归档解压到独立目录，再从当前 art_src 复制 bedroom.blend、office.blend、street.blend、street_west.blend 到解压出的 art_src，保持相对链接。新版店铺是 retail_cafe.blend 和 retail_mart.blend。早期卧室与办公室也用于生成动作素材，已保留。
+[项目外备份](项目归档.md)中的 `旧店铺和总览归档.zip` 保存了旧版咖啡馆、便利店、旧总览、它们的生成脚本和六个 .blend1 自动备份。需要看旧总览时先把归档解压到独立目录，再从当前 art_src 复制 bedroom.blend、office.blend、street.blend、street_west.blend 到解压出的 art_src，保持相对链接。新版店铺是 retail_cafe.blend 和 retail_mart.blend。早期卧室与办公室也用于生成动作素材，已保留。

@@ -2,7 +2,7 @@
 
 **2D 主入口是「早安，布布」。** 从同一床被子里醒来，和布布一起做早餐，骑车过桥去上班。想分开行动时，一二可以约同事吃饭，布布可以接单送咖啡。下班再碰头，把河边的合影放进家里的相框。
 
-[新版选择页](docs/morning/主入口.png) · [双熊实机录像索引与剪辑时间点](docs/morning/实机录像索引.md) · [双熊路线与后续开发计划](3D玩法规划与开发分工.md)
+[项目归档与录制约定](docs/项目归档.md) · [新版选择页](docs/morning/主入口.png) · [双熊实机录像索引与剪辑时间点](docs/morning/实机录像索引.md) · [双熊路线与后续开发计划](3D玩法规划与开发分工.md)
 
 [同事主动邀约](docs/mall-ask-cinema.png) · [同事带路](docs/mall-guide.png) · [顾客选购](docs/mall-shopping.png) · [提袋出店](docs/mall-bags.png) · [坐扶梯](docs/mall-passengers.png) · [Blender 入门](docs/Blender入门.md) · [开发接力](docs/开发接力.md)
 
@@ -176,7 +176,7 @@
 
 ## 美术与开发
 
-- [网页生图指南](docs/网页生图指南.md) 提供参考帧和可直接复制的提示词。网页生图是可选的。新图先放 [待选素材](docs/待选素材/)。
+- [网页生图指南](docs/网页生图指南.md) 提供参考帧和可直接复制的提示词。网页生图是可选的。新图先放到本地 `docs/待选素材/`，首次使用时创建。
 - 当前小熊以 [短绒静态模型](art_src/bear_plush/bear_plush_static.blend)、[27 帧动作库](art_src/bear_plush/motion_27/bear_plush_27.blend)、[工作特写](art_src/bear_plush/plush_work.blend)、[洗漱](art_src/bear_plush/wash.blend) 和 [骑行](art_src/bear_plush/scooter_plush.blend) 为源文件。起床、餐饮、店铺交接、工位及换装的复现步骤见 [短绒角色说明](art_src/bear_plush/README.md)。保留 [旧版小熊](art_src/bear.blend) 供其他场景的原有烘焙脚本使用。
 - Blender 4.5 工程还包含 [城市街道](art_src/street.blend)、[全屋](art_src/flat.blend)、[八楼办公室](art_src/hq_office.blend) 和 [电梯厅](art_src/hq_lobby.blend)。小熊时间轴上有 27 个标记，可选对应帧预览。建模脚本重新运行会覆盖对应文件，手改前请另存。
 - Godot 使用 [assets](assets/) 的透明动作帧、背景和遮挡层。办公桌、房间与角色是预渲染素材。洗漱过场由短绒小熊的 Blender 场景渲染，保留原有 1.9 秒的播放和交互时序。
