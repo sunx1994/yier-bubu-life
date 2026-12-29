@@ -4,3 +4,12 @@
 *.blend2
 __pycache__/
 *.pyc
+
+# Local IDE state and frames produced by the recording scripts.
+/.idea/
+/frames/
+/docs/kitchen_frames/
+/docs/**/clip/frames/
+/docs/morning/**/wrap/play_*/**/*.png
+/docs/morning/**/wrap/timing_*/**/*.png
+/docs/*.zip
