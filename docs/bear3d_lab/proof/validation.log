@@ -1,0 +1,21 @@
+Godot Engine v4.8.stable.official.6b1d9928d
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+Core baseline sha256: OK
+BEAR_CORE PASS / 569 checks (headless)
+
+Reach grip distance 0.808 rest 1.010
+Sit seats aligned to bench (2.89, 0.46, -0.07) / (2.89, 0.46, 0.77)
+Crown ratio 1.0299999584101
+BEAR_LAB PASS / 441 checks (headless)
+BEAR_LAB PASS / 920 checks (graphics, 1280x720)
+
+single B day follow / cap 60 / FPS 58.39, p95 19.66 ms, max 99.99 ms, draws 71.0
+pair B day follow / cap 60 / FPS 59.97, p95 19.22 ms, max 23.48 ms, draws 101.0
+pair C day close / cap 60 / FPS 60.02, p95 19.27 ms, max 38.70 ms, draws 115.0
+pair C dusk close / cap 60 / FPS 59.18, p95 19.04 ms, max 58.03 ms, draws 210.0
+pair B night follow / cap 60 / FPS 59.83, p95 19.54 ms, max 38.10 ms, draws 84.0
+
+shots: 144
+extras: 22
+orbit: 72

@@ -1,0 +1,37 @@
+阶段 03 城市路线视觉占位验证（Cursor）
+
+入口：res://bear3d_phase3.tscn
+范围：独立 3D 城市路线沙盒。程序化占位，用来验证住宅 → 松果咖啡 → 滨河大桥 → 公司入口。
+没有接入 main.tscn、2D 玩法、手机、存档、车辆或工作任务。
+默认启动仍为 res://main.tscn。阶段 01 proof/wrap/、02.a、02.b 证据未被覆盖。
+
+Codex 核心首例（历史）：
+- BEAR_PHASE3 PASS / 27 checks
+
+Cursor 占位打磨（本轮）：
+- BEAR_PHASE3 PASS / 43 checks（无窗口）
+- BEAR_PHASE3 PASS / 55 checks（1280x720 采集）
+- BEAR_PHASE2B PASS / 34 checks
+- BEAR_PHASE2 PASS / 34 checks
+- BEAR_CORE PASS / 581 checks
+- BEAR_LAB PASS / 13296 checks
+
+图形采集：
+- 1280x720，--audio-driver Dummy，退出码 0
+- home.png：住宅斜顶、门窗和「家」店牌
+- cafe.png：橙色店面、遮阳篷和「松果咖啡」
+- bridge.png：桥面护栏、两侧河面，远处公司楼
+- office.png：紫色楼体、雨棚和「公司入口」
+- ui_1280x720.png、ui_1120x630.png：HUD 标明程序化占位
+
+已验证内容：
+- 路线顺序仍是 home → cafe → bridge → office
+- 三处建筑碰撞盒数量未改，主路从家走到公司不被装饰物封死
+- 走进住宅占位仍会被推开
+- E 到达推进、R 重置、默认启动仍为 main.tscn
+- 阶段 01 / 02.a / 02.b 证据仍在
+
+当前限制：
+- 占位外观，正式场景图到了再按参考图在 Blender 建模接入
+- 路灯、树、长椅没有碰撞
+- 尚未实现车辆、工作任务、正式城市存档和 2D 接入

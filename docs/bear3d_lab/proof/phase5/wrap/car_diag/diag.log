@@ -1,0 +1,37 @@
+t=5.830 focus=true W=false space=false speed=0.000 pos=(0.0, 0.0, 11.5)  boot vsync=1 focused=true
+ASSERT PASS F denied while moving
+ASSERT PASS Tab to passenger brakes despite W
+t=6.860 focus=true W=false space=false speed=0.000 pos=(0.0, 0.0, 11.5)  trip start cafe dest (0.0, 0.0, 4.2)
+t=6.866 focus=true W=true space=false speed=0.078 pos=(-0.0, 0.0, 11.49935)  hold W i=0
+t=7.114 focus=true W=true space=false speed=2.428 pos=(-0.0, 0.0, 10.87268)  hold W i=30
+t=7.364 focus=true W=true space=false speed=4.778 pos=(-0.0, 0.0, 9.071013)  hold W i=60
+t=7.575 focus=true W=true space=false speed=6.737 pos=(-0.0, 0.0, 6.672056)  brake trigger i=85
+t=7.947 focus=true W=false space=true speed=0.000 pos=(-0.0, 0.0, 4.150769)  stopped i=44
+t=7.964 focus=true W=false space=false speed=0.000 pos=(-0.0, 0.0, 4.150769)  arrived candidate cafe
+ASSERT PASS arrived cafe at (-0.0, 0.0, 4.150769)
+ASSERT PASS F off and wardrobe
+ASSERT PASS Yier takes the wheel
+t=8.192 focus=true W=false space=false speed=0.000 pos=(-0.0, 0.0, 4.150769)  trip start bridge dest (0.0, 0.0, -3.4)
+t=8.199 focus=true W=true space=false speed=0.078 pos=(-0.0, 0.0, 4.150116)  hold W i=0
+t=8.447 focus=true W=true space=false speed=2.428 pos=(-0.0, 0.0, 3.523449)  hold W i=30
+t=8.697 focus=true W=true space=false speed=4.778 pos=(-0.0, 0.0, 1.721783)  hold W i=60
+t=8.925 focus=true W=true space=false speed=6.893 pos=(-0.0, 0.0, -0.904342)  brake trigger i=87
+t=9.309 focus=true W=false space=true speed=0.000 pos=(-0.0, 0.0, -3.54425)  stopped i=45
+t=9.325 focus=true W=false space=false speed=0.000 pos=(-0.0, 0.0, -3.54425)  arrived candidate bridge
+ASSERT PASS arrived bridge at (-0.0, 0.0, -3.54425)
+ASSERT PASS capture input_bridge
+ASSERT PASS V and H
+t=9.491 focus=true W=false space=false speed=0.000 pos=(-0.0, 0.0, -3.54425)  trip start office dest (0.0, 0.0, -12.0)
+t=9.492 focus=true W=true space=false speed=0.000 pos=(-0.0, 0.0, -3.54425)  hold W i=0
+t=9.742 focus=true W=true space=false speed=2.350 pos=(-0.0, 0.0, -4.13175)  hold W i=30
+t=9.992 focus=true W=true space=false speed=4.700 pos=(-0.0, 0.0, -5.89425)  hold W i=60
+t=10.242 focus=true W=true space=false speed=7.050 pos=(-0.0, 0.0, -8.83175)  hold W i=90
+t=10.264 focus=true W=true space=false speed=7.285 pos=(-0.0, 0.0, -9.190125)  brake trigger i=93
+t=10.675 focus=true W=false space=true speed=0.000 pos=(-0.0, 0.0, -12.1386)  stopped i=48
+t=10.742 focus=true W=false space=false speed=0.000 pos=(-0.0, 0.0, -12.1386)  arrived candidate office
+ASSERT PASS arrived office at (-0.0, 0.0, -12.1386)
+ASSERT PASS capture input_office
+ASSERT PASS parked at office
+ASSERT PASS walking resumes
+ASSERT PASS keyboard steering
+ASSERT PASS reset

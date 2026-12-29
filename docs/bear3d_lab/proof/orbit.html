@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>观察室环绕 · 72 帧</title>
+<style>
+  body { margin: 0; background: #1a1410; color: #fff6e8; font-family: sans-serif; text-align: center; }
+  canvas { width: min(100vw, 1280px); height: auto; background: #000; }
+  p { margin: 12px; }
+</style>
+<p>双熊白天跟随环绕 · 24 fps · 共 72 帧。本机无 ffmpeg，未生成 mp4。</p>
+<canvas id="c" width="1280" height="720"></canvas>
+<script>
+const n = 72;
+const imgs = [];
+let i = 0;
+async function load() {
+  for (let k = 0; k < n; k++) {
+    const im = new Image();
+    im.src = "orbit/" + String(k).padStart(3, "0") + ".png";
+    await im.decode();
+    imgs.push(im);
+  }
+  const c = document.getElementById("c").getContext("2d");
+  function tick(t) {
+    const idx = Math.floor(t / 41.67) % n;
+    c.drawImage(imgs[idx], 0, 0);
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+load();
+</script>

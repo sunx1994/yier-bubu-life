@@ -1,0 +1,74 @@
+Godot 4.8 · Phase 05 Cursor wrap · 1280x720 / 1120x630
+OpenGL API 4.1 ATI-7.1.8 Compatibility · AMD Radeon Pro 5300M OpenGL Engine
+Hardware: macOS, vsync=1 unless noted. Keyboard scripts use --fixed-fps 60.
+Performance samples do NOT use --fixed-fps. core/ left untouched.
+
+[05 headless]
+BEAR_PHASE5 PASS / 83 checks
+
+[05 graphics 1280x720 · wrap/replay]
+FUR day bright=0/3888 Bubu luma=0.39
+FUR dusk bright=0/3888 Bubu luma=0.334
+FUR night bright=0/3888 Bubu luma=0.257
+FUR night_light bright=0/3888 Bubu luma=0.231
+RIVER cafe (-0.0, 0.0, 4.150769) time 0.17111111111111
+RIVER bridge (-0.0, 0.0, -3.54425) time 0.34444444444445
+RIVER office (-0.0, 0.0, -12.1386) time 2.0
+WALK cafe phase=0.29 gap=2.24
+WALK bridge phase=1.12 gap=2.24
+WALK office phase=1.99 gap=2.24
+BEAR_PHASE5 PASS / 157 checks
+
+[05 wrap extra]
+headless BEAR_PHASE5_WRAP PASS / 34 checks
+graphics BEAR_PHASE5_WRAP PASS / 68 checks
+Plate glyphs local z < 0, hull z < HALF_LENGTH 2.66.
+PhotoSpotBridge (3.25, 0, 0.35) and PhotoSpotBank (-3.25, 0, -7.20) walkable, off lane.
+Weather default off, no extra OmniLight3D.
+Pose hello/together round-trip restores bone quats. Driving keeps seats.
+
+[05 keyboard 1120x630 --fixed-fps 60 · wrap/album]
+INPUT5 failures=0
+preview clock, T dusk, T night Q light, P in motion and V, F8 shutter,
+Esc restores exact simulation and camera, brake and exit, restore hidden HUD,
+Space shutter on foot.
+
+[04.b headless]
+BEAR_PHASE4B PASS / 248 checks
+CAR cafe/bridge/office (-0.0, 0.0, 4.150769) / (-3.54425) / (-12.1386)
+
+[04.a headless]
+BEAR_PHASE4 PASS / 219 checks
+
+[04.b keyboard original tests/bear3d_phase4b_input.gd ×3 · 1280x720 --fixed-fps 60]
+run1 INPUT4B failures=0  office (-0.0, 0.0, -12.1386)
+run2 INPUT4B failures=0  office (-0.0, 0.0, -12.1386)
+run3 INPUT4B failures=0  office (-0.0, 0.0, -12.1386)
+
+[04.b keyboard diag · wrap/car_diag]
+window focused=true  vsync=1
+cafe (-0.0, 0.0, 4.150769)  bridge (-3.54425)  office (-12.1386)
+INPUT4B_DIAG failures=0
+Historical misses remain in proof/phase5/core/validation.log
+(office z=-10.404; vsync-off cafe z=9.967). Not reproduced with focus.
+
+[perf · wrap/perf.log · no --fixed-fps, vsync=1, 180 frames/sample]
+1280x720 day detailed     avg=55.0  min=45.0  peak=39.14ms  draws=449
+1280x720 dusk detailed    avg=52.4  min=31.0  peak=6.98ms   draws=503
+1280x720 night detailed   avg=60.0  min=60.0  peak=18.42ms  draws=443
+1280x720 day light        avg=52.4  min=31.0  peak=7.40ms   draws=206
+1280x720 dusk light       avg=60.0  min=60.0  peak=5.50ms   draws=206
+1280x720 night light      avg=60.0  min=60.0  peak=5.39ms   draws=206
+1120x630 day detailed     avg=60.0  min=60.0  peak=23.42ms  draws=449
+1120x630 dusk detailed    avg=60.0  min=59.0  peak=21.45ms  draws=503
+1120x630 night detailed   avg=60.0  min=60.0  peak=21.49ms  draws=443
+1120x630 day light        avg=60.0  min=60.0  peak=20.46ms  draws=206
+1120x630 dusk light       avg=60.0  min=60.0  peak=5.36ms   draws=206
+1120x630 night light      avg=60.0  min=60.0  peak=7.81ms   draws=206
+1280x720 night weather_on avg=60.0  min=60.0  peak=20.64ms  draws=443
+1280x720 day driving      avg=58.8  min=30.0  peak=307.81ms draws=864
+Below 30 FPS: none. Driving recorded one 307.81ms hitch; min FPS 30.0.
+
+[baseline.sha256 after 交付报告 edit]
+3 FAILED: bear3d_phase5.tscn, scripts/bear3d_lab/cherry_car.gd, docs/bear3d_lab/交付报告.md
+Not rewritten. phase5*.gd, shaders, phase5_check/input, car_drive, actor, bear, main.tscn, project.godot OK.

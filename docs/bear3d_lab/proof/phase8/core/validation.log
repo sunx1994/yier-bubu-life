@@ -1,0 +1,94 @@
+Godot 4.8 stable  |  macOS  |  OpenGL Compatibility  |  AMD Radeon Pro 5300M
+Stages 07 review + 08 kitchen. Private temporary slots. No player saves.
+h = headless. g = window 1280x720 except input7 at 1120x630. --fixed-fps 60 --audio-driver Dummy.
+Gameplay assertions plus screenshot checks. No frame time measurement.
+Old manifest confirmed before review: 694 matches / 701. Expected incoming changes:
+bear3d_phase7.tscn: FAILED
+docs/bear3d_lab/交付报告.md: FAILED
+scripts/bear3d_lab/hybrid/doors.gd: FAILED
+scripts/bear3d_lab/hybrid/hud.gd: FAILED
+scripts/bear3d_lab/hybrid/phone.gd: FAILED
+scripts/bear3d_lab/phase6_hud.gd: FAILED
+tests/bear3d_phase6_wrap.gd: FAILED
+
+[h7_check]
+BEAR_PHASE7 PASS / 74 checks
+
+[g7_check]
+BEAR_PHASE7 PASS / 88 checks
+
+[h7_wrap]
+BEAR_PHASE7_WRAP PASS / 51 checks
+
+[g7_wrap]
+BEAR_PHASE7_WRAP PASS / 111 checks
+
+[g7_input]
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+INPUT7 PASS fresh slot
+INPUT7 PASS E wake and wash
+INPUT7 PASS phone dispatch
+INPUT7 PASS door
+CLOCK7 elapsed ticks=40 remainder=0.0 auto=false
+INPUT7 PASS one clock at 60 Hz
+INPUT7 PASS no key bleed on map close
+INPUT7 PASS manual movement
+INPUT7 PASS F2/F3 without phase 06 input
+INPUT7 PASS one E enters lobby only
+INPUT7 PASS lift
+INPUT7 PASS room actor not duplicated
+INPUT7 PASS back to office
+INPUT7 failures=0 / 12
+
+[h7_fix]
+BEAR_PHASE7_FIX PASS / 13
+
+[g7_fix]
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+ROUTE wash home 07:50 50 Bubu=free/0
+ROUTE out street 07:50 50 Bubu=free/0
+BEAR_PHASE7_FIX PASS / 15
+
+[h6_check]
+BEAR_PHASE6 PASS / 75 checks
+
+[h6_wrap]
+BEAR_PHASE6_WRAP PASS / 45 checks
+
+[run]
+BearDay checks finished with 0 failures.
+
+[phone]
+Phone and calendar (headless): 0 failures.
+
+[hq_input]
+On-time shift + real input: 0 failures. Day 1, coins 208.
+
+[h8_check]
+BEAR_PHASE8 PASS / 74
+
+[g8_check]
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+ROUTE prep home 07:35 50 Bubu=free/0
+ROUTE prep home 07:35 50 Bubu=free/0
+ROUTE wash home 08:20 50 Bubu=free/0
+ROUTE out street 08:20 50 Bubu=pickup/0
+ROUTE lift office 08:55 50 Bubu=break/18
+ROUTE work office 11:30 50 Bubu=break/18
+ROUTE lunch office 12:15 50 Bubu=break/18
+ROUTE meeting office 12:30 50 Bubu=break/18
+ROUTE work office 14:45 50 Bubu=break/18
+ROUTE director office 14:45 50 Bubu=break/18
+ROUTE team office 15:00 50 Bubu=break/18
+ROUTE work office 17:30 150 Bubu=break/18
+ROUTE leave street 17:30 150 Bubu=free/18
+ROUTE cook night 19:35 150 Bubu=free/18
+ROUTE sleep report 21:00 150 Bubu=free/18
+ROUTE next bed 07:30 150 Bubu=free/18
+BEAR_PHASE8 PASS / 82

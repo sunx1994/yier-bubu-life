@@ -1,0 +1,23 @@
+Phase 10 review | incoming baseline 815/818 matched, three expected edits
+docs/bear3d_lab/交付报告.md: FAILED
+scripts/bear3d_lab/office/bar.gd: FAILED
+scripts/bear3d_lab/office/floor.gd: FAILED
+Phase 11 | Godot 4.8 | h headless | g 1280x720 | fixed 60 | temporary saves
+[h10_check]
+BEAR_PHASE10 PASS / 51
+[h10_wrap]
+FIXTURE rank=1 for raise
+FIXTURE job=1
+FIXTURE minutes=541
+FIXTURE job=2
+BEAR_PHASE10_WRAP PASS / 158
+[h11_check]
+BEAR_PHASE11 PASS / 68
+[g11_check]
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+BEAR_PHASE11 PASS / 74
+[shop_routes]
+Shop routes: 11 interiors, 6613 simulated ticks, 0 failures.
+[mall_life]
+Completed browse/queue/service/return paths: 24, bag carriers: 24, sales: { "flower": 12, "mart": 14, "cloth": 10, "record": 15, "gallery": 17, "books": 13, "restaurant": 9, "cafe": 13, "cinema": 10 }
+Mall life: 0 failures.

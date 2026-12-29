@@ -1,0 +1,55 @@
+Godot 4.8 · Phase 10 Cursor wrap · 1280x720 / 1120x630
+OpenGL Compatibility · AMD Radeon Pro 5300M
+core/ left untouched. Temporary office slots only (bear_office_3d_v1.bin).
+Player slot unused. Original F5 / main.tscn / project.godot untouched.
+
+[10 headless]
+BEAR_PHASE10 PASS / 51
+BEAR_PHASE10_WRAP PASS / 158
+OFFICE_VIEW_CUT_MS 0.1   (simulation)
+
+[10 graphics 1280x720]
+BEAR_PHASE10_WRAP PASS / 171
+(graphics adds screenshot and HUD size checks)
+OFFICE_VIEW_CUT_MS 0.3   (simulation)
+
+[10 keyboard 1120x630 --fixed-fps 60]
+INPUT10 failures=0 / 21
+  wake, wash, out, lobby, lift, V overview/follow, orbit, click floor,
+  K 2D/3D, C roster, Esc pause, P phone, Tab remote
+INPUT10 fps=44.0 place=office overview=false
+  (short sample after set_process; not a vsync-off run)
+
+[10 normal fps 1280x720, no --fixed-fps]
+INPUT10 failures=0 / 21
+INPUT10 fps=50.0 place=office overview=false
+
+[09 regression]
+BEAR_PHASE9 PASS / 86
+BEAR_PHASE9_WRAP PASS / 272
+
+[original]
+BearDay checks finished with 0 failures.
+Phone and calendar (headless): 0 failures.
+hq.gd: Office tour 1202 frames / 0 failures
+hq_input: On-time shift + real input: 0 failures. Day 1, coins 208.
+
+[fixtures printed by wrap]
+FIXTURE job=1
+FIXTURE minutes=541
+FIXTURE job=2
+FIXTURE rank=1 for raise
+
+[baseline.sha256]
+Not rewritten. Expected mismatches:
+  scripts/bear3d_lab/office/bar.gd
+  scripts/bear3d_lab/office/floor.gd
+  docs/bear3d_lab/交付报告.md  (after this wrap)
+New files not on the list:
+  scripts/bear3d_lab/office/decor.gd
+  tests/bear3d_phase10_wrap.gd
+  tests/bear3d_phase10_input.gd
+  docs/bear3d_lab/proof/phase10/wrap/
+phase10.gd, office/room.gd, office/checkpoint.gd,
+tests/bear3d_phase10_check.gd, main.tscn, project.godot,
+phase10/core/ screenshots OK.

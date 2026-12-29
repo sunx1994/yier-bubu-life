@@ -1,0 +1,18 @@
+Godot 4.8 | h headless | g 1280x720 | --fixed-fps 60 | private saves
+09 review: 783/786 incoming manifest matches, expected differences
+docs/bear3d_lab/交付报告.md: FAILED
+scripts/bear3d_lab/home/bar.gd: FAILED
+scripts/bear3d_lab/home/layout.gd: FAILED
+[h9_check]
+ROUTE work office 17:30 150 Bubu=break/18
+BEAR_PHASE9 PASS / 86
+[h9_wrap]
+ROUTE work office 17:30 150 Bubu=break/18
+BEAR_PHASE9_WRAP PASS / 272
+[h10_check]
+ROUTE work office 17:30 150 Bubu=break/18
+BEAR_PHASE10 PASS / 51
+[g10_check]
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+ROUTE work office 17:30 150 Bubu=break/18
+BEAR_PHASE10 PASS / 53

@@ -1,0 +1,58 @@
+阶段 04.a 交付复核与 04.b 汽车核心验证
+04.a 交付时在临时副本复跑通过 215 / 323 项。纠正转向灯后增加 4 项方向检查。以下为最终复测。
+04.a 与 01–03 在临时副本复测，04.b 在项目根目录运行。画面使用 1280×720，按键脚本固定每秒 60 个模拟帧，未测帧率。
+04.a headless
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+RIDE cafe approach (-0.0, 0.0, 6.468389) speed 6.42333333333333
+RIDE bridge approach (-0.0, 0.0, -1.071347) speed 6.5
+RIDE office approach (-0.0, 0.0, -9.749557) speed 6.5
+BEAR_PHASE4 PASS / 219 checks
+04.a graphics + wrap/replay
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+RIDE cafe approach (-0.0, 0.0, 6.468389) speed 6.42333333333333
+RIDE bridge approach (-0.0, 0.0, -1.071347) speed 6.5
+RIDE office approach (-0.0, 0.0, -9.749557) speed 6.5
+BEAR_PHASE4 PASS / 327 checks
+04.b headless
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CAR cafe (-0.0, 0.0, 4.150769) speed 0.0
+CAR bridge (-0.0, 0.0, -3.54425) speed 0.0
+CAR office (-0.0, 0.0, -12.1386) speed 0.0
+BEAR_PHASE4B PASS / 199 checks
+04.b graphics + captures
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+CAR cafe (-0.0, 0.0, 4.150769) speed 0.0
+CAR bridge (-0.0, 0.0, -3.54425) speed 0.0
+CAR office (-0.0, 0.0, -12.1386) speed 0.0
+BEAR_PHASE4B PASS / 219 checks
+04.b scripted keyboard, Godot Input.parse_input_event, --fixed-fps 60
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+INPUT PASS F denied while moving
+INPUT PASS Tab to passenger brakes despite W
+INPUT PASS arrived cafe at (-0.0, 0.0, 4.150769)
+INPUT PASS F off and wardrobe
+INPUT PASS Yier takes the wheel
+INPUT PASS arrived bridge at (-0.0, 0.0, -3.54425)
+INPUT PASS capture input_bridge
+INPUT PASS V and H
+INPUT PASS arrived office at (-0.0, 0.0, -12.1386)
+INPUT PASS capture input_office
+INPUT PASS parked at office
+INPUT PASS walking resumes
+INPUT PASS keyboard steering
+INPUT PASS reset
+INPUT4B failures=0
+Earlier scenes / headless
+BEAR_CORE PASS / 581 checks
+BEAR_LAB PASS / 13296 checks
+BEAR_PHASE2 PASS / 34 checks
+BEAR_PHASE2B PASS / 35 checks
+BEAR_PHASE3 PASS / 156 checks

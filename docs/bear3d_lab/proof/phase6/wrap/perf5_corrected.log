@@ -1,0 +1,20 @@
+Godot 4.8  renderer=Compatibility  vsync=1  corrected-bridge-route
+adapter=AMD Radeon Pro 5300M OpenGL Engine
+host process disabled so ride_step is the only vehicle driver
+arrived cafe at (-0.0, 0.0, 4.150769) speed=0.000
+arrived bridge at (-0.0, 0.0, -3.54425) speed=0.000
+bridge marker (0.0, 0.0, -3.4)  car (-0.0, 0.0, -3.54425)  deck_error=0.144
+1280x720 day detailed  px=1280x720  avg=60.0  min=60.0  peak=13.28ms  draws=746  moved=0.00  from=(-0.0, 0.0, -3.54425)  to=(-0.0, 0.0, -3.54425)
+1280x720 dusk detailed  px=1280x720  avg=53.1  min=35.0  peak=23.78ms  draws=878  moved=0.00  from=(-0.0, 0.0, -3.54425)  to=(-0.0, 0.0, -3.54425)
+1280x720 night detailed  px=1280x720  avg=60.0  min=60.0  peak=24.33ms  draws=735  moved=0.00  from=(-0.0, 0.0, -3.54425)  to=(-0.0, 0.0, -3.54425)
+1280x720 day light  px=1280x720  avg=52.9  min=35.0  peak=23.09ms  draws=391  moved=0.00  from=(-0.0, 0.0, -3.54425)  to=(-0.0, 0.0, -3.54425)
+1280x720 dusk light  px=1280x720  avg=60.0  min=60.0  peak=8.16ms  draws=391  moved=0.00  from=(-0.0, 0.0, -3.54425)  to=(-0.0, 0.0, -3.54425)
+1280x720 night light  px=1280x720  avg=60.0  min=60.0  peak=22.53ms  draws=391  moved=0.00  from=(-0.0, 0.0, -3.54425)  to=(-0.0, 0.0, -3.54425)
+1120x630 day detailed  px=1120x630  avg=60.0  min=60.0  peak=23.85ms  draws=746  moved=0.00  from=(-0.0, 0.0, -3.54425)  to=(-0.0, 0.0, -3.54425)
+1120x630 dusk detailed  px=1120x630  avg=60.0  min=60.0  peak=24.32ms  draws=878  moved=0.00  from=(-0.0, 0.0, -3.54425)  to=(-0.0, 0.0, -3.54425)
+1120x630 night detailed  px=1120x630  avg=60.0  min=60.0  peak=9.80ms  draws=735  moved=0.00  from=(-0.0, 0.0, -3.54425)  to=(-0.0, 0.0, -3.54425)
+1120x630 day light  px=1120x630  avg=60.0  min=60.0  peak=9.80ms  draws=391  moved=0.00  from=(-0.0, 0.0, -3.54425)  to=(-0.0, 0.0, -3.54425)
+1120x630 dusk light  px=1120x630  avg=60.0  min=60.0  peak=23.07ms  draws=391  moved=0.00  from=(-0.0, 0.0, -3.54425)  to=(-0.0, 0.0, -3.54425)
+1120x630 night light  px=1120x630  avg=60.0  min=60.0  peak=23.12ms  draws=391  moved=0.00  from=(-0.0, 0.0, -3.54425)  to=(-0.0, 0.0, -3.54425)
+1280x720 night detailed weather_on  px=1280x720  avg=57.0  min=28.0  peak=395.87ms  draws=737  moved=0.00  from=(-0.0, 0.0, -3.54425)  to=(-0.0, 0.0, -3.54425)  BELOW_30
+1280x720 day detailed driving  px=1280x720  avg=60.0  min=60.0  peak=24.03ms  draws=859  moved=11.80  from=(-0.0, 0.0, -3.54425)  to=(-0.0, 0.0, -15.33999)

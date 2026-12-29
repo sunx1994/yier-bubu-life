@@ -1,0 +1,58 @@
+阶段 03 Cursor 收尾 · 2026-12-25
+独立场景 bear3d_phase3.tscn，原版入口仍为 main.tscn。
+未改 city_navigation / walk_controller / walk_camera / couple_controller。
+未改碰撞盒、门前判定、路线状态。未进入阶段 04。未提交 Git。
+
+日间短绒：phase3 在换装和星星之后调用 apply_light_response(0.0, 0.0, 0.74, 0.82)。
+同一重置机位对比 core_fix/start_day.png。
+count_white rect x=487..603 y=210..277 threshold=254
+  core_fix/start_day.png  white 7666 / 7956 (96.35%)
+  wrap/start_day.png      white    0 / 7956 ( 0.00%)
+
+S 与 F8：仅移除 phase3.gd 的 KEY_S 截图分支。S 经 walk_controller 后退。
+F8 单击一张，echo 长按不重复。
+  wrap 采集前 manual：shot_2026-12-25T10-33-18_11486229.png（上一轮 F8 验证）
+  wrap 采集后 manual：另增 shot_2026-12-25T10-34-26_10809163.png
+  目录净增 1 个 PNG。
+
+桥面接缝：BridgeDeck / 护栏 z 长度 = RIVER_WIDTH（-6.1 .. -0.7）。
+MainRoadS 北缘与桥面南缘重叠 0.08 m，无草地缝。
+  deck to office gap -0.08000063896179
+人行道拆成 SidewalkLN/RN 与 SidewalkLS/RS，标线跳过河道。
+
+到达圈：TorusMesh 空心环。
+  ring home   top 0.18000003695488 surface top 0.06
+  ring cafe   top 0.20000003278255 surface top 0.081
+  ring bridge top 0.23000003397465 surface top 0.11
+  ring office top 0.20000003278255 surface top 0.081
+咖啡店雨篷缩短抬高；公司雨棚缩短；挡门绿植外移。
+
+连续移动采集（禁止传送通关）：R 重置 → Shift+W 到咖啡店 → E、Tab
+→ 贴墙 wall_camera → 过桥 walking_bridge → 两侧桥栏 → E → 公司 office
+→ 重复 E 保持完成 → S 方向走回住宅 home_return → R 恢复一二。
+
+[phase3 headless]
+CITY_NAV seed=3753 invalid=0/10000 unreachable=0/350
+CITY_ROUTE walk max_gap=2.15482568740845 max_partner_step=0.06750044226646
+CITY_ROUTE run max_gap=2.15723204612732 max_partner_step=0.08500044792891
+CITY_ROUTE swap max_gap=2.15482568740845 max_partner_step=0.06750043481588
+BEAR_PHASE3 PASS / 156 checks
+
+[phase3 graphics / wrap]
+Godot Engine v4.8.stable.official.6b1d9928d
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - AMD Radeon Pro 5300M OpenGL Engine
+BEAR_PHASE3 PASS / 188 checks
+
+[phase2b headless]
+BEAR_PHASE2B PASS / 35 checks
+[phase2 headless]
+BEAR_PHASE2 PASS / 34 checks
+[core]
+BEAR_CORE PASS / 581 checks
+[lab]
+观察室检查在仓库内运行，随后恢复 asset_inventory.json / .md，避免刷新清单时间戳。
+BEAR_LAB PASS / 13296 checks
+
+baseline.sha256：列出的 440 项中 436 项仍匹配。本轮内容变化 4 项：
+city_world.gd、phase3.gd、phase3_check.gd、交付报告.md。
+未重写基线。新增文件见 wrap/ 与 phase3/manual/。

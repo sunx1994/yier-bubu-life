@@ -1,0 +1,34 @@
+阶段 02.a 常规打磨验证（Cursor）
+
+入口：res://bear3d_phase2.tscn
+范围：独立 3D 走动沙盒。没有接入 main.tscn、2D 玩法、手机、存档或原版输入。
+默认启动仍为 res://main.tscn。阶段 01 proof/wrap/ 未被覆盖。
+
+自动检查：
+- BEAR_PHASE2 PASS / 34 checks（无窗口）
+- BEAR_PHASE2 PASS / 60 checks（1280x720 采集）
+- BEAR_CORE PASS / 581 checks
+- BEAR_LAB PASS / 13296 checks
+
+图形采集：
+- 1280x720，--audio-driver Dummy，退出码 0
+- idle.png：初始双熊，公园树、路灯、长椅、路牌
+- walk.png：W + Shift 奔跑、路径和砖墙障碍
+- switched.png：Tab 切换布布为主控，脚下不跳位
+- ui_1280x720.png、ui_1120x630.png：HUD 可读
+- frames/00-07.png：步行逐帧
+- before_polish/：Codex 核心交接时的三张对照
+
+已验证内容：
+- 相对镜头 WASD 移动、Shift 奔跑、Tab 切换主控（规则未改）
+- 低墙、树块、花坛碰撞体积与 Codex 核心一致
+- 公园装饰不挡脸和脚，不改可走区域
+- 初始镜头能同时看到两只熊
+- HUD 显示主控、步态、速度、障碍物测试区和重置提示
+- R 重置、F8 截图、H 隐藏界面
+
+当前限制：
+- 仍是独立沙盒，尚未切换到正式 CharacterBody3D
+- 路灯、长椅、路牌没有碰撞，离开默认路径可能穿过去
+- 尚未实现牵手、拥抱、骑车、开车、城市、任务和 2D 接入
+- 未进入阶段 02.b

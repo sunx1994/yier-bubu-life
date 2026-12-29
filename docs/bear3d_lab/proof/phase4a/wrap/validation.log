@@ -1,0 +1,39 @@
+阶段 04.a Cursor 打磨 · 2026-12-25
+独立场景 bear3d_phase4.tscn，原版入口仍为 main.tscn。
+未改 phase4.gd / scooter_drive.gd / scooter_riders.gd / ride_sight.gd。
+未改碰撞、座位、握把、上下车和镜头核心。未进入汽车或下一阶段。未提交 Git。
+
+外观：mint_scooter 增加头灯玻璃、尾灯、左右转向灯、轮毂、脚踏奶油面、前后座垫。
+Chassis、Steering、车轮、DriverSeat、PassengerSeat、GripL/GripR 名称与变换保持原值。
+情侣头盔挂在 HatAnchor，骑行显示、下车隐藏，C 开关，重复上下车不叠加。
+家 / 咖啡店 / 公司入口各一处人行道停车引导，避开桥面和路口。
+
+HUD：驾驶、后座、主控身份分列；倒车显示「倒车」；停稳提示 F 下车；靠近提示上车。
+不写入驾驶状态。
+
+连续采集禁止传送通关。核心回放输出 wrap/replay/，其余图在 wrap/。
+
+[phase4 headless]
+RIDE cafe approach (-0.0, 0.0, 6.468389) speed 6.42333333333333
+RIDE bridge approach (-0.0, 0.0, -1.071347) speed 6.5
+RIDE office approach (-0.0, 0.0, -9.749557) speed 6.5
+BEAR_PHASE4 PASS / 215 checks
+
+[phase4 graphics / wrap]
+Godot Engine v4.8.stable.official.6b1d9928d
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - AMD Radeon Pro 5300M OpenGL Engine
+BEAR_PHASE4 PASS / 323 checks
+
+[回归无窗口]
+BEAR_PHASE3 PASS / 156 checks
+BEAR_PHASE2B PASS / 35 checks
+BEAR_PHASE2 PASS / 34 checks
+BEAR_CORE PASS / 581 checks
+BEAR_LAB PASS / 13296 checks
+观察室检查后已恢复 asset_inventory.json / .md。
+
+baseline.sha256：472 项中 467 项仍匹配（含交付报告本轮写入）。
+内容变化：bear3d_phase4.tscn、mint_scooter.gd、phase4_hud.gd、
+bear3d_phase4_check.gd、交付报告.md。
+新增 couple_helmet.gd、phase4_dressing.gd 与 wrap/ 证据。
+未重写基线。core/ 证据未覆盖。

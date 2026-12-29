@@ -1,0 +1,38 @@
+阶段 04.b Cursor 打磨 · 2026-12-25
+独立场景 bear3d_phase4b.tscn，原版入口仍为 main.tscn。
+未改 car_drive.gd / car_seats.gd / vehicle_*.gd / ride_sight.gd / phase4_hud.gd。
+未改碰撞半宽半长、座位、方向盘、握把、上下车和共享镜头。未进入阶段 05。未提交 Git。
+
+外观：cherry_car 增加轮眉、灯罩玻璃、后车牌、座舱中控与仪表、前转向灯（挂前轮转向节）、刹车/倒车灯加强。
+DriverSeat、PassengerSeat、SteeringWheel、GripL/R、Front/Rear L/R 名称与变换保持原值。
+家 / 咖啡店 / 公司入口外侧草地各一处停车引导，避开车道、桥面、树和下车落点，不吸附。
+
+HUD：phase4b_hud 继承 phase4_hud。驾驶 / 副驾 / 主控分列；倒车显示「倒车」；停稳提示 F 下车；
+两只熊都靠近才提示上车，只到一只时改为等待同伴。不写入驾驶状态。
+
+连续采集禁止传送通关。核心回放输出 wrap/replay/，按键回放 wrap/input/，其余图在 wrap/。
+
+[phase4b headless]
+CAR cafe (-0.0, 0.0, 4.150769) speed 0.0
+CAR bridge (-0.0, 0.0, -3.54425) speed 0.0
+CAR office (-0.0, 0.0, -12.1386) speed 0.0
+BEAR_PHASE4B PASS / 248 checks
+
+[phase4b graphics / wrap]
+Godot Engine v4.8.stable.official.6b1d9928d
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - AMD Radeon Pro 5300M OpenGL Engine
+BEAR_PHASE4B PASS / 355 checks
+
+[phase4b scripted keyboard]
+INPUT4B failures=0
+
+[回归无窗口]
+BEAR_PHASE4 PASS / 219 checks
+BEAR_PHASE3 PASS / 156 checks
+BEAR_PHASE2B PASS / 35 checks
+BEAR_PHASE2 PASS / 34 checks
+BEAR_CORE PASS / 581 checks
+BEAR_LAB PASS / 13296 checks
+观察室检查后已恢复 asset_inventory.json / .md。
+
+baseline.sha256：内容变化见交付报告。未重写基线。core/ 证据未覆盖。

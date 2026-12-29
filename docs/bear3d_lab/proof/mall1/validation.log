@@ -1,0 +1,68 @@
+Godot 4.8 · 1F · sample checkpoint isolated in a temporary directory
+--- head ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ROUTE visit_cloth store 07:30 50 Bubu=free/0
+ROUTE shop_exit mall 07:30 50 Bubu=free/0
+ROUTE es_up mall 07:32 50 Bubu=free/0
+ROUTE es_down mall 07:34 50 Bubu=free/0
+ROUTE mall_exit street 07:34 50 Bubu=free/0
+MALL1 PASS / 40
+--- final ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+ROUTE visit_cloth store 07:30 50 Bubu=free/0
+ROUTE shop_exit mall 07:30 50 Bubu=free/0
+ROUTE es_up mall 07:32 50 Bubu=free/0
+ROUTE es_down mall 07:34 50 Bubu=free/0
+ROUTE mall_exit street 07:34 50 Bubu=free/0
+MALL1 PASS / 49
+--- small ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+ROUTE visit_cloth store 07:30 50 Bubu=free/0
+ROUTE shop_exit mall 07:30 50 Bubu=free/0
+ROUTE es_up mall 07:32 50 Bubu=free/0
+ROUTE es_down mall 07:34 50 Bubu=free/0
+ROUTE mall_exit street 07:34 50 Bubu=free/0
+MALL1 PASS / 49
+--- bear3d_phase11_check ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+BEAR_PHASE11 PASS / 68
+--- phase11 ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+BEAR_PHASE11 PASS / 74
+--- mall ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Frames: 1703
+Weekend mall visit: 0 failures.
+--- mall_life ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Completed browse/queue/service/return paths: 24, bag carriers: 24, sales: { "flower": 12, "mart": 14, "cloth": 10, "record": 15, "gallery": 17, "books": 13, "restaurant": 9, "cafe": 13, "cinema": 10 }
+Mall life: 0 failures.
+--- clip ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+MALL1 clip 192
+--- Original checksums from before the export ---
+art_src/mall_level1.blend: OK
+assets/mall/level1.png: OK
+scripts/mall.gd: OK
+scripts/mall_view.gd: OK
+scripts/game.gd: OK
+scripts/life.gd: OK
+main.tscn: OK
+project.godot: OK
+art_src/shopkeepers.py: OK
+art_src/shoppers.py: OK
+assets/staff/keepers.png: OK
+assets/staff/visitors.png: OK
+duration 8.0 dimensions (1280.0, 720.0) fps 24.0

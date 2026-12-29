@@ -1,0 +1,84 @@
+Codex · 04.a / 04.b regressions, 05 review + 06 core
+Godot 4.8 stable · macOS · OpenGL Compatibility · AMD Radeon Pro 5300M
+No performance inference from fixed-fps input or simulated time jumps.
+05 pre-/post-shared-light tests: 13/13 core frames and 16/17 wrap frames byte-identical. Weather particles differ.
+
+[04.a headless]
+BEAR_PHASE4 PASS / 219 checks
+
+[04.b headless]
+CAR cafe (-0.0, 0.0, 4.150769) speed 0.0
+CAR bridge (-0.0, 0.0, -3.54425) speed 0.0
+CAR office (-0.0, 0.0, -12.1386) speed 0.0
+BEAR_PHASE4B PASS / 248 checks
+
+[05 headless]
+RIVER cafe (-0.0, 0.0, 4.150769) time 0.17111111111111
+RIVER bridge (-0.0, 0.0, -3.54425) time 0.34444444444445
+RIVER office (-0.0, 0.0, -12.1386) time 2.0
+WALK cafe phase=0.29 gap=2.24
+WALK bridge phase=1.12 gap=2.24
+WALK office phase=1.99 gap=2.24
+BEAR_PHASE5 PASS / 83 checks
+
+[05 dressing headless]
+BEAR_PHASE5_WRAP PASS / 34 checks
+
+[05 graphics 1280x720]
+RIVER cafe (-0.0, 0.0, 4.150769) time 0.17111111111111
+RIVER bridge (-0.0, 0.0, -3.54425) time 0.34444444444445
+FUR day bright=0/3888 Bubu luma=0.39
+FUR dusk bright=0/3888 Bubu luma=0.334
+FUR night bright=0/3888 Bubu luma=0.257
+FUR night_light bright=0/3888 Bubu luma=0.231
+RIVER office (-0.0, 0.0, -12.1386) time 2.0
+WALK cafe phase=0.29 gap=2.24
+WALK bridge phase=1.12 gap=2.24
+WALK office phase=1.99 gap=2.24
+BEAR_PHASE5 PASS / 157 checks
+
+[05 dressing graphics 1280x720]
+BEAR_PHASE5_WRAP PASS / 68 checks
+
+[05 input 1120x630 @ fixed-fps 60]
+INPUT5 PASS preview clock running
+INPUT5 PASS T dusk
+INPUT5 PASS T night Q light
+INPUT5 PASS P in motion and V framing
+INPUT5 PASS F8 shutter
+INPUT5 PASS Esc restores exact simulation and camera
+INPUT5 PASS brake and exit
+INPUT5 PASS restore hidden HUD
+INPUT5 PASS Space shutter on foot
+INPUT5 failures=0
+
+[06 headless]
+DAY6 home 1 08:30 lead=yier yier=free 0 (-1.14, 0.0, 11.5) bubu=free 0 (1.14, 0.0, 11.5)
+DAY6 cafe 1 09:10 lead=bubu yier=working 0 (-1.14, 0.0, -11.88126) bubu=preparing 0 (1.14, 0.0, 4.082495)
+DAY6 crossing 1 09:20 lead=bubu yier=working 0 (-1.14, 0.0, -11.88126) bubu=deliver 0 (1.14, 0.0, -3.603759)
+DAY6 waiting 1 16:52 lead=yier yier=working 0 (-1.14, 0.0, -11.88126) bubu=waiting 18 (1.14, 0.0, -11.88126)
+DAY6 reunion 1 17:00 lead=yier yier=free 160 (-1.14, 0.0, -11.88126) bubu=free 18 (1.06, 0.0, -11.88126)
+DAY6 night_1120 1 19:35 lead=yier yier=free 160 (-1.14, 0.0, -11.88126) bubu=free 18 (1.06, 0.0, -11.88126)
+BEAR_PHASE6 PASS / 75 checks
+
+[06 graphics 1280x720, night 1120x630]
+DAY6 home 1 08:30 lead=yier yier=free 0 (-1.14, 0.0, 11.5) bubu=free 0 (1.14, 0.0, 11.5)
+DAY6 cafe 1 09:10 lead=bubu yier=working 0 (-1.14, 0.0, -11.88126) bubu=preparing 0 (1.14, 0.0, 4.082495)
+DAY6 crossing 1 09:20 lead=bubu yier=working 0 (-1.14, 0.0, -11.88126) bubu=deliver 0 (1.14, 0.0, -3.603759)
+DAY6 waiting 1 16:52 lead=yier yier=working 0 (-1.14, 0.0, -11.88126) bubu=waiting 18 (1.14, 0.0, -11.88126)
+DAY6 reunion 1 17:00 lead=yier yier=free 160 (-1.14, 0.0, -11.88126) bubu=free 18 (1.06, 0.0, -11.88126)
+DAY6 night_1120 1 19:35 lead=yier yier=free 160 (-1.14, 0.0, -11.88126) bubu=free 18 (1.06, 0.0, -11.88126)
+BEAR_PHASE6 PASS / 111 checks
+
+[06 input 1120x630 @ fixed-fps 60]
+INPUT6 PASS Tab focuses Bubu
+INPUT6 PASS 1,3,2 schedules
+INPUT6 PASS manual W
+INPUT6 PASS E resume
+INPUT6 PASS pause and F2
+INPUT6 PASS J covers both jobs
+INPUT6 PASS F3 restores both
+INPUT6 PASS passed meeting exactly once
+INPUT6 PASS G solo
+INPUT6 PASS H hides cards
+INPUT6 failures=0 / 10

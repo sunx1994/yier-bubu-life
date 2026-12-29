@@ -1,0 +1,51 @@
+Godot 4.8 · Phase 08 Cursor wrap · 1280x720 / 1120x630
+OpenGL Compatibility · AMD Radeon Pro 5300M
+core/ left untouched. Temporary kitchen slots only.
+Player slot unused. Original F5 / main.tscn / project.godot untouched.
+
+[08 headless]
+BEAR_PHASE8 PASS / 74
+BEAR_PHASE8_WRAP PASS / 58
+
+[08 graphics 1280x720]
+BEAR_PHASE8 PASS / 82
+BEAR_PHASE8_WRAP PASS / 79
+(graphics adds screenshot and HUD size checks)
+
+[08 keyboard 1120x630 --fixed-fps 60]
+INPUT8 failures=0 / 12
+  sink walk, faucet on/off, cup pick/place, follow view, space, phone, leave
+
+[08 normal fps 1280x720, no --fixed-fps]
+INPUT8 failures=0 / 12
+INPUT8 fps=60.0 view=1
+KITCHEN_OPEN_MS 22.8  VIEW_CUT_MS 0.1   (simulation, wrap graphics)
+
+[07 regression]
+BEAR_PHASE7 PASS / 74
+BEAR_PHASE7_WRAP PASS / 51
+BEAR_PHASE7_FIX PASS / 13
+INPUT7 failures=0 / 12
+
+[06 regression]
+BEAR_PHASE6 PASS / 75
+BEAR_PHASE6_WRAP PASS / 45
+
+[original]
+BearDay checks finished with 0 failures.
+Phone and calendar (headless): 0 failures.
+hq_input.win: On-time shift + real input: 0 failures. Day 1, coins 208.
+
+[baseline.sha256]
+Not rewritten. Expected mismatches:
+  scripts/bear3d_lab/kitchen/bar.gd
+  scripts/bear3d_lab/kitchen/interior.gd
+  scripts/bear3d_lab/phase8.gd
+  docs/bear3d_lab/交付报告.md  (after this wrap)
+New files not on the list:
+  scripts/bear3d_lab/kitchen/props.gd
+  tests/bear3d_phase8_wrap.gd
+  tests/bear3d_phase8_input.gd
+  docs/bear3d_lab/proof/phase8/wrap/
+room.gd, checkpoint.gd, tests/bear3d_phase8_check.gd,
+main.tscn, project.godot, core/ screenshots OK.

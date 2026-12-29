@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://bear3d_phase11.tscn" id="1_shops"]
+
+[node name="MallAtrium" instance=ExtResource("1_shops")]
+preview_atrium = true

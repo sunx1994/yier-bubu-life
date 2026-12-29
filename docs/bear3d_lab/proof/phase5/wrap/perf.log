@@ -1,0 +1,17 @@
+Godot 4.8  renderer=Compatibility  vsync=1
+adapter=AMD Radeon Pro 5300M OpenGL Engine
+warmup same bridge framing, no --fixed-fps, sample 180 frames (~3s at 60)
+1280x720 day detailed  avg=55.0  min=45.0  peak=39.14ms  draws=449
+1280x720 dusk detailed  avg=52.4  min=31.0  peak=6.98ms  draws=503
+1280x720 night detailed  avg=60.0  min=60.0  peak=18.42ms  draws=443
+1280x720 day light  avg=52.4  min=31.0  peak=7.40ms  draws=206
+1280x720 dusk light  avg=60.0  min=60.0  peak=5.50ms  draws=206
+1280x720 night light  avg=60.0  min=60.0  peak=5.39ms  draws=206
+1120x630 day detailed  avg=60.0  min=60.0  peak=23.42ms  draws=449
+1120x630 dusk detailed  avg=60.0  min=59.0  peak=21.45ms  draws=503
+1120x630 night detailed  avg=60.0  min=60.0  peak=21.49ms  draws=443
+1120x630 day light  avg=60.0  min=60.0  peak=20.46ms  draws=206
+1120x630 dusk light  avg=60.0  min=60.0  peak=5.36ms  draws=206
+1120x630 night light  avg=60.0  min=60.0  peak=7.81ms  draws=206
+1280x720 night detailed weather_on  avg=60.0  min=60.0  peak=20.64ms  draws=443
+1280x720 day detailed driving  avg=58.8  min=30.0  peak=307.81ms  draws=864

@@ -1,0 +1,46 @@
+Godot 4.8 · Phase 06 Cursor wrap · 1280x720 / 1120x630
+OpenGL Compatibility · AMD Radeon Pro 5300M · vsync=1
+core/ left untouched. Player slot unused (temp user://test_06*).
+
+[06 headless]
+BEAR_PHASE6 PASS / 75 checks
+
+[06 graphics 1280x720, night 1120x630]
+BEAR_PHASE6 PASS / 111 checks
+HUD panels stayed inside both windows with the taller preference cards.
+
+[06 wrap extra]
+headless BEAR_PHASE6_WRAP PASS / 41 checks
+graphics BEAR_PHASE6_WRAP PASS / 104 checks
+(graphics adds per-shot size and HUD bounds). pine_01 kept. nut_02 / bento_03 accepted on later days.
+O preview is not the in-transit id after F3. One order per day. Bag visible while carrying.
+
+[06 keyboard 1120x630 --fixed-fps 60]
+INPUT6 failures=0 / 10
+
+[05 headless]
+BEAR_PHASE5 PASS / 83 checks
+BEAR_PHASE5_WRAP PASS / 34 checks
+
+[05 graphics 1280x720]
+FUR day/dusk/night/night_light Bubu luma=0.39/0.334/0.257/0.231 clipped 0/3888
+BEAR_PHASE5 PASS / 157 checks
+BEAR_PHASE5_WRAP PASS / 68 checks
+INPUT5 failures=0
+
+[05 perf corrected · wrap/perf5_corrected.log · no --fixed-fps]
+Old table in proof/phase5/wrap/perf.log kept.
+Route actually stopped at cafe z=4.150769 then bridge z=-3.54425 (deck_error 0.144).
+Tags use captured px. Host _process off; only ride_step drives the car.
+Stationary bridge samples moved=0.00. Driving sample moved 11.80 m from the deck toward office, min=60, peak=24.03ms.
+weather_on: min=28  peak=395.87ms  BELOW_30 (particle enable hitch).
+Previous 307.81ms “driving” peak was taken off the bridge without throttle during the sample.
+
+[06 perf · wrap/perf6.log]
+advance_minutes(155) wall=31.2ms  time=11:05  bubu delivered, yier working
+realtime 180f avg=58.8 min=46.0 peak=42.87ms  no BELOW_30 after warmup
+
+[baseline.sha256]
+Not rewritten. Expected mismatches: bear3d_phase6.tscn, life/catalog.gd, phase6_hud.gd,
+phase5_dressing.gd, tests/bear3d_phase5_perf.gd, docs/bear3d_lab/交付报告.md.
+phase6.gd, life/day.gd, person.gd, slot.gd, main.tscn, project.godot OK.

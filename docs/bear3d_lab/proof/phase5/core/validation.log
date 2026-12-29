@@ -1,0 +1,140 @@
+Godot 4.8 · 04.b review + 05 · 1280x720 / 1120x630
+All keyboard input is scripted. Fixed simulation timing does not measure FPS.
+
+[04.b headless]
+CAR cafe (-0.0, 0.0, 4.150769) speed 0.0
+CAR bridge (-0.0, 0.0, -3.54425) speed 0.0
+CAR office (-0.0, 0.0, -12.1386) speed 0.0
+BEAR_PHASE4B PASS / 248 checks
+
+[04.b graphics + wrap]
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+CAR cafe (-0.0, 0.0, 4.150769) speed 0.0
+CAR bridge (-0.0, 0.0, -3.54425) speed 0.0
+CAR office (-0.0, 0.0, -12.1386) speed 0.0
+BEAR_PHASE4B PASS / 355 checks
+
+[04.b keyboard graphics · initial]
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+INPUT PASS F denied while moving
+INPUT PASS Tab to passenger brakes despite W
+INPUT PASS arrived cafe at (-0.0, 0.0, 4.150769)
+INPUT PASS F off and wardrobe
+INPUT PASS Yier takes the wheel
+INPUT PASS arrived bridge at (-0.0, 0.0, -3.54425)
+INPUT PASS capture input_bridge
+INPUT PASS V and H
+INPUT FAIL arrived office at (-0.0, 0.0, -10.40358)
+INPUT PASS capture input_office
+INPUT PASS parked at office
+INPUT PASS walking resumes
+INPUT PASS keyboard steering
+INPUT PASS reset
+INPUT4B failures=1
+
+[04.b keyboard graphics · alternate run]
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+INPUT PASS F denied while moving
+INPUT PASS Tab to passenger brakes despite W
+INPUT FAIL arrived cafe at (-0.0, 0.0, 9.967114)
+INPUT PASS F off and wardrobe
+INPUT PASS Yier takes the wheel
+INPUT FAIL arrived bridge at (-0.0, 0.0, -3.446693)
+INPUT PASS capture input_bridge
+INPUT PASS V and H
+INPUT FAIL arrived office at (-0.0, 0.0, -12.04104)
+INPUT PASS capture input_office
+INPUT FAIL parked at office
+INPUT PASS walking resumes
+INPUT PASS keyboard steering
+INPUT PASS reset
+INPUT4B failures=4
+
+[04.b keyboard headless]
+INPUT PASS F denied while moving
+INPUT PASS Tab to passenger brakes despite W
+INPUT PASS arrived cafe at (-0.0, 0.0, 4.150769)
+INPUT PASS F off and wardrobe
+INPUT PASS Yier takes the wheel
+INPUT PASS arrived bridge at (-0.0, 0.0, -3.54425)
+INPUT PASS V and H
+INPUT PASS arrived office at (-0.0, 0.0, -12.1386)
+INPUT PASS parked at office
+INPUT PASS walking resumes
+INPUT PASS keyboard steering
+INPUT PASS reset
+INPUT4B failures=0
+
+[04.b graphics · additional focus logging]
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+FOCUS IN 4
+INPUT PASS F denied while moving
+INPUT PASS Tab to passenger brakes despite W
+INPUT PASS arrived cafe at (-0.0, 0.0, 4.150769)
+INPUT PASS F off and wardrobe
+INPUT PASS Yier takes the wheel
+INPUT PASS arrived bridge at (-0.0, 0.0, -3.54425)
+INPUT PASS capture input_bridge
+INPUT PASS V and H
+INPUT PASS arrived office at (-0.0, 0.0, -12.1386)
+INPUT PASS capture input_office
+INPUT PASS parked at office
+INPUT PASS walking resumes
+INPUT PASS keyboard steering
+INPUT PASS reset
+INPUT4B failures=0
+
+[04.b keyboard graphics · original script, repeat]
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+INPUT PASS F denied while moving
+INPUT PASS Tab to passenger brakes despite W
+INPUT PASS arrived cafe at (-0.0, 0.0, 4.150769)
+INPUT PASS F off and wardrobe
+INPUT PASS Yier takes the wheel
+INPUT PASS arrived bridge at (-0.0, 0.0, -3.54425)
+INPUT PASS capture input_bridge
+INPUT PASS V and H
+INPUT PASS arrived office at (-0.0, 0.0, -12.1386)
+INPUT PASS capture input_office
+INPUT PASS parked at office
+INPUT PASS walking resumes
+INPUT PASS keyboard steering
+INPUT PASS reset
+INPUT4B failures=0
+
+[05 headless]
+RIVER cafe (-0.0, 0.0, 4.150769) time 0.17111111111111
+RIVER bridge (-0.0, 0.0, -3.54425) time 0.34444444444445
+RIVER office (-0.0, 0.0, -12.1386) time 2.0
+WALK cafe phase=0.29 gap=2.24
+WALK bridge phase=1.12 gap=2.24
+WALK office phase=1.99 gap=2.24
+BEAR_PHASE5 PASS / 83 checks
+
+[05 graphics · saved frames renamed to day/dusk/night/night_light/on_foot]
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+RIVER cafe (-0.0, 0.0, 4.150769) time 0.17111111111111
+RIVER bridge (-0.0, 0.0, -3.54425) time 0.34444444444445
+FUR day bright=0/3888 Bubu luma=0.39
+FUR dusk bright=0/3888 Bubu luma=0.334
+FUR night bright=0/3888 Bubu luma=0.257
+FUR night_light bright=0/3888 Bubu luma=0.231
+RIVER office (-0.0, 0.0, -12.1386) time 2.0
+WALK cafe phase=0.29 gap=2.24
+WALK bridge phase=1.12 gap=2.24
+WALK office phase=1.99 gap=2.24
+BEAR_PHASE5 PASS / 157 checks
+
+[05 keyboard · 1120x630]
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+INPUT5 PASS preview clock running
+INPUT5 PASS T dusk
+INPUT5 PASS T night Q light
+INPUT5 PASS P in motion and V framing
+INPUT5 PASS F8 shutter
+INPUT5 PASS Esc restores exact simulation and camera
+INPUT5 PASS brake and exit
+INPUT5 PASS restore hidden HUD
+INPUT5 PASS Space shutter on foot
+INPUT5 failures=0
+

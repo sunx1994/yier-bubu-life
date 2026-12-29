@@ -1,0 +1,55 @@
+Godot 4.8 · Phase 09 Cursor wrap · 1280x720 / 1120x630
+OpenGL Compatibility · AMD Radeon Pro 5300M
+core/ left untouched. Temporary home slots only (bear_home_3d_v1.bin).
+Player slot unused. Original F5 / main.tscn / project.godot untouched.
+
+[09 headless]
+BEAR_PHASE9 PASS / 86
+BEAR_PHASE9_WRAP PASS / 272
+
+[09 graphics 1280x720]
+BEAR_PHASE9_WRAP PASS / 291
+(graphics adds screenshot and HUD size checks)
+HOUSE_VIEW_CUT_MS 0.2   (simulation)
+
+[09 keyboard 1120x630 --fixed-fps 60]
+INPUT9 failures=0 / 11
+  wake into house, walk to living, follow/overview, Tab, space, phone, K 2D/3D
+
+[09 normal fps 1280x720, no --fixed-fps]
+INPUT9 failures=0 / 11
+INPUT9 fps=60.0 view=0 zone=客厅
+
+[08 regression]
+BEAR_PHASE8 PASS / 74
+BEAR_PHASE8_WRAP PASS / 58
+INPUT8 failures=0 / 12
+
+[07 regression]
+BEAR_PHASE7 PASS / 74
+BEAR_PHASE7_WRAP PASS / 51
+BEAR_PHASE7_FIX PASS / 13
+
+[original]
+BearDay checks finished with 0 failures.
+Phone and calendar (headless): 0 failures.
+hq_input: On-time shift + real input: 0 failures. Day 1, coins 208.
+
+[fixtures printed by wrap]
+FIXTURE night 19:30, erase cook/dinner/ingredient for 2D cook → 3D eat
+FIXTURE library=[0] owned book, finish reader for once-a-day read
+FIXTURE day=3 for morning phone event
+FIXTURE day=6 start_weekend for Saturday out
+
+[baseline.sha256]
+Not rewritten. Expected mismatches:
+  scripts/bear3d_lab/home/bar.gd
+  scripts/bear3d_lab/home/layout.gd
+  docs/bear3d_lab/交付报告.md  (after this wrap)
+New files not on the list:
+  scripts/bear3d_lab/home/decor.gd
+  tests/bear3d_phase9_wrap.gd
+  tests/bear3d_phase9_input.gd
+  docs/bear3d_lab/proof/phase9/wrap/
+phase9.gd, home/room.gd, tests/bear3d_phase9_check.gd,
+main.tscn, project.godot, phase9/core/ screenshots OK.

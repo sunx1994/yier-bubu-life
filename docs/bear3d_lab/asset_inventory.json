@@ -1,0 +1,1612 @@
+{
+  "generated": "2026-12-29 02:22 UTC",
+  "models": [
+    {
+      "file": "assets/bear3d_core/yier.glb",
+      "bytes": 3228764,
+      "materials": [
+        "Plush",
+        "Cheeks",
+        "EarFur",
+        "InnerEar",
+        "Beads",
+        "Stitch",
+        "TailFur",
+        "Leather",
+        "Cotton"
+      ],
+      "bones": [
+        "Root",
+        "Spine",
+        "Head",
+        "HatAnchor",
+        "Tail",
+        "Seat",
+        "PackAnchor",
+        "ArmL",
+        "GripL",
+        "ArmR",
+        "GripR",
+        "LegL",
+        "KneeL",
+        "LegR",
+        "KneeR"
+      ],
+      "meshes": [
+        {
+          "name": "BarePants",
+          "primitives": 1,
+          "triangles": 3264,
+          "vertices": 1731,
+          "surfaces": [
+            {
+              "material": "Plush",
+              "triangles": 3264,
+              "vertices": 1731
+            }
+          ],
+          "aabb_min": [
+            -0.45499998331069946,
+            0.07300001382827759,
+            -0.33500000834465027
+          ],
+          "aabb_max": [
+            0.45499998331069946,
+            0.7610000371932983,
+            0.33500000834465027
+          ],
+          "size": [
+            0.9099999666213989,
+            0.6880000233650208,
+            0.6700000166893005
+          ],
+          "volume": 0.4194736093082899
+        },
+        {
+          "name": "BareShoes",
+          "primitives": 1,
+          "triangles": 2176,
+          "vertices": 1154,
+          "surfaces": [
+            {
+              "material": "Plush",
+              "triangles": 2176,
+              "vertices": 1154
+            }
+          ],
+          "aabb_min": [
+            -0.45100000500679016,
+            0,
+            -0.20200000703334808
+          ],
+          "aabb_max": [
+            0.45100000500679016,
+            0.28600001335144043,
+            0.3020000159740448
+          ],
+          "size": [
+            0.9020000100135803,
+            0.28600001335144043,
+            0.5040000230073929
+          ],
+          "volume": 0.13001790144833272
+        },
+        {
+          "name": "BareTop",
+          "primitives": 1,
+          "triangles": 2176,
+          "vertices": 1154,
+          "surfaces": [
+            {
+              "material": "Plush",
+              "triangles": 2176,
+              "vertices": 1154
+            }
+          ],
+          "aabb_min": [
+            -0.7001978158950806,
+            0.4521799385547638,
+            -0.0851886048913002
+          ],
+          "aabb_max": [
+            0.7001978158950806,
+            1.083820104598999,
+            0.3011886179447174
+          ],
+          "size": [
+            1.4003956317901611,
+            0.6316401660442352,
+            0.3863772228360176
+          ],
+          "volume": 0.3417684769446593
+        },
+        {
+          "name": "Belly",
+          "primitives": 1,
+          "triangles": 1088,
+          "vertices": 577,
+          "surfaces": [
+            {
+              "material": "Plush",
+              "triangles": 1088,
+              "vertices": 577
+            }
+          ],
+          "aabb_min": [
+            -0.5207604169845581,
+            0.18499994277954102,
+            -0.4292754530906677
+          ],
+          "aabb_max": [
+            0.5207604169845581,
+            1.2730000019073486,
+            0.4292754530906677
+          ],
+          "size": [
+            1.0415208339691162,
+            1.0880000591278076,
+            0.8585509061813354
+          ],
+          "volume": 0.9728881903942924
+        },
+        {
+          "name": "Body",
+          "primitives": 6,
+          "triangles": 25858,
+          "vertices": 13364,
+          "surfaces": [
+            {
+              "material": "Cheeks",
+              "triangles": 13862,
+              "vertices": 7015
+            },
+            {
+              "material": "EarFur",
+              "triangles": 2828,
+              "vertices": 1510
+            },
+            {
+              "material": "InnerEar",
+              "triangles": 240,
+              "vertices": 158
+            },
+            {
+              "material": "Beads",
+              "triangles": 4564,
+              "vertices": 2379
+            },
+            {
+              "material": "Stitch",
+              "triangles": 4048,
+              "vertices": 2127
+            },
+            {
+              "material": "TailFur",
+              "triangles": 316,
+              "vertices": 175
+            }
+          ],
+          "aabb_min": [
+            -1.0916372537612915,
+            0.32799994945526123,
+            -0.8824641704559326
+          ],
+          "aabb_max": [
+            1.0916386842727661,
+            2.8663036823272705,
+            0.9822536706924438
+          ],
+          "size": [
+            2.1832759380340576,
+            2.5383037328720093,
+            1.8647178411483765
+          ],
+          "volume": 10.33392589639239
+        },
+        {
+          "name": "Pack",
+          "primitives": 1,
+          "triangles": 7336,
+          "vertices": 4328,
+          "surfaces": [
+            {
+              "material": "Leather",
+              "triangles": 7336,
+              "vertices": 4328
+            }
+          ],
+          "aabb_min": [
+            -0.5296173095703125,
+            0.5766408443450928,
+            -0.6686612963676453
+          ],
+          "aabb_max": [
+            0.5296173095703125,
+            1.194818377494812,
+            0.36780622601509094
+          ],
+          "size": [
+            1.059234619140625,
+            0.6181775331497192,
+            1.0364675223827362
+          ],
+          "volume": 0.6786737968061928
+        },
+        {
+          "name": "Pants",
+          "primitives": 1,
+          "triangles": 5920,
+          "vertices": 3432,
+          "surfaces": [
+            {
+              "material": "Cotton",
+              "triangles": 5920,
+              "vertices": 3432
+            }
+          ],
+          "aabb_min": [
+            -0.46289923787117004,
+            0.1206151470541954,
+            -0.3009999990463257
+          ],
+          "aabb_max": [
+            0.4650057852268219,
+            0.6620000004768372,
+            0.3009999990463257
+          ],
+          "size": [
+            0.9279050230979919,
+            0.5413848534226418,
+            0.6019999980926514
+          ],
+          "volume": 0.3024169414437
+        },
+        {
+          "name": "Shoes",
+          "primitives": 2,
+          "triangles": 7936,
+          "vertices": 5949,
+          "surfaces": [
+            {
+              "material": "Cotton",
+              "triangles": 3016,
+              "vertices": 1641
+            },
+            {
+              "material": "Plush",
+              "triangles": 4920,
+              "vertices": 4308
+            }
+          ],
+          "aabb_min": [
+            -0.47774651646614075,
+            0.0006951917894184589,
+            -0.23179268836975098
+          ],
+          "aabb_max": [
+            0.4777502417564392,
+            0.21690012514591217,
+            0.3721768856048584
+          ],
+          "size": [
+            0.95549675822258,
+            0.2162049333564937,
+            0.6039695739746094
+          ],
+          "volume": 0.12476991470901123
+        },
+        {
+          "name": "Top",
+          "primitives": 2,
+          "triangles": 20138,
+          "vertices": 11721,
+          "surfaces": [
+            {
+              "material": "Cotton",
+              "triangles": 18018,
+              "vertices": 10613
+            },
+            {
+              "material": "Plush",
+              "triangles": 2120,
+              "vertices": 1108
+            }
+          ],
+          "aabb_min": [
+            -0.7308678030967712,
+            0.36084669828414917,
+            -0.4668353199958801
+          ],
+          "aabb_max": [
+            0.7313641309738159,
+            1.3601113557815552,
+            0.5102699995040894
+          ],
+          "size": [
+            1.4622319340705872,
+            0.999264657497406,
+            0.9771053194999695
+          ],
+          "volume": 1.427703977139117
+        },
+        {
+          "name": "Tucked",
+          "primitives": 1,
+          "triangles": 1088,
+          "vertices": 577,
+          "surfaces": [
+            {
+              "material": "Plush",
+              "triangles": 1088,
+              "vertices": 577
+            }
+          ],
+          "aabb_min": [
+            -0.5207604169845581,
+            0.34200000762939453,
+            -0.4292754530906677
+          ],
+          "aabb_max": [
+            0.5207604169845581,
+            1.2680000066757202,
+            0.4292754530906677
+          ],
+          "size": [
+            1.0415208339691162,
+            0.9259999990463257,
+            0.8585509061813354
+          ],
+          "volume": 0.8280279544281423
+        }
+      ],
+      "triangles": 76980,
+      "vertices": 43987,
+      "height": {
+        "body_height": 2.5383037328720093,
+        "body_ymin": 0.32799994945526123,
+        "body_ymax": 2.8663036823272705,
+        "foot_y": 0,
+        "crown_y": 2.8663036823272705,
+        "overall_height": 2.8663036823272705,
+        "foot_meshes": [
+          "BareShoes",
+          "Shoes"
+        ]
+      }
+    },
+    {
+      "file": "assets/bear3d_core/bubu.glb",
+      "bytes": 3133312,
+      "materials": [
+        "Plush",
+        "Cheeks",
+        "EarFur",
+        "InnerEar",
+        "Beads",
+        "Stitch",
+        "TailFur",
+        "Leather",
+        "Cotton"
+      ],
+      "bones": [
+        "Root",
+        "Spine",
+        "Head",
+        "HatAnchor",
+        "Tail",
+        "Seat",
+        "PackAnchor",
+        "ArmL",
+        "GripL",
+        "ArmR",
+        "GripR",
+        "LegL",
+        "KneeL",
+        "LegR",
+        "KneeR"
+      ],
+      "meshes": [
+        {
+          "name": "BarePants",
+          "primitives": 1,
+          "triangles": 3264,
+          "vertices": 1731,
+          "surfaces": [
+            {
+              "material": "Plush",
+              "triangles": 3264,
+              "vertices": 1731
+            }
+          ],
+          "aabb_min": [
+            -0.48821496963500977,
+            0.07519001513719559,
+            -0.3612302243709564
+          ],
+          "aabb_max": [
+            0.48821496963500977,
+            0.7838300466537476,
+            0.3612302243709564
+          ],
+          "size": [
+            0.9764299392700195,
+            0.708640031516552,
+            0.7224604487419128
+          ],
+          "volume": 0.49989736328028267
+        },
+        {
+          "name": "BareShoes",
+          "primitives": 1,
+          "triangles": 2176,
+          "vertices": 1154,
+          "surfaces": [
+            {
+              "material": "Plush",
+              "triangles": 2176,
+              "vertices": 1154
+            }
+          ],
+          "aabb_min": [
+            -0.4839230179786682,
+            0,
+            -0.21377891302108765
+          ],
+          "aabb_max": [
+            0.4839230179786682,
+            0.29458001255989075,
+            0.319610059261322
+          ],
+          "size": [
+            0.9678460359573364,
+            0.29458001255989075,
+            0.5333889722824097
+          ],
+          "volume": 0.15207351507670214
+        },
+        {
+          "name": "BareTop",
+          "primitives": 1,
+          "triangles": 2176,
+          "vertices": 1154,
+          "surfaces": [
+            {
+              "material": "Plush",
+              "triangles": 2176,
+              "vertices": 1154
+            }
+          ],
+          "aabb_min": [
+            -0.751312255859375,
+            0.46574532985687256,
+            -0.0917678102850914
+          ],
+          "aabb_max": [
+            0.751312255859375,
+            1.1163346767425537,
+            0.32997268438339233
+          ],
+          "size": [
+            1.50262451171875,
+            0.6505893468856812,
+            0.42174049466848373
+          ],
+          "volume": 0.41228992266444875
+        },
+        {
+          "name": "Belly",
+          "primitives": 1,
+          "triangles": 1088,
+          "vertices": 577,
+          "surfaces": [
+            {
+              "material": "Plush",
+              "triangles": 1088,
+              "vertices": 577
+            }
+          ],
+          "aabb_min": [
+            -0.5587759017944336,
+            0.19054993987083435,
+            -0.46993371844291687
+          ],
+          "aabb_max": [
+            0.5587759017944336,
+            1.3111900091171265,
+            0.46993371844291687
+          ],
+          "size": [
+            1.1175518035888672,
+            1.1206400692462921,
+            0.9398674368858337
+          ],
+          "volume": 1.1770649122177401
+        },
+        {
+          "name": "Body",
+          "primitives": 6,
+          "triangles": 23242,
+          "vertices": 12035,
+          "surfaces": [
+            {
+              "material": "Cheeks",
+              "triangles": 13862,
+              "vertices": 7015
+            },
+            {
+              "material": "EarFur",
+              "triangles": 2828,
+              "vertices": 1510
+            },
+            {
+              "material": "InnerEar",
+              "triangles": 240,
+              "vertices": 158
+            },
+            {
+              "material": "Beads",
+              "triangles": 4564,
+              "vertices": 2379
+            },
+            {
+              "material": "Stitch",
+              "triangles": 1432,
+              "vertices": 798
+            },
+            {
+              "material": "TailFur",
+              "triangles": 316,
+              "vertices": 175
+            }
+          ],
+          "aabb_min": [
+            -1.1546670198440552,
+            0.3378399610519409,
+            -0.9018783569335938
+          ],
+          "aabb_max": [
+            1.1546623706817627,
+            2.9522926807403564,
+            1.0038632154464722
+          ],
+          "size": [
+            2.309329390525818,
+            2.6144527196884155,
+            1.905741572380066
+          ],
+          "volume": 11.50616726489738
+        },
+        {
+          "name": "Pack",
+          "primitives": 1,
+          "triangles": 7336,
+          "vertices": 4328,
+          "surfaces": [
+            {
+              "material": "Leather",
+              "triangles": 7336,
+              "vertices": 4328
+            }
+          ],
+          "aabb_min": [
+            -0.5682793855667114,
+            0.5939400792121887,
+            -0.725796103477478
+          ],
+          "aabb_max": [
+            0.5682793855667114,
+            1.2306629419326782,
+            0.3969036936759949
+          ],
+          "size": [
+            1.1365587711334229,
+            0.6367228627204895,
+            1.122699797153473
+          ],
+          "volume": 0.8124674791172443
+        },
+        {
+          "name": "Pants",
+          "primitives": 1,
+          "triangles": 5920,
+          "vertices": 3432,
+          "surfaces": [
+            {
+              "material": "Cotton",
+              "triangles": 5920,
+              "vertices": 3432
+            }
+          ],
+          "aabb_min": [
+            -0.49669086933135986,
+            0.12423360347747803,
+            -0.32337915897369385
+          ],
+          "aabb_max": [
+            0.4989511966705322,
+            0.6818600296974182,
+            0.32337915897369385
+          ],
+          "size": [
+            0.9956420660018921,
+            0.5576264262199402,
+            0.6467583179473877
+          ],
+          "volume": 0.35907784261916437
+        },
+        {
+          "name": "Shoes",
+          "primitives": 2,
+          "triangles": 7936,
+          "vertices": 5949,
+          "surfaces": [
+            {
+              "material": "Cotton",
+              "triangles": 3016,
+              "vertices": 1641
+            },
+            {
+              "material": "Plush",
+              "triangles": 4920,
+              "vertices": 4308
+            }
+          ],
+          "aabb_min": [
+            -0.5126219987869263,
+            0.0007160475361160934,
+            -0.245253786444664
+          ],
+          "aabb_max": [
+            0.5126259922981262,
+            0.22340713441371918,
+            0.39379003643989563
+          ],
+          "size": [
+            1.0252479910850525,
+            0.22269108687760308,
+            0.6390438228845596
+          ],
+          "volume": 0.14590238902105826
+        },
+        {
+          "name": "Top",
+          "primitives": 2,
+          "triangles": 20138,
+          "vertices": 11721,
+          "surfaces": [
+            {
+              "material": "Cotton",
+              "triangles": 18018,
+              "vertices": 10613
+            },
+            {
+              "material": "Plush",
+              "triangles": 2120,
+              "vertices": 1108
+            }
+          ],
+          "aabb_min": [
+            -0.7842211723327637,
+            0.3716720938682556,
+            -0.5094437599182129
+          ],
+          "aabb_max": [
+            0.7847537398338318,
+            1.4009146690368652,
+            0.554370641708374
+          ],
+          "size": [
+            1.5689749121665955,
+            1.0292425751686096,
+            1.063814401626587
+          ],
+          "volume": 1.717906834221706
+        },
+        {
+          "name": "Tucked",
+          "primitives": 1,
+          "triangles": 1088,
+          "vertices": 577,
+          "surfaces": [
+            {
+              "material": "Plush",
+              "triangles": 1088,
+              "vertices": 577
+            }
+          ],
+          "aabb_min": [
+            -0.5587759017944336,
+            0.3522599935531616,
+            -0.46995416283607483
+          ],
+          "aabb_max": [
+            0.5587759017944336,
+            1.3060400485992432,
+            0.46995416283607483
+          ],
+          "size": [
+            1.1175518035888672,
+            0.9537800550460815,
+            0.9399083256721497
+          ],
+          "volume": 1.001846987959594
+        }
+      ],
+      "triangles": 74364,
+      "vertices": 42658,
+      "height": {
+        "body_height": 2.6144527196884155,
+        "body_ymin": 0.3378399610519409,
+        "body_ymax": 2.9522926807403564,
+        "foot_y": 0,
+        "crown_y": 2.9522926807403564,
+        "overall_height": 2.9522926807403564,
+        "foot_meshes": [
+          "BareShoes",
+          "Shoes"
+        ]
+      }
+    },
+    {
+      "file": "assets/bear3d_lab/export/bubu.glb",
+      "bytes": 3133312,
+      "materials": [
+        "Plush",
+        "Cheeks",
+        "EarFur",
+        "InnerEar",
+        "Beads",
+        "Stitch",
+        "TailFur",
+        "Leather",
+        "Cotton"
+      ],
+      "bones": [
+        "Root",
+        "Spine",
+        "Head",
+        "HatAnchor",
+        "Tail",
+        "Seat",
+        "PackAnchor",
+        "ArmL",
+        "GripL",
+        "ArmR",
+        "GripR",
+        "LegL",
+        "KneeL",
+        "LegR",
+        "KneeR"
+      ],
+      "meshes": [
+        {
+          "name": "BarePants",
+          "primitives": 1,
+          "triangles": 3264,
+          "vertices": 1731,
+          "surfaces": [
+            {
+              "material": "Plush",
+              "triangles": 3264,
+              "vertices": 1731
+            }
+          ],
+          "aabb_min": [
+            -0.48821496963500977,
+            0.07519001513719559,
+            -0.3612302243709564
+          ],
+          "aabb_max": [
+            0.48821496963500977,
+            0.7838300466537476,
+            0.3612302243709564
+          ],
+          "size": [
+            0.9764299392700195,
+            0.708640031516552,
+            0.7224604487419128
+          ],
+          "volume": 0.49989736328028267
+        },
+        {
+          "name": "BareShoes",
+          "primitives": 1,
+          "triangles": 2176,
+          "vertices": 1154,
+          "surfaces": [
+            {
+              "material": "Plush",
+              "triangles": 2176,
+              "vertices": 1154
+            }
+          ],
+          "aabb_min": [
+            -0.4839230179786682,
+            0,
+            -0.21377891302108765
+          ],
+          "aabb_max": [
+            0.4839230179786682,
+            0.29458001255989075,
+            0.319610059261322
+          ],
+          "size": [
+            0.9678460359573364,
+            0.29458001255989075,
+            0.5333889722824097
+          ],
+          "volume": 0.15207351507670214
+        },
+        {
+          "name": "BareTop",
+          "primitives": 1,
+          "triangles": 2176,
+          "vertices": 1154,
+          "surfaces": [
+            {
+              "material": "Plush",
+              "triangles": 2176,
+              "vertices": 1154
+            }
+          ],
+          "aabb_min": [
+            -0.751312255859375,
+            0.46574532985687256,
+            -0.0917678102850914
+          ],
+          "aabb_max": [
+            0.751312255859375,
+            1.1163346767425537,
+            0.32997268438339233
+          ],
+          "size": [
+            1.50262451171875,
+            0.6505893468856812,
+            0.42174049466848373
+          ],
+          "volume": 0.41228992266444875
+        },
+        {
+          "name": "Belly",
+          "primitives": 1,
+          "triangles": 1088,
+          "vertices": 577,
+          "surfaces": [
+            {
+              "material": "Plush",
+              "triangles": 1088,
+              "vertices": 577
+            }
+          ],
+          "aabb_min": [
+            -0.5587759017944336,
+            0.19054993987083435,
+            -0.46993371844291687
+          ],
+          "aabb_max": [
+            0.5587759017944336,
+            1.3111900091171265,
+            0.46993371844291687
+          ],
+          "size": [
+            1.1175518035888672,
+            1.1206400692462921,
+            0.9398674368858337
+          ],
+          "volume": 1.1770649122177401
+        },
+        {
+          "name": "Body",
+          "primitives": 6,
+          "triangles": 23242,
+          "vertices": 12035,
+          "surfaces": [
+            {
+              "material": "Cheeks",
+              "triangles": 13862,
+              "vertices": 7015
+            },
+            {
+              "material": "EarFur",
+              "triangles": 2828,
+              "vertices": 1510
+            },
+            {
+              "material": "InnerEar",
+              "triangles": 240,
+              "vertices": 158
+            },
+            {
+              "material": "Beads",
+              "triangles": 4564,
+              "vertices": 2379
+            },
+            {
+              "material": "Stitch",
+              "triangles": 1432,
+              "vertices": 798
+            },
+            {
+              "material": "TailFur",
+              "triangles": 316,
+              "vertices": 175
+            }
+          ],
+          "aabb_min": [
+            -1.1546670198440552,
+            0.3378399610519409,
+            -0.9018783569335938
+          ],
+          "aabb_max": [
+            1.1546623706817627,
+            2.9522926807403564,
+            1.0038632154464722
+          ],
+          "size": [
+            2.309329390525818,
+            2.6144527196884155,
+            1.905741572380066
+          ],
+          "volume": 11.50616726489738
+        },
+        {
+          "name": "Pack",
+          "primitives": 1,
+          "triangles": 7336,
+          "vertices": 4328,
+          "surfaces": [
+            {
+              "material": "Leather",
+              "triangles": 7336,
+              "vertices": 4328
+            }
+          ],
+          "aabb_min": [
+            -0.5682793855667114,
+            0.5939400792121887,
+            -0.725796103477478
+          ],
+          "aabb_max": [
+            0.5682793855667114,
+            1.2306629419326782,
+            0.3969036936759949
+          ],
+          "size": [
+            1.1365587711334229,
+            0.6367228627204895,
+            1.122699797153473
+          ],
+          "volume": 0.8124674791172443
+        },
+        {
+          "name": "Pants",
+          "primitives": 1,
+          "triangles": 5920,
+          "vertices": 3432,
+          "surfaces": [
+            {
+              "material": "Cotton",
+              "triangles": 5920,
+              "vertices": 3432
+            }
+          ],
+          "aabb_min": [
+            -0.49669086933135986,
+            0.12423360347747803,
+            -0.32337915897369385
+          ],
+          "aabb_max": [
+            0.4989511966705322,
+            0.6818600296974182,
+            0.32337915897369385
+          ],
+          "size": [
+            0.9956420660018921,
+            0.5576264262199402,
+            0.6467583179473877
+          ],
+          "volume": 0.35907784261916437
+        },
+        {
+          "name": "Shoes",
+          "primitives": 2,
+          "triangles": 7936,
+          "vertices": 5949,
+          "surfaces": [
+            {
+              "material": "Cotton",
+              "triangles": 3016,
+              "vertices": 1641
+            },
+            {
+              "material": "Plush",
+              "triangles": 4920,
+              "vertices": 4308
+            }
+          ],
+          "aabb_min": [
+            -0.5126219987869263,
+            0.0007160475361160934,
+            -0.245253786444664
+          ],
+          "aabb_max": [
+            0.5126259922981262,
+            0.22340713441371918,
+            0.39379003643989563
+          ],
+          "size": [
+            1.0252479910850525,
+            0.22269108687760308,
+            0.6390438228845596
+          ],
+          "volume": 0.14590238902105826
+        },
+        {
+          "name": "Top",
+          "primitives": 2,
+          "triangles": 20138,
+          "vertices": 11721,
+          "surfaces": [
+            {
+              "material": "Cotton",
+              "triangles": 18018,
+              "vertices": 10613
+            },
+            {
+              "material": "Plush",
+              "triangles": 2120,
+              "vertices": 1108
+            }
+          ],
+          "aabb_min": [
+            -0.7842211723327637,
+            0.3716720938682556,
+            -0.5094437599182129
+          ],
+          "aabb_max": [
+            0.7847537398338318,
+            1.4009146690368652,
+            0.554370641708374
+          ],
+          "size": [
+            1.5689749121665955,
+            1.0292425751686096,
+            1.063814401626587
+          ],
+          "volume": 1.717906834221706
+        },
+        {
+          "name": "Tucked",
+          "primitives": 1,
+          "triangles": 1088,
+          "vertices": 577,
+          "surfaces": [
+            {
+              "material": "Plush",
+              "triangles": 1088,
+              "vertices": 577
+            }
+          ],
+          "aabb_min": [
+            -0.5587759017944336,
+            0.3522599935531616,
+            -0.46995416283607483
+          ],
+          "aabb_max": [
+            0.5587759017944336,
+            1.3060400485992432,
+            0.46995416283607483
+          ],
+          "size": [
+            1.1175518035888672,
+            0.9537800550460815,
+            0.9399083256721497
+          ],
+          "volume": 1.001846987959594
+        }
+      ],
+      "triangles": 74364,
+      "vertices": 42658,
+      "height": {
+        "body_height": 2.6144527196884155,
+        "body_ymin": 0.3378399610519409,
+        "body_ymax": 2.9522926807403564,
+        "foot_y": 0,
+        "crown_y": 2.9522926807403564,
+        "overall_height": 2.9522926807403564,
+        "foot_meshes": [
+          "BareShoes",
+          "Shoes"
+        ]
+      }
+    },
+    {
+      "file": "assets/bear3d_lab/export/yier.glb",
+      "bytes": 3228764,
+      "materials": [
+        "Plush",
+        "Cheeks",
+        "EarFur",
+        "InnerEar",
+        "Beads",
+        "Stitch",
+        "TailFur",
+        "Leather",
+        "Cotton"
+      ],
+      "bones": [
+        "Root",
+        "Spine",
+        "Head",
+        "HatAnchor",
+        "Tail",
+        "Seat",
+        "PackAnchor",
+        "ArmL",
+        "GripL",
+        "ArmR",
+        "GripR",
+        "LegL",
+        "KneeL",
+        "LegR",
+        "KneeR"
+      ],
+      "meshes": [
+        {
+          "name": "BarePants",
+          "primitives": 1,
+          "triangles": 3264,
+          "vertices": 1731,
+          "surfaces": [
+            {
+              "material": "Plush",
+              "triangles": 3264,
+              "vertices": 1731
+            }
+          ],
+          "aabb_min": [
+            -0.45499998331069946,
+            0.07300001382827759,
+            -0.33500000834465027
+          ],
+          "aabb_max": [
+            0.45499998331069946,
+            0.7610000371932983,
+            0.33500000834465027
+          ],
+          "size": [
+            0.9099999666213989,
+            0.6880000233650208,
+            0.6700000166893005
+          ],
+          "volume": 0.4194736093082899
+        },
+        {
+          "name": "BareShoes",
+          "primitives": 1,
+          "triangles": 2176,
+          "vertices": 1154,
+          "surfaces": [
+            {
+              "material": "Plush",
+              "triangles": 2176,
+              "vertices": 1154
+            }
+          ],
+          "aabb_min": [
+            -0.45100000500679016,
+            0,
+            -0.20200000703334808
+          ],
+          "aabb_max": [
+            0.45100000500679016,
+            0.28600001335144043,
+            0.3020000159740448
+          ],
+          "size": [
+            0.9020000100135803,
+            0.28600001335144043,
+            0.5040000230073929
+          ],
+          "volume": 0.13001790144833272
+        },
+        {
+          "name": "BareTop",
+          "primitives": 1,
+          "triangles": 2176,
+          "vertices": 1154,
+          "surfaces": [
+            {
+              "material": "Plush",
+              "triangles": 2176,
+              "vertices": 1154
+            }
+          ],
+          "aabb_min": [
+            -0.7001978158950806,
+            0.4521799385547638,
+            -0.0851886048913002
+          ],
+          "aabb_max": [
+            0.7001978158950806,
+            1.083820104598999,
+            0.3011886179447174
+          ],
+          "size": [
+            1.4003956317901611,
+            0.6316401660442352,
+            0.3863772228360176
+          ],
+          "volume": 0.3417684769446593
+        },
+        {
+          "name": "Belly",
+          "primitives": 1,
+          "triangles": 1088,
+          "vertices": 577,
+          "surfaces": [
+            {
+              "material": "Plush",
+              "triangles": 1088,
+              "vertices": 577
+            }
+          ],
+          "aabb_min": [
+            -0.5207604169845581,
+            0.18499994277954102,
+            -0.4292754530906677
+          ],
+          "aabb_max": [
+            0.5207604169845581,
+            1.2730000019073486,
+            0.4292754530906677
+          ],
+          "size": [
+            1.0415208339691162,
+            1.0880000591278076,
+            0.8585509061813354
+          ],
+          "volume": 0.9728881903942924
+        },
+        {
+          "name": "Body",
+          "primitives": 6,
+          "triangles": 25858,
+          "vertices": 13364,
+          "surfaces": [
+            {
+              "material": "Cheeks",
+              "triangles": 13862,
+              "vertices": 7015
+            },
+            {
+              "material": "EarFur",
+              "triangles": 2828,
+              "vertices": 1510
+            },
+            {
+              "material": "InnerEar",
+              "triangles": 240,
+              "vertices": 158
+            },
+            {
+              "material": "Beads",
+              "triangles": 4564,
+              "vertices": 2379
+            },
+            {
+              "material": "Stitch",
+              "triangles": 4048,
+              "vertices": 2127
+            },
+            {
+              "material": "TailFur",
+              "triangles": 316,
+              "vertices": 175
+            }
+          ],
+          "aabb_min": [
+            -1.0916372537612915,
+            0.32799994945526123,
+            -0.8824641704559326
+          ],
+          "aabb_max": [
+            1.0916386842727661,
+            2.8663036823272705,
+            0.9822536706924438
+          ],
+          "size": [
+            2.1832759380340576,
+            2.5383037328720093,
+            1.8647178411483765
+          ],
+          "volume": 10.33392589639239
+        },
+        {
+          "name": "Pack",
+          "primitives": 1,
+          "triangles": 7336,
+          "vertices": 4328,
+          "surfaces": [
+            {
+              "material": "Leather",
+              "triangles": 7336,
+              "vertices": 4328
+            }
+          ],
+          "aabb_min": [
+            -0.5296173095703125,
+            0.5766408443450928,
+            -0.6686612963676453
+          ],
+          "aabb_max": [
+            0.5296173095703125,
+            1.194818377494812,
+            0.36780622601509094
+          ],
+          "size": [
+            1.059234619140625,
+            0.6181775331497192,
+            1.0364675223827362
+          ],
+          "volume": 0.6786737968061928
+        },
+        {
+          "name": "Pants",
+          "primitives": 1,
+          "triangles": 5920,
+          "vertices": 3432,
+          "surfaces": [
+            {
+              "material": "Cotton",
+              "triangles": 5920,
+              "vertices": 3432
+            }
+          ],
+          "aabb_min": [
+            -0.46289923787117004,
+            0.1206151470541954,
+            -0.3009999990463257
+          ],
+          "aabb_max": [
+            0.4650057852268219,
+            0.6620000004768372,
+            0.3009999990463257
+          ],
+          "size": [
+            0.9279050230979919,
+            0.5413848534226418,
+            0.6019999980926514
+          ],
+          "volume": 0.3024169414437
+        },
+        {
+          "name": "Shoes",
+          "primitives": 2,
+          "triangles": 7936,
+          "vertices": 5949,
+          "surfaces": [
+            {
+              "material": "Cotton",
+              "triangles": 3016,
+              "vertices": 1641
+            },
+            {
+              "material": "Plush",
+              "triangles": 4920,
+              "vertices": 4308
+            }
+          ],
+          "aabb_min": [
+            -0.47774651646614075,
+            0.0006951917894184589,
+            -0.23179268836975098
+          ],
+          "aabb_max": [
+            0.4777502417564392,
+            0.21690012514591217,
+            0.3721768856048584
+          ],
+          "size": [
+            0.95549675822258,
+            0.2162049333564937,
+            0.6039695739746094
+          ],
+          "volume": 0.12476991470901123
+        },
+        {
+          "name": "Top",
+          "primitives": 2,
+          "triangles": 20138,
+          "vertices": 11721,
+          "surfaces": [
+            {
+              "material": "Cotton",
+              "triangles": 18018,
+              "vertices": 10613
+            },
+            {
+              "material": "Plush",
+              "triangles": 2120,
+              "vertices": 1108
+            }
+          ],
+          "aabb_min": [
+            -0.7308678030967712,
+            0.36084669828414917,
+            -0.4668353199958801
+          ],
+          "aabb_max": [
+            0.7313641309738159,
+            1.3601113557815552,
+            0.5102699995040894
+          ],
+          "size": [
+            1.4622319340705872,
+            0.999264657497406,
+            0.9771053194999695
+          ],
+          "volume": 1.427703977139117
+        },
+        {
+          "name": "Tucked",
+          "primitives": 1,
+          "triangles": 1088,
+          "vertices": 577,
+          "surfaces": [
+            {
+              "material": "Plush",
+              "triangles": 1088,
+              "vertices": 577
+            }
+          ],
+          "aabb_min": [
+            -0.5207604169845581,
+            0.34200000762939453,
+            -0.4292754530906677
+          ],
+          "aabb_max": [
+            0.5207604169845581,
+            1.2680000066757202,
+            0.4292754530906677
+          ],
+          "size": [
+            1.0415208339691162,
+            0.9259999990463257,
+            0.8585509061813354
+          ],
+          "volume": 0.8280279544281423
+        }
+      ],
+      "triangles": 76980,
+      "vertices": 43987,
+      "height": {
+        "body_height": 2.5383037328720093,
+        "body_ymin": 0.32799994945526123,
+        "body_ymax": 2.8663036823272705,
+        "foot_y": 0,
+        "crown_y": 2.8663036823272705,
+        "overall_height": 2.8663036823272705,
+        "foot_meshes": [
+          "BareShoes",
+          "Shoes"
+        ]
+      }
+    }
+  ],
+  "textures": [
+    {
+      "file": "assets/bear3d_core/nap.png",
+      "bytes": 4112614,
+      "width": 2048,
+      "height": 1024,
+      "bit_depth": 8,
+      "color_type": 6
+    },
+    {
+      "file": "assets/bear3d_core/nap_ear.png",
+      "bytes": 272306,
+      "width": 512,
+      "height": 256,
+      "bit_depth": 8,
+      "color_type": 6
+    },
+    {
+      "file": "assets/bear3d_core/nap_inner.png",
+      "bytes": 137634,
+      "width": 256,
+      "height": 256,
+      "bit_depth": 8,
+      "color_type": 6
+    },
+    {
+      "file": "assets/bear3d_core/nap_paw.png",
+      "bytes": 259815,
+      "width": 512,
+      "height": 256,
+      "bit_depth": 8,
+      "color_type": 6
+    },
+    {
+      "file": "assets/bear3d_core/nap_tail.png",
+      "bytes": 269545,
+      "width": 512,
+      "height": 256,
+      "bit_depth": 8,
+      "color_type": 6
+    },
+    {
+      "file": "assets/bear3d_lab/nap_1024.png",
+      "bytes": 1237180,
+      "width": 1024,
+      "height": 512,
+      "bit_depth": 8,
+      "color_type": 6
+    },
+    {
+      "file": "assets/bear3d_lab/nap_2048.png",
+      "bytes": 4112614,
+      "width": 2048,
+      "height": 1024,
+      "bit_depth": 8,
+      "color_type": 6
+    },
+    {
+      "file": "assets/bear3d_lab/nap_512.png",
+      "bytes": 350667,
+      "width": 512,
+      "height": 256,
+      "bit_depth": 8,
+      "color_type": 6
+    },
+    {
+      "file": "assets/bear3d_lab/nap_cotton.png",
+      "bytes": 169662,
+      "width": 512,
+      "height": 512,
+      "bit_depth": 8,
+      "color_type": 6
+    },
+    {
+      "file": "assets/bear3d_lab/nap_ears.png",
+      "bytes": 208548,
+      "width": 512,
+      "height": 512,
+      "bit_depth": 8,
+      "color_type": 6
+    },
+    {
+      "file": "assets/bear3d_lab/nap_leather.png",
+      "bytes": 193617,
+      "width": 512,
+      "height": 512,
+      "bit_depth": 8,
+      "color_type": 6
+    },
+    {
+      "file": "assets/bear3d_lab/nap_paws.png",
+      "bytes": 116719,
+      "width": 512,
+      "height": 512,
+      "bit_depth": 8,
+      "color_type": 6
+    },
+    {
+      "file": "assets/bear3d_lab/nap_tail.png",
+      "bytes": 78858,
+      "width": 512,
+      "height": 512,
+      "bit_depth": 8,
+      "color_type": 6
+    },
+    {
+      "file": "assets/bear3d_lab/stars.png",
+      "bytes": 12952,
+      "width": 512,
+      "height": 512,
+      "bit_depth": 8,
+      "color_type": 6
+    }
+  ],
+  "errors": []
+}

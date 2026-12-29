@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/bear3d_lab/phase5.gd" id="1_time"]
+[ext_resource type="Script" path="res://scripts/bear3d_lab/phase4b_dressing.gd" id="2_parking"]
+[ext_resource type="Script" path="res://scripts/bear3d_lab/phase5_dressing.gd" id="3_dress"]
+
+[node name="BearRiverCity" type="Node3D"]
+script = ExtResource("1_time")
+
+[node name="Phase4bDressing" type="Node" parent="."]
+script = ExtResource("2_parking")
+
+[node name="Phase5Dressing" type="Node" parent="."]
+script = ExtResource("3_dress")

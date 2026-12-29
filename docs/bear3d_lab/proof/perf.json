@@ -1,0 +1,132 @@
+{
+	"adapter": "AMD Radeon Pro 5300M OpenGL Engine",
+	"camera": "follow",
+	"light": "day",
+	"machine": "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz",
+	"max_fps": 60,
+	"msaa": "4x",
+	"os": "macOS 26.7.3",
+	"renderer": "gl_compatibility",
+	"resolution": "1280x720",
+	"rows": [
+		{
+			"camera": "follow",
+			"draw": 105.0,
+			"fps": 59.93634759885,
+			"label": "pair A day follow nap2048",
+			"light": "day",
+			"max": 20.1,
+			"mode": "pair",
+			"nap": 2048,
+			"p95": 19.182,
+			"quality": "A"
+		},
+		{
+			"camera": "follow",
+			"draw": 111.0,
+			"fps": 58.6437747433968,
+			"label": "pair B day follow nap2048",
+			"light": "day",
+			"max": 77.66,
+			"mode": "pair",
+			"nap": 2048,
+			"p95": 19.729,
+			"quality": "B"
+		},
+		{
+			"camera": "follow",
+			"draw": 147.0,
+			"fps": 59.4128524853139,
+			"label": "pair C day follow nap2048",
+			"light": "day",
+			"max": 51.813,
+			"mode": "pair",
+			"nap": 2048,
+			"p95": 19.669,
+			"quality": "C"
+		},
+		{
+			"camera": "follow",
+			"draw": 111.0,
+			"fps": 60.0323574406605,
+			"label": "pair B day follow nap512",
+			"light": "day",
+			"max": 19.421,
+			"mode": "pair",
+			"nap": 512,
+			"p95": 18.967,
+			"quality": "B"
+		},
+		{
+			"camera": "follow",
+			"draw": 111.0,
+			"fps": 57.3710573533679,
+			"label": "pair B day follow nap1024",
+			"light": "day",
+			"max": 117.9,
+			"mode": "pair",
+			"nap": 1024,
+			"p95": 19.754,
+			"quality": "B"
+		},
+		{
+			"camera": "follow",
+			"draw": 111.0,
+			"fps": 59.3291357969757,
+			"label": "pair B day follow nap2048",
+			"light": "day",
+			"max": 55.622,
+			"mode": "pair",
+			"nap": 2048,
+			"p95": 20.197,
+			"quality": "B"
+		},
+		{
+			"camera": "follow",
+			"draw": 62.0,
+			"fps": 59.7340936819747,
+			"label": "single B day follow nap2048",
+			"light": "day",
+			"max": 41.266,
+			"mode": "yier",
+			"nap": 2048,
+			"p95": 18.989,
+			"quality": "B"
+		},
+		{
+			"camera": "follow",
+			"draw": 88.0,
+			"fps": 56.5263964139654,
+			"label": "pair B night follow nap2048",
+			"light": "night",
+			"max": 131.244,
+			"mode": "pair",
+			"nap": 2048,
+			"p95": 19.825,
+			"quality": "B"
+		}
+	],
+	"samples": 120,
+	"white_pixels": [
+		{
+			"label": "yier_B_studio_front",
+			"pixels": 31200,
+			"white": 0
+		},
+		{
+			"label": "yier_B_day_front",
+			"pixels": 31200,
+			"white": 0
+		},
+		{
+			"label": "yier_C_studio_front",
+			"pixels": 31200,
+			"white": 0
+		},
+		{
+			"label": "yier_C_day_front",
+			"pixels": 31200,
+			"white": 0
+		}
+	]
+}

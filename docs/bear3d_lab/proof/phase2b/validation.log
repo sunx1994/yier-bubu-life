@@ -1,0 +1,39 @@
+阶段 02.b 牵手与拥抱验证
+
+入口：res://bear3d_phase2b.tscn
+范围：独立 3D 情侣互动沙盒。没有接入 main.tscn、2D 玩法、手机、存档或原版输入。
+默认启动仍为 res://main.tscn。阶段 01 proof/wrap/ 与阶段 02.a proof/phase2a/ 未被覆盖。
+
+Codex 核心首例（历史）：
+- BEAR_PHASE2B PASS / 23 checks
+
+Cursor 打磨（本轮）：
+- BEAR_PHASE2B PASS / 34 checks（无窗口）
+- BEAR_PHASE2B PASS / 48 checks（1280x720 采集）
+- BEAR_PHASE2 PASS / 34 checks
+- BEAR_CORE PASS / 581 checks
+- BEAR_LAB PASS / 13296 checks
+
+图形采集：
+- 1280x720，--audio-driver Dummy，退出码 0
+- free.png：自由同行，间距 2.36 m
+- handhold.png：牵手 1.12 m，内爪在腰间，两张脸同框
+- handhold_turn.png：牵手转弯，镜头跟转到并排 3/4，步行 2.15 m/s
+- handhold_switch.png：Tab 切到布布，仍看两人中点，间距 1.12 m
+- hug.png：拥抱 0.96 m，面向镜头，两张脸可见
+- ui_1280x720.png、ui_1120x630.png：HUD 可读
+
+已验证内容：
+- G 开始和结束牵手同行
+- 牵手保持约 1.12 m，内爪同高、落在身体间隙
+- 牵手走动、转弯时镜头跟转，另一只熊不再被挡住
+- 牵手状态下 Tab 切换主控，镜头仍对准中点
+- E 开始和结束拥抱，拥抱时暂停走动
+- 拥抱沿镜头右侧等深排开并面向镜头
+- R 重置主控、位置和互动状态
+- 阶段 02.a 走动与阶段 01 观察室回归通过
+
+当前限制：
+- 没有骨骼级接触求解，爪是对位姿势不是扣指
+- 0.96 m 拥抱时大头会部分重叠
+- 尚未实现骑车、开车、城市、任务和 2D 接入

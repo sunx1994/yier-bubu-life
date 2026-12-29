@@ -1,0 +1,63 @@
+Phase 08 review + 09 home. Temporary test slots only. Fixed step 60, Dummy audio. No FPS benchmark.
+Phase 08 incoming manifest 750/754. Expected differences:
+docs/bear3d_lab/交付报告.md: FAILED
+scripts/bear3d_lab/kitchen/bar.gd: FAILED
+scripts/bear3d_lab/kitchen/interior.gd: FAILED
+scripts/bear3d_lab/phase8.gd: FAILED
+h = headless, g = 1280x720 window. Day 3 and owned book are fixtures.
+[h8_check]
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+ROUTE prep home 07:35 50 Bubu=free/0
+ROUTE prep home 07:35 50 Bubu=free/0
+ROUTE wash home 08:20 50 Bubu=free/0
+ROUTE out street 08:20 50 Bubu=pickup/0
+ROUTE lift office 08:55 50 Bubu=break/18
+ROUTE work office 11:30 50 Bubu=break/18
+ROUTE lunch office 12:15 50 Bubu=break/18
+ROUTE meeting office 12:30 50 Bubu=break/18
+ROUTE work office 14:45 50 Bubu=break/18
+ROUTE director office 14:45 50 Bubu=break/18
+ROUTE team office 15:00 50 Bubu=break/18
+ROUTE work office 17:30 150 Bubu=break/18
+ROUTE leave street 17:30 150 Bubu=free/18
+ROUTE cook night 19:35 150 Bubu=free/18
+ROUTE sleep report 21:00 150 Bubu=free/18
+ROUTE next bed 07:30 150 Bubu=free/18
+BEAR_PHASE8 PASS / 74
+[h8_wrap]
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+ROUTE wash home 07:50 50 Bubu=free/0
+ROUTE out street 07:50 50 Bubu=free/0
+ROUTE wake home 07:35 50 Bubu=free/0
+ROUTE wash home 07:50 50 Bubu=free/0
+ROUTE out street 07:50 50 Bubu=free/0
+BEAR_PHASE8_WRAP PASS / 58
+[h9_check]
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+ROUTE lift office 08:26 50 Bubu=break/18
+ROUTE work office 11:01 50 Bubu=break/18
+ROUTE lunch office 11:46 50 Bubu=break/18
+ROUTE meeting office 12:01 50 Bubu=break/18
+ROUTE work office 14:16 50 Bubu=break/18
+ROUTE director office 14:16 50 Bubu=break/18
+ROUTE team office 14:31 50 Bubu=break/18
+ROUTE work office 17:30 150 Bubu=break/18
+ROUTE leave street 17:30 150 Bubu=free/18
+ROUTE next bed 07:30 150 Bubu=free/18
+ROUTE wake home 07:35 150 Bubu=free/18
+BEAR_PHASE9 PASS / 86
+[g9_check]
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+ROUTE lift office 08:26 50 Bubu=break/18
+ROUTE work office 11:01 50 Bubu=break/18
+ROUTE lunch office 11:46 50 Bubu=break/18
+ROUTE meeting office 12:01 50 Bubu=break/18
+ROUTE work office 14:16 50 Bubu=break/18
+ROUTE director office 14:16 50 Bubu=break/18
+ROUTE team office 14:31 50 Bubu=break/18
+ROUTE work office 17:30 150 Bubu=break/18
+ROUTE leave street 17:30 150 Bubu=free/18
+ROUTE next bed 07:30 150 Bubu=free/18
+ROUTE wake home 07:35 150 Bubu=free/18
+BEAR_PHASE9 PASS / 91

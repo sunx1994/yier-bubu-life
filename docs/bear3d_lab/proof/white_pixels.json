@@ -1,0 +1,100 @@
+[
+  {
+    "file": "docs/bear3d_lab/proof/before_fix/yier_B_day_front.png",
+    "width": 1280,
+    "height": 720,
+    "rect": {
+      "x0": 510,
+      "y0": 100,
+      "x1": 769,
+      "y1": 219
+    },
+    "pixels": 31200,
+    "white": 31200,
+    "ratio": 1.0
+  },
+  {
+    "file": "docs/bear3d_lab/proof/before_fix/yier_C_day_front.png",
+    "width": 1280,
+    "height": 720,
+    "rect": {
+      "x0": 510,
+      "y0": 100,
+      "x1": 769,
+      "y1": 219
+    },
+    "pixels": 31200,
+    "white": 31200,
+    "ratio": 1.0
+  },
+  {
+    "file": "docs/bear3d_lab/proof/before_fix/yier_B_studio_front.png",
+    "width": 1280,
+    "height": 720,
+    "rect": {
+      "x0": 510,
+      "y0": 100,
+      "x1": 769,
+      "y1": 219
+    },
+    "pixels": 31200,
+    "white": 0,
+    "ratio": 0.0
+  },
+  {
+    "file": "docs/bear3d_lab/proof/shots/yier_B_day_front.png",
+    "width": 1280,
+    "height": 720,
+    "rect": {
+      "x0": 510,
+      "y0": 100,
+      "x1": 769,
+      "y1": 219
+    },
+    "pixels": 31200,
+    "white": 0,
+    "ratio": 0.0
+  },
+  {
+    "file": "docs/bear3d_lab/proof/shots/yier_C_day_front.png",
+    "width": 1280,
+    "height": 720,
+    "rect": {
+      "x0": 510,
+      "y0": 100,
+      "x1": 769,
+      "y1": 219
+    },
+    "pixels": 31200,
+    "white": 0,
+    "ratio": 0.0
+  },
+  {
+    "file": "docs/bear3d_lab/proof/shots/yier_B_studio_front.png",
+    "width": 1280,
+    "height": 720,
+    "rect": {
+      "x0": 510,
+      "y0": 100,
+      "x1": 769,
+      "y1": 219
+    },
+    "pixels": 31200,
+    "white": 0,
+    "ratio": 0.0
+  },
+  {
+    "file": "docs/bear3d_lab/proof/shots/yier_C_studio_front.png",
+    "width": 1280,
+    "height": 720,
+    "rect": {
+      "x0": 510,
+      "y0": 100,
+      "x1": 769,
+      "y1": 219
+    },
+    "pixels": 31200,
+    "white": 0,
+    "ratio": 0.0
+  }
+]

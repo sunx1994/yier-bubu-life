@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/bear3d_lab/phase4b.gd" id="1_car"]
+[ext_resource type="Script" path="res://scripts/bear3d_lab/phase4b_dressing.gd" id="2_dress"]
+
+[node name="BearCarCity" type="Node3D"]
+script = ExtResource("1_car")
+
+[node name="Phase4bDressing" type="Node" parent="."]
+script = ExtResource("2_dress")
