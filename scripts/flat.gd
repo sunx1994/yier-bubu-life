@@ -41,18 +41,34 @@ static func floor_at(p: Vector2) -> Vector2:
 	var a := (p-ORIGIN)/PX
 	return CENTER+Vector2(a.x,a.y/TILT).rotated(-YAW)
 
+func click_floor(p:Vector2) -> Vector2:
+	var goal := floor_at(p)
+	var size := Vector2(grid.region.size-Vector2i.ONE)/GRID
+	return goal if Rect2(Vector2.ZERO,size).has_point(goal) else Vector2.INF
+
 static func room(p: Vector2) -> String:
 	if p.x<5.3: return "浴室" if p.y>5 else ("餐厅" if p.y>2.4 else "厨房")
 	if p.x>10.7: return "书房" if p.y>5 else "卧室"
 	return "玄关" if p.y<2.25 else "客厅"
 
+# The entry and bedside share two fixed footprints. Both bears and the
+# checkpoint use the same obstacles for the selected home.
+static func furniture_spot(id:String,swapped:bool) -> String:
+	if swapped and id in ["lamp","plant"]: return "plant" if id=="lamp" else "lamp"
+	return id
+
+static func swapped_spots(l) -> bool:
+	var layout = l.souvenirs.get("nest")
+	return layout is Dictionary and layout.get("swap") is bool and layout.swap
+
 func setup(l) -> void:
-	var state := int(l.shelf)+2*int(l.lamp)+4*int(l.plant)
+	var swapped := swapped_spots(l)
+	var state := int(l.shelf)+2*int(l.lamp)+4*int(l.plant)+8*int(swapped)
 	if state==signature: return
 	signature=state
 	var blocks := FIXED.duplicate()
 	for key in OPTIONAL:
-		if l.get(key): blocks.append(OPTIONAL[key])
+		if l.get(key): blocks.append(OPTIONAL[furniture_spot(key,swapped)])
 	build_grid(Vector2i(16,8), YAW, Rect2(.45,.53,15.11,7.09), blocks)
 
 static func ingredient(l) -> String:
@@ -83,6 +99,9 @@ func options(l) -> Array:
 		if step=="board": ids.append("stove")
 	return ids
 
+func spot_for(id:String) -> Vector2:
+	return SPOTS[id]
+
 func primary(c) -> String:
 	var answer: String = c.life.primary()
 	if c.life.place not in ["home","night"]: return answer
@@ -93,7 +112,7 @@ func primary(c) -> String:
 		"plate": return "breakfast" if c.life.place=="home" else "cook"
 	var d := .78
 	for key in options(c.life):
-		var gap: float = c.room_pos.distance_to(SPOTS[key])
+		var gap: float = c.room_pos.distance_to(spot_for(key))
 		if gap<d:
 			d=gap
 			answer=key

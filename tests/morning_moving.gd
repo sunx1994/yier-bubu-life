@@ -1,0 +1,183 @@
+extends "res://tests/morning_nest.gd"
+## Real draft, room grid, paired navigation and disposable save files.
+const Plan = preload("res://scripts/morning/moving/plan.gd")
+const CLASSIC := Vector2(9.5,2.25)
+const DECK := {"shelf":Vector2(17.75,4.5),"plant":Vector2(13.25,8.5),"lamp":Vector2(18.25,8.)}
+
+func shelf_life() -> void:
+	var c = sunday()
+	c.life.souvenirs = {"薄荷猫":true,"display_toy":"薄荷猫"}
+	key(c,KEY_F6)
+	act(c,"nest_open")
+	c.request("nest_board")
+	var start := take(c)
+	var s = c.draft
+	var e = s.editor
+	var wall := Vector2(8.,4.)
+	tray(c,"plant",wall)
+	check(e.warning!="" and e.undo.is_empty() and s.basket.is_empty(),"reject sofa overlap before purchase")
+	tray(c,"plant",Vector2(3,7))
+	check(e.warning.contains("洗手台") and s.points.is_empty(),"protect sink")
+	for id in DECK:
+		tray(c,id,DECK[id])
+		check(e.warning=="" and s.points.get(id)==DECK[id],"preview "+id+" "+e.warning)
+	check(s.basket.size()==3 and c.flat.positions.is_empty() and take(c)==start and not c.life.plant,"draft is detached")
+	tray(c,"lamp",DECK.plant)
+	check(e.warning.contains("其他家具") and s.points==DECK and e.undo.size()==3,"invalid drop preserves previous state")
+	key(c,KEY_Z)
+	check(not s.points.has("lamp") and not "lamp" in s.basket,"Z also undoes pending charge")
+	key(c,KEY_Y)
+	check(s.points==DECK and s.basket.count("lamp")==1,"Y restores pending purchase")
+	var toy:Vector2 = e.view()*c.flat.perch_at("shelf",s.points,true)
+	e.begin(c,s,"nest_tray_toy",Vector2(510,635))
+	e.drop(c,s,toy)
+	check(s.toys=={"shelf":"薄荷猫"},"toy dragged onto displaced shelf")
+	c.request("nest_undo")
+	check(s.toys=={"sofa":"薄荷猫"},"undo toy")
+	c.request("nest_redo")
+	c.request("nest_reset")
+	check(s.points.is_empty() and s.toys.has("shelf"),"reset only coordinates")
+	key(c,KEY_Z)
+	check(s.points==DECK and s.toys.has("shelf"),"undo reset")
+	e.begin(c,s,"nest_tray_lamp",Vector2(200,650))
+	e.aim(c,s,Vector2(700,322))
+	key(c,KEY_ESCAPE)
+	check(c.draft==s and e.held=="" and s.points==DECK,"escape cancels only current grab")
+	for code in [KEY_F6,KEY_F7,KEY_F2,KEY_TAB]:
+		key(c,code)
+	check(not c.lead_bubu and c.flat.expanded and not c.flat.close and take(c)==start,"editing locks movement and house")
+	c.request("nest_review")
+	c.request("nest_compare")
+	c.request("nest_yes")
+	check(not e.comparing and s.page=="review" and take(c)==start,"cannot pay on old view")
+	var cost:int = s.total(c)
+	c.life.coins = 0
+	c.request("nest_yes")
+	check(not c.life.shelf and c.flat.positions.is_empty() and s.page=="review","no partial purchase")
+	c.life.coins = start[3]
+	s.points.plant = Vector2(3.,7.)
+	c.request("nest_yes")
+	check(s.page=="review" and take(c)==start,"validate again at checkout")
+	s.points.plant = DECK.plant
+	c.request("nest_yes")
+	c.request("nest_yes")
+	c.request("nest_back")
+	check(c.life.coins==start[3]-cost and c.life.minutes==start[2] and c.flat.positions==DECK,"pay once")
+	for id in DECK:
+		check(not c.flat.can_stand(DECK[id]) and not c.path.can_stand(DECK[id]),"solid for both "+id)
+	check(c.flat.can_stand(Plan.HOME.shelf) and c.flat.grid==c.path.grid,"vacated space reclaimed")
+	check(c.flat.spot_for("read")==Plan.reading(DECK) and c.flat.perch_at("shelf",DECK).distance_to(c.flat.screen(DECK.shelf))<100,"book and cat follow")
+	c = cold(c)
+	check(c.flat.positions==DECK and c.nest.toys.has("shelf"),"load active floor")
+	key(c,KEY_F6)
+	check(not c.flat.expanded and c.flat.positions.is_empty() and c.flat.spot_for("read")==c.Flat.SPOTS.read,"switch to small home")
+	var money:int = c.life.coins
+	act(c,"nest_open")
+	c.request("nest_board")
+	tray(c,"plant",CLASSIC)
+	check(c.draft.points.get("plant")==CLASSIC,"small floor drop "+c.draft.editor.warning)
+	for k in ["review","yes","back"]: c.request("nest_"+k)
+	check(c.flat.positions=={"plant":CLASSIC} and c.life.coins==money,"free move")
+	c = cold(c)
+	check(c.flat.positions=={"plant":CLASSIC} and not c.flat.expanded,"load classic")
+	key(c,KEY_F6)
+	check(c.flat.positions==DECK and c.life.coins==money,"two floor plans")
+	act(c,"read")
+	check(c.life.flags.has("read") and c.room_pos.distance_to(Plan.reading(DECK))<.14,"walk to moved shelf")
+	act(c,"night_sofa")
+	tick(c,240)
+	check(c.life.flags.has("relax"),"sofa")
+	act(c,"night_bed")
+	check(c.phase==c.Phase.BEDSIDE,"reach bed")
+	act(c,"night_tuck")
+	act(c,"next")
+	check(c.life.day==8 and c.life.place=="bed","overnight")
+	c = cold(c)
+	act(c,"wake_pair")
+	act(c,"wash")
+	check(c.life.flags.has("wash") and c.flat.positions==DECK,"morning with new layout")
+	act(c,"breakfast")
+	act(c,"share_meal")
+	check(c.life.flags.has("breakfast"),"breakfast unaffected")
+	c.free()
+
+func tray(c,id:String,at:Vector2) -> void:
+	var s = c.draft
+	var e = s.editor
+	var to:Vector2 = e.view()*(c.flat.screen(at)+Vector2(0,-40))
+	e.begin(c,s,"nest_tray_"+id,Vector2(250,645))
+	e.aim(c,s,to)
+	e.drop(c,s,to)
+
+func safety() -> void:
+	var p := Plan.new(true)
+	var ids := Plan.NAMES.keys()
+	for pos in [Vector2(0,0),Vector2(22,3),Vector2.INF,Vector2(3.01,7.),"not a vector",17]:
+		check(p.check(ids,{"lamp":pos},false)!="","invalid "+str(pos))
+	check(p.check(ids,{"fake":Vector2(10,7)},false)!="","unknown piece")
+	check(p.check([],DECK,false)!="","unknown ownership")
+	check(p.check(ids,{"lamp":Vector2(6.5,1.75)},false).contains("玄关"),"door landing kept clear")
+	check(p.check(ids,{"shelf":Vector2(17.75,8.)},false).contains("书架"),"shelf access")
+	check(p.check(ids,{"shelf":Vector2(13.75,8.5)},false).contains("书桌"),"desk isolated even though its target is clear")
+	check(Plan.new(false).check(ids,{"plant":Vector2(10.5,2.75)},false).contains("两只熊"),"stationary partner blocks morning route")
+	check(p.check(ids,DECK,false)=="","scratch grid clears all old obstacles")
+	var c = sunday()
+	c.life.plant = true
+	c.life.souvenirs.nest = {"rooms":{"flat":{"plant":Vector2(3,7)}}}
+	c.flat.setup(c.life)
+	check(c.flat.positions.is_empty() and c.flat.can_stand(c.Flat.SPOTS.wash),"bad saved position falls back")
+	act(c,"nest_open")
+	c.request("nest_board")
+	tray(c,"shelf",Vector2(7.25,2.5))
+	check(c.draft.points.has("shelf") and c.draft.editor.hints.has(Vector2(7.25,2.5)),"shelf has side access in smaller home")
+	key(c,KEY_Z)
+	tray(c,"plant",CLASSIC)
+	key(c,KEY_Z)
+	tray(c,"lamp",CLASSIC)
+	check(c.draft.editor.redo.is_empty() and c.draft.basket==["lamp"],"new move clears redo")
+	key(c,KEY_ESCAPE)
+	check(c.draft==null and c.flat.positions.is_empty() and not c.life.lamp,"discard draft")
+	c.free()
+
+func tap_at(c,at:Vector2) -> void:
+	for down in [true,false]:
+		var event := InputEventMouseButton.new()
+		event.position = at
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.pressed = down
+		c._input(event)
+
+func classic_access() -> void:
+	var c = sunday()
+	act(c,"nest_open")
+	c.request("nest_board")
+	var card := Rect2(34,599,157,88)
+	c.hit(card,"nest_tray_shelf")
+	tap_at(c,card.get_center())
+	check(c.draft.editor.held=="shelf" and not c.draft.editor.pressing,"first tap picks up a shelf")
+	var shelf := Vector2(7.25,2.5)
+	tap_at(c,c.draft.editor.hint_at(shelf))
+	check(c.draft.points.get("shelf")==shelf and c.draft.total(c)==20,"second tap places on a hint")
+	c.request("nest_review")
+	c.request("nest_edit")
+	check(c.draft.page=="move" and c.draft.editor.undo.size()==1,"back from review preserves undo stack")
+	for k in ["review","yes","back"]: c.request("nest_"+k)
+	check(c.flat.positions.get("shelf")==shelf and c.life.coins==110,"small floor purchase")
+	act(c,"read")
+	check(c.room_pos.distance_to(shelf+Vector2(1.25,.375))<.14 and c.life.flags.has("read"),"read from the side")
+	key(c,KEY_F6)
+	check(c.nest.points.is_empty() and c.flat.positions.is_empty(),"original comparison uses current floor")
+	key(c,KEY_F6)
+	check(c.nest.points=={"shelf":shelf} and c.flat.positions==c.nest.points,"comparison cache restored")
+	c.free()
+
+func run() -> void:
+	folder = path+"-album"
+	DirAccess.make_dir_recursive_absolute(folder)
+	safety()
+	classic_access()
+	shelf_life()
+	DirAccess.remove_absolute(folder)
+	if FileAccess.file_exists(path): DirAccess.remove_absolute(path)
+	print("MOVING ",checks," checks, ",failures," failures.")
+	quit(1 if failures else 0)

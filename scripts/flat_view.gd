@@ -27,15 +27,28 @@ const PICKS := {
 func patch(c, key: String, rect: Rect2, tint: Color) -> void:
 	c.draw_texture_rect_region(c.tex("flat/"+key),rect,Rect2(rect.position*ATLAS_SCALE,rect.size*ATLAS_SCALE),tint)
 
-func decorate(c, night: bool, front: bool) -> void:
+func furnishing(c,id:String,night:bool,swapped:bool) -> void:
 	var light := Color("d3b4a4") if night else Color.WHITE
-	for id in UPGRADES:
-		if not c.life.get(id): continue
-		var line: float = {"shelf":5.40,"sofa":4.12,"lamp":3.45}.get(id,-1.0)
+	var slot := furniture_spot(id,swapped)
+	var delta := Vector2.ZERO
+	if slot!=id: delta = Vector2(342,97) if slot=="lamp" else Vector2(-342,-97)
+	var r:Rect2 = UPGRADES[id]
+	c.draw_texture_rect_region(c.tex("flat/upgrades"),Rect2(r.position+delta,r.size),Rect2(r.position*ATLAS_SCALE,r.size*ATLAS_SCALE),light)
+	if id=="lamp" and night:
+		c.draw_texture_rect(c.shade_tex,Rect2(Vector2(761,186)+delta,Vector2(190,196)),false,Color("ffbd485c"))
+
+func depth_line(id:String,swapped:bool) -> float:
+	return {"shelf":5.40,"sofa":4.12,"lamp":3.45}.get(furniture_spot(id,swapped),-1.0)
+
+func furniture_ids(l) -> Array:
+	return UPGRADES.keys().filter(func(id): return l.get(id))
+
+func decorate(c, night: bool, front: bool) -> void:
+	var swapped := swapped_spots(c.life)
+	for id in furniture_ids(c.life):
+		var line := depth_line(id,swapped)
 		if front != (c.room_pos.y<line): continue
-		patch(c,"upgrades",UPGRADES[id],light)
-		if id=="lamp" and night:
-			c.draw_texture_rect(c.shade_tex,Rect2(761,186,190,196),false,Color("ffbd485c"))
+		furnishing(c,id,night,swapped)
 
 func foreground(c, base: String) -> void:
 	for i in Mask.ITEMS.size():
@@ -141,6 +154,12 @@ func guest(c) -> void:
 	c.image_at(art,p+Vector2(0,sin(c.elapsed*4)),113,.91,c.room_pos.x>6)
 	if guest_time<2.2: c.icon("heart",p+Vector2(0,-101),.84)
 
+func marker(_c,id:String) -> Vector2:
+	return PICKS["meal" if id in ["breakfast","cook","dinner"] else id][1]
+
+func pick_area(_id:String,r:Rect2) -> Rect2:
+	return r
+
 func actions(c) -> void:
 	if c.timer>0 or c.paused or c.life.panel!="": return
 	if c.life.place=="bed":
@@ -158,8 +177,8 @@ func actions(c) -> void:
 	var main := primary(c)
 	for id in options(c.life):
 		var cfg: Array = PICKS["meal" if id in ["breakfast","cook","dinner"] else id]
-		var at: Vector2 = cfg[1]
-		var hot: bool=c.hit(cfg[0],id)
+		var at: Vector2 = marker(c,id)
+		var hot: bool=c.hit(pick_area(id,cfg[0]),id)
 		hot=c.hit(Rect2(at-Vector2(21,21),Vector2(42,42)),id) or hot
 		if hot:
 			label=caption(id,c.life)
@@ -202,7 +221,7 @@ func header(c) -> void:
 	elif c.animation=="read": tip="再看一页就好"
 	elif c.note_time>0 and c.note!="": tip=c.note
 	elif c.room_action!="":
-		var goal := room(SPOTS[c.room_action])
+		var goal := room(spot_for(c.room_action))
 		tip="正在走向"+goal if goal!=here else "正在走过去"
 	elif ingredient(c.life)=="hand": tip="手里有鸡蛋，去砧板备菜"
 	elif ingredient(c.life)=="board": tip="备好菜了，去灶台煎蛋"

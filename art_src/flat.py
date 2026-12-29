@@ -354,7 +354,7 @@ def masks():
     s.view_settings.view_transform='Raw';s.view_settings.look='None'
     s.cycles.use_denoising=False;s.cycles.samples=1
     snapshot('groups')
-for mode in args:
+for mode in (args if __name__ == '__main__' else []):
     night=mode in ('night','preview_night')
     preview=mode.startswith('preview')
     setup();base();flat_kitchen.furnish(b);dining();wet();lounge();bedroom();extras()
