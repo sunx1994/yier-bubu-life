@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/morning/park/home.gd" id="1_pair"]
+
+[node name="Morning" type="Node2D"]
+script = ExtResource("1_pair")
+
+[node name="BedroomLayout" type="Node2D" parent="."]
+
+[node name="SleepPose" type="Sprite2D" parent="BedroomLayout"]
+position = Vector2(1033, 335)
+rotation = 0.075
+scale = Vector2(0.53, 0.53)

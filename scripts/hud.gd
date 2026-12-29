@@ -96,6 +96,7 @@ func footer() -> void:
 		var r := Rect2(1032,604,222,89)
 		paper(r,28)
 		var task: String = life.work_name() if animation=="work" else LABEL.get(animation,"稍等一下")
+		if animation=="cook" and Flat.ingredient(life)=="plate": task=flat.caption(animation,life)
 		if life.place=="store": task=store.TASK.get(animation,"稍等一下")
 		if animation=="table": task=store.crowd.dining.status()
 		if animation=="demo": task="店员试音" if store.kind=="record" else "装框中"

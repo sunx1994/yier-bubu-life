@@ -220,7 +220,7 @@ func approach(id: String) -> bool:
 	if life.place not in ["home", "night"]: return false
 	if not Flat.SPOTS.has(id): return false
 	if id not in flat.options(life): return true
-	var spot: Vector2 = Flat.SPOTS[id]
+	var spot: Vector2 = flat.spot_for(id)
 	if room_pos.distance_to(spot) < .15: return false
 	target_floor(spot, id)
 	return true
@@ -372,8 +372,8 @@ func _input(event: InputEvent) -> void:
 				var goal := HQ.floor_at(p)
 				if Rect2(0,0,20,10).has_point(goal): target_floor(goal)
 			elif life.place in ["home","night"]:
-				var goal := Flat.floor_at(p)
-				if Rect2(0,0,16,8).has_point(goal): target_floor(goal)
+				var goal := flat.click_floor(p)
+				if goal!=Vector2.INF: target_floor(goal)
 
 func interact(id: String) -> void:
 	match id:
