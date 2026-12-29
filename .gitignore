@@ -6,6 +6,7 @@ __pycache__/
 *.pyc
 
 # Local IDE state and frames produced by the recording scripts.
+.cursorindexingignore
 /.idea/
 /frames/
 /docs/kitchen_frames/
