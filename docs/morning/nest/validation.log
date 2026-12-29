@@ -1,0 +1,41 @@
+阶段 Q · 把我们的家慢慢布置起来
+Godot 4.8 / macOS / 原版 2D 住宅与家具图集
+仅使用临时双熊档与独立相册。原档、原图、手机收藏均不参与测试。
+
+Godot --headless --path . -s res://tests/<suite>.gd
+morning_nest              NEST 69 checks, 0 failures.
+morning_stars             STARS 29 checks, 0 failures.
+morning_diary             DIARY 36 checks, 0 failures.
+morning_saturday          SATURDAY 80 checks, 0 failures.
+morning_sunday            SUNDAY 68 checks, 0 failures.
+morning_memories          MORNING MEMORIES 54 checks, 0 failures.
+morning_bed               MORNING BED 27 checks, 0 failures.
+morning_night             MORNING NIGHT 55 checks, 0 failures.
+morning_breakfast         MORNING BREAKFAST 60 checks, 0 failures.
+morning_day_edges         MORNING DAY EDGES 32 checks, 0 failures.
+morning_day               MORNING DAY 39 checks, 0 failures.
+morning_lunch             LUNCH 82 checks, 0 failures.
+morning_rain              RAIN 57 checks, 0 failures.
+morning_grocery           GROCERY 107 checks, 0 failures.
+morning_comfort           COMFORT 88 checks, 0 failures.
+morning_friday            FRIDAY 74 checks, 0 failures.
+morning_ride              MORNING RIDE 75 checks, 0 failures.
+morning_stroll            MORNING STROLL 63 checks, 0 failures.
+morning                   MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98
+flat                      Connected home checks finished with 0 failures.
+mall_life                 Mall life: 0 failures.
+shop_routes               Shop routes: 11 interiors, 6613 simulated ticks, 0 failures.
+weekend                   Weekend routes: 9 stores, 1825 ticks, 0 failures.
+launcher                  BEAR_LAUNCHER PASS / 58
+
+实机回放  tests/morning_diary_play.gd -- OUT prepare force → 周日 08:17 独立档、真实商场与咖啡店合影、薄荷猫
+Godot --path . --disable-render-loop --windowed --resolution 1280x720 --audio-driver Dummy --fixed-fps 24 -s res://tests/morning_nest_play.gd -- OUT movie force
+NEST PLAY 1480 frames, 563 -> 484 at 08:17
+DAY PLAY failures=0
+H.264 (1280.0, 720.0) 24.0 fps 1480 frames 61.666666666666664 seconds
+静音。编码后从 MP4 解码抽帧核对。固定录制帧率不代表设备实时帧率。
+1120x630  同一份独立档的另一份副本，preview force
+NEST PLAY 1480 frames, 563 -> 484 at 08:17
+DAY PLAY failures=0
+买入小书架 20、软靠垫 26、落地灯 15、小绿植 18，共 79 币。双联相框与玩偶摆放免费。
+已核对重新读档后的原图、薄荷猫位置和日记条目。

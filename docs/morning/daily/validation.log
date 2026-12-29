@@ -1,0 +1,26 @@
+Godot 4.8 · --headless -s res://tests/<name>.gd
+morning                        40 checks, 0 failures
+morning_bed                    27 checks, 0 failures
+morning_boutique               55 checks, 0 failures
+morning_breakfast              60 checks, 0 failures
+morning_closet                153 checks, 0 failures
+morning_comfort                88 checks, 0 failures
+morning_daily                1197 checks, 0 failures
+morning_day                    39 checks, 0 failures
+morning_day_edges              32 checks, 0 failures
+morning_diary                  36 checks, 0 failures
+morning_friday                 74 checks, 0 failures
+morning_grocery               107 checks, 0 failures
+morning_lunch                  82 checks, 0 failures
+morning_memories               54 checks, 0 failures
+morning_night                  55 checks, 0 failures
+morning_rain                   57 checks, 0 failures
+morning_ride                   75 checks, 0 failures
+morning_saturday               80 checks, 0 failures
+morning_stroll                 63 checks, 0 failures
+morning_sunday                 68 checks, 0 failures
+morning_terrace                62 checks, 0 failures
+launcher                       58 checks, 0 failures
+22 suites, 2562 checks, 0 failures
+Environment warnings: macOS CA read and system font/FreeType/HarfBuzz initialization in headless mode.
+Frame replay: 2034 frames, 1280x720, 24 fps fixed step; offscreen software rendering, H.264 decode verified.

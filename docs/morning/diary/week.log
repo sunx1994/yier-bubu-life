@@ -1,0 +1,53 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+DAY 1 night 19:00 150 last_bento { "day": 1, "dish": "egg", "together": true, "cake": false, "received": false, "arrived": true, "read": false, "reply": -1, "photo": true, "eaten": true }
+DAY 2 night 19:00 250 last_rain { "day": 2, "umbrella": "home" }
+DAY 3 night 19:35 342 last_soup { "items": [0, 3], "payer": "veg_yier", "paid": (8, 0), "state": "shared", &"day": 3 }
+DAY 4 night 19:20 457 last_care { "day": 4, "mood": "easy", "heard": true, "water": true, "close": true }
+DAY 5 night 20:24 555 last_screening { "day": 5, "film": 1, "share": "both", "answer": "us" }
+226 saturday bed  0 (11.125, 4.375) (12.5, 4.25)
+226 click wake_pair 07:35 home none none
+337 click wash 07:35 home none none
+457 click out 07:50 home none none
+507 click leave_pair 07:50 home none none
+550 click sat_go 07:50 street none none
+1012 click service 08:38 mall none none
+1093 click es_up 08:38 mall none none
+1267 click crane 08:40 mall none none
+1367 click claw_drop 08:40 mall none none
+1430 miss mall  0 (5.125, 2.625) (2.5, 7.875)
+1430 click sat_swap 08:40 mall none none
+1493 click claw_drop 08:40 mall none none
+1608 caught mall  0 (5.125, 2.625) (2.5, 7.875)
+1608 click sat_give 08:55 mall none none
+1716 gift mall  0 (5.125, 2.625) (2.5, 7.875)
+1716 click es_up 08:55 mall none none
+1890 click photo 08:57 mall none none
+2041 click mall_close 09:07 mall none none
+2055 click directory 09:07 mall none none
+2069 click level1 09:07 mall none none
+2291 click service 09:09 mall none none
+2450 click mall_exit 09:09 mall none none
+2521 click sat_home 09:09 street none none
+2977 click night_bed 10:00 night none none
+3100 click night_tuck 10:00 night none none
+3237 click next 07:30 bed none none
+3251 click wake_pair 07:35 home none none
+3371 click sun_yes 07:35 home none none
+3385 click wash 07:35 home none none
+3505 click out 07:50 home none none
+3555 click leave_pair 07:50 home none none
+3598 click sun_go 07:50 street none none
+3661 click sun_table 07:56 store none none
+3705 click sun_pick0 07:56 store none none
+3719 click sun_treat 08:11 store none none
+3733 click sun_share 08:11 store none none
+3841 cake store  0 (5.125, 2.625) (14.25, 8.125)
+3841 click sun_snap 08:11 store none none
+3897 photo store  0 (5.125, 2.625) (14.25, 8.125)
+3897 click sun_leave 08:11 street none none
+3911 click sat_home 08:11 street none none
+4007 at_home night  0 (5.125, 2.625) (6.5, 1.625)
+4023 saved night  0 (5.125, 2.625) (6.5, 1.625)
+DAY PLAY failures=0

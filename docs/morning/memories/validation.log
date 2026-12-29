@@ -1,0 +1,122 @@
+阶段 E 复核与阶段 F 试玩验证
+河边 10 组台词原来只能轮到前 3 组，改成按台词表长度轮换，覆盖末组和再次循环。冷读档同时核对需求与碰面状态。有窗口测试等待合影写盘后再进入后续检查。
+Godot 4.8 / macOS / OpenGL Compatibility
+HEADLESS · 独立场景与原版回归
+morning_stroll                  MORNING STROLL 63 checks, 0 failures.
+morning_stroll_wrap             MORNING_STROLL_WRAP 62 checks, 0 failures.
+morning_memories                MORNING MEMORIES 54 checks, 0 failures.
+morning                         MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+morning_wrap                    MORNING_WRAP 49 checks, 0 failures.
+morning_breakfast               MORNING BREAKFAST 60 checks, 0 failures.
+morning_breakfast_wrap          MORNING_BREAKFAST_WRAP 85 checks, 0 failures.
+morning_day                     MORNING DAY 39 checks, 0 failures.
+morning_day_edges               MORNING DAY EDGES 28 checks, 0 failures.
+morning_day_wrap                MORNING_DAY_WRAP 87 checks, 0 failures.
+morning_ride                    MORNING RIDE 75 checks, 0 failures.
+morning_ride_wrap               MORNING_RIDE_WRAP 73 checks, 0 failures.
+flat                            Connected home checks finished with 0 failures.
+kitchen                         Kitchen checks finished with 0 failures.
+run                             BearDay checks finished with 0 failures.
+continuity                      Traffic + clothing checks finished with 0 failures.
+phone                           Phone and calendar (headless): 0 failures.
+dates                           Colleague dates: 0 failures.
+weekend                         Weekend routes: 9 stores, 1825 ticks, 0 failures.
+launcher                        BEAR_LAUNCHER PASS / 44
+
+WINDOW · 1120×630
+MORNING_STROLL_WRAP 72 checks, 0 failures.
+RIDE DRIVE 16 checks, 0 failures.
+FIXTURE DAY3 AND COOKED 5 checks, 0 failures.
+day3.png 与 noodles.png 为单独准备的第三天住宅与煎蛋面测试画面。两处点击分别命中相框和今日小事，原版事件可以结算。
+主场景、项目设置和 46 个原版脚本的 48 项 SHA-256 均与复核前的工作区一致。
+
+MOVIE · 1280×720 / 24 fps / H.264 / 静音。脚本从选择页按实际按钮，临时目录接收合影，未注入游戏日程。录像自长椅聊天起连续保存，录制速率不代表实际性能。
+约 00:05 两次合影，00:13 回原版街道，00:24 手机，00:31 相框，00:37 点餐桌，00:41 晚饭，00:53 次晨。
+本片录制后另复核第三天事件、减少收藏操作的重复解码。
+duration 55.708333333333336 dimensions (1280.0, 720.0) fps 24.0
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+173 click wake_pair 07:35 home none none
+244 click wash 07:35 home none none
+359 click breakfast 07:50 home none none
+368 click share_meal 07:50 home none none
+522 click out 08:10 home none none
+539 click leave_pair 08:10 home none none
+575 click guide 08:10 street none none
+768 click lift 08:34 lobby none none
+827 click work 08:39 office none none
+893 click pair_switch 08:39 office none none
+902 click pair_order 08:39 office pickup none
+911 click pair_pick 08:39 office pickup none
+1046 click pair_drop 11:26 office deliver none
+1181 click pair_meet 11:41 office paid booked
+1190 click pair_switch 11:41 office paid booked
+1199 click meeting 11:41 office paid booked
+1283 click lunch 11:56 office paid booked
+1381 click work 12:41 office paid booked
+1513 click director 14:56 office paid booked
+1596 click team 14:56 office paid booked
+1698 click work 15:11 office paid booked
+29 office office  0 (5.125, 2.625) (3.25, 6.375)
+29 click leave 17:30 office paid booked
+130 meet street  0 (5.125, 2.625) (7.625, 1.875)
+130 click walk_start 17:30 street paid met
+181 arrival street  0 (5.125, 2.625) (7.625, 1.875)
+181 click walk_hand 17:30 street paid met
+224 hold street  0 (5.125, 2.625) (7.625, 1.875)
+224 click walk_go 17:30 street paid met
+283 walk street  0 (5.125, 2.625) (7.625, 1.875)
+283 click walk_view 17:30 street paid met
+332 bridge street  0 (5.125, 2.625) (7.625, 1.875)
+332 click walk_view 17:30 street paid met
+341 click walk_hand 17:30 street paid met
+378 release street  0 (5.125, 2.625) (7.625, 1.875)
+378 click walk_hand 17:33 street paid met
+421 again street  0 (5.125, 2.625) (7.625, 1.875)
+491 bench street  0 (5.125, 2.625) (7.625, 1.875)
+491 click walk_sit 17:33 street paid met
+588 seated street  0 (5.125, 2.625) (7.625, 1.875)
+0 click walk_talk 17:33 street paid met
+37 chat street  0 (5.125, 2.625) (7.625, 1.875)
+106 reply street  0 (5.125, 2.625) (7.625, 1.875)
+106 click walk_photo 17:33 street paid met
+133 click walk_snap 17:33 street paid met
+160 click walk_pose 17:33 street paid met
+189 smile street  0 (5.125, 2.625) (7.625, 1.875)
+189 click walk_snap 17:33 street paid met
+222 saved street  0 (5.125, 2.625) (7.625, 1.875)
+222 click walk_photo 17:33 street paid met
+231 click walk_up 17:33 street paid met
+315 leaving street  0 (5.125, 2.625) (7.625, 1.875)
+315 click walk_home 17:33 street paid met
+352 street street  0 (5.125, 2.625) (7.625, 1.875)
+571 home night  0 (5.125, 2.625) (6.5, 1.625)
+River 19:00  Yier 150  Bubu 18
+571 click phone 19:00 night paid home
+603 phone night  0 (5.125, 2.625) (6.5, 1.625)
+603 click phone_album 19:00 night paid home
+646 album night  0 (5.125, 2.625) (6.5, 1.625)
+646 click album_prev 19:00 night paid home
+678 other night  0 (5.125, 2.625) (6.5, 1.625)
+678 click album_next 19:00 night paid home
+705 click album_star 19:00 night paid home
+732 click album_frame 19:00 night paid home
+770 pinned night  0 (5.125, 2.625) (6.5, 1.625)
+770 click phone_close 19:00 night paid home
+818 frame night  0 (5.125, 2.625) (6.5, 1.625)
+818 click frame_album 19:00 night paid home
+853 reopen night  0 (5.125, 2.625) (6.5, 1.625)
+853 click phone_close 19:00 night paid home
+886 click dinner 19:00 night paid home
+924 invite night  6 (5.125, 2.625) (6.5, 1.625)
+924 click share_meal 19:00 night paid home
+999 dinner night dinner 0 (0.625, 3.375) (4.5, 3.375)
+1036 talk night dinner 0 (0.625, 3.375) (4.5, 3.375)
+1106 fed night  0 (0.625, 3.375) (4.5, 3.375)
+1106 click sleep 19:30 night paid home
+1201 click next 07:30 bed none none
+1210 click wake_pair 07:35 home none none
+1337 tomorrow home  0 (5.875, 5.375) (12.5, 4.25)
+MEMORIES 1337 frames at 24 fps, selected river-2026-12-27T01-32-33-60422412-d1-m1053.png
+DAY PLAY failures=0

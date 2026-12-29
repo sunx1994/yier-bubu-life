@@ -1,0 +1,110 @@
+阶段 B 复核与 C 核心验证 · Godot 4.8 · 原版 2D 卡片中的早安，布布
+本轮前后对照 84 个文件，包括 main.tscn、project.godot、scripts 根目录原版脚本、住宅及一二 PNG、双熊 Blender 源文件。
+匹配数 84
+
+无窗口检查  godot --headless --path . -s res://tests/<名称>.gd
+morning_breakfast  MORNING BREAKFAST 60 checks, 0 failures.
+morning_breakfast_wrap  MORNING_BREAKFAST_WRAP 85 checks, 0 failures.
+morning  MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+morning_wrap  MORNING_WRAP 49 checks, 0 failures.
+morning_day  MORNING DAY 39 checks, 0 failures.
+morning_day_edges  MORNING DAY EDGES 28 checks, 0 failures.
+hq  Office tour 1202 frames / 0 failures
+phone  Phone and calendar (headless): 0 failures.
+dates  Colleague dates: 0 failures.
+date_meet  Date meetup: 0 failures.
+weekend  Weekend routes: 9 stores, 1825 ticks, 0 failures.
+mall  Weekend mall visit: 0 failures.
+run  BearDay checks finished with 0 failures.
+launcher  BEAR_LAUNCHER PASS / 44
+
+无窗口全天流程从真实住宅动作走到次日。边界检查用隔离的办公室和时间数据，覆盖超时、取消、过夜、损坏档、冷读档、钱包和冰箱建议。
+实机事件回放用鼠标点击，不直接写入角色或时间。录像从上楼后录到回家，不含游戏音频。重启计帧出现在进入办公室时。特写日志记录的是结算前时间，界面按原版演出进度显示时钟。
+godot --path . --windowed --resolution 1280x720 --audio-driver Dummy --fixed-fps 24 -s res://tests/morning_day_play.gd -- OUTPUT movie
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+145 click wake_pair 07:35 home none none
+216 click wash 07:35 home none none
+331 click breakfast 07:50 home none none
+340 click share_meal 07:50 home none none
+494 click out 08:10 home none none
+511 click leave_pair 08:10 home none none
+547 click guide 08:10 street none none
+740 click lift 08:34 lobby none none
+30 office office  0 (5.125, 2.625) (7.625, 1.875)
+30 click work 08:39 office none none
+98 typing office work 0 (5.125, 2.625) (3.25, 6.375)
+98 click pair_switch 08:39 office none none
+135 order office work 0 (5.125, 2.625) (3.25, 6.375)
+135 click pair_order 08:39 office pickup none
+168 accepted office  0 (5.125, 2.625) (3.25, 6.375)
+168 click pair_pick 11:14 office pickup none
+221 walking office  0 (5.125, 2.625) (3.25, 6.375)
+319 cafe office  0 (5.125, 2.625) (3.25, 6.375)
+319 click pair_drop 11:29 office deliver none
+372 carrying office  0 (5.125, 2.625) (3.25, 6.375)
+470 paid office  0 (5.125, 2.625) (3.25, 6.375)
+470 click pair_meet 11:44 office paid booked
+515 booked office  0 (5.125, 2.625) (3.25, 6.375)
+515 click pair_switch 11:44 office paid booked
+548 resume office  0 (5.125, 2.625) (3.25, 6.375)
+548 click meeting 11:44 office paid booked
+632 click lunch 11:59 office paid booked
+730 click work 12:44 office paid booked
+862 click director 14:59 office paid booked
+945 click team 14:59 office paid booked
+1047 click work 15:14 office paid booked
+1146 click leave 17:30 office paid booked
+1248 reunion street  0 (5.125, 2.625) (7.625, 1.875)
+1248 click guide 17:30 street paid met
+1477 home night  0 (5.125, 2.625) (6.5, 1.625)
+1477 click sleep 19:00 night paid home
+1563 click next 07:30 bed none none
+1589 tomorrow bed  0 (5.875, 5.375) (12.5, 4.25)
+DAY PLAY failures=0
+duration 61.541666666666664 dimensions (1280.0, 720.0) fps 24.0
+
+1120×630 首次跑通记录。此后补了存档按钮、碰面爱心和回家落点。1280 录像后补充了第二天起床前存档、读档校验及暂停退出提示，无窗口回归见上。固定采样不作为性能数据。
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+145 click wake_pair 07:35 home none none
+216 click wash 07:35 home none none
+331 click breakfast 07:50 home none none
+340 click share_meal 07:50 home none none
+494 click out 08:10 home none none
+511 click leave_pair 08:10 home none none
+547 click guide 08:10 street none none
+740 click lift 08:34 lobby none none
+829 office office  0 (5.125, 2.625) (7.625, 1.875)
+829 click work 08:39 office none none
+897 typing office work 0 (5.125, 2.625) (3.25, 6.375)
+897 click pair_switch 08:39 office none none
+934 order office work 0 (5.125, 2.625) (3.25, 6.375)
+934 click pair_order 08:39 office pickup none
+967 accepted office  0 (5.125, 2.625) (3.25, 6.375)
+967 click pair_pick 11:14 office pickup none
+1020 walking office  0 (5.125, 2.625) (3.25, 6.375)
+1118 cafe office  0 (5.125, 2.625) (3.25, 6.375)
+1118 click pair_drop 11:29 office deliver none
+1171 carrying office  0 (5.125, 2.625) (3.25, 6.375)
+1269 paid office  0 (5.125, 2.625) (3.25, 6.375)
+1269 click pair_meet 11:44 office paid booked
+1314 booked office  0 (5.125, 2.625) (3.25, 6.375)
+1314 click pair_switch 11:44 office paid booked
+1347 resume office  0 (5.125, 2.625) (3.25, 6.375)
+1347 click meeting 11:44 office paid booked
+1431 click lunch 11:59 office paid booked
+1529 click work 12:44 office paid booked
+1661 click director 14:59 office paid booked
+1744 click team 14:59 office paid booked
+1846 click work 15:14 office paid booked
+1945 click leave 17:30 office paid booked
+2047 reunion street  0 (5.125, 2.625) (7.625, 1.875)
+2047 click guide 17:30 street paid met
+2276 home night  0 (5.875, 5.375) (6.5, 1.625)
+2276 click sleep 19:00 night paid home
+2362 click next 07:30 bed none none
+2388 tomorrow bed  0 (5.875, 5.375) (12.5, 4.25)
+DAY PLAY failures=0

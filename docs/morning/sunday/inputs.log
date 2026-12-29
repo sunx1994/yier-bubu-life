@@ -1,0 +1,109 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+27 start bed  0 (5.875, 5.375) (12.5, 4.25)
+27 click sat_start 07:35 home none none
+112 sat_start home  0 (5.875, 5.375) (12.5, 4.25)
+112 click wash 07:35 home none none
+241 wash home  0 (5.875, 5.375) (2.625, 6.875)
+241 click out 07:50 home none none
+300 out home  7 (5.875, 5.375) (6.5, 1.625)
+300 click leave_pair 07:50 home none none
+323 leave_pair street  0 (5.125, 2.625) (6.5, 1.625)
+323 click sat_go 07:50 street none none
+794 sat_go mall  0 (5.125, 2.625) (10.0, 9.125)
+794 click service 08:38 mall none none
+884 service mall  0 (5.125, 2.625) (2.5, 7.875)
+884 click es_up 08:38 mall none none
+1067 es_up mall  0 (5.125, 2.625) (14.625, 6.75)
+1067 click crane 08:40 mall none none
+1150 crane mall  0 (5.125, 2.625) (2.5, 7.875)
+1167 click claw_drop 08:40 mall none none
+1227 miss mall  0 (5.125, 2.625) (2.5, 7.875)
+1227 click sat_swap 08:40 mall none none
+1263 change mall  0 (5.125, 2.625) (2.5, 7.875)
+1290 click claw_drop 08:40 mall none none
+1405 caught mall  0 (5.125, 2.625) (2.5, 7.875)
+1405 click sat_give 08:55 mall none none
+1462 gift mall  0 (5.125, 2.625) (2.5, 7.875)
+1513 after mall  0 (5.125, 2.625) (2.5, 7.875)
+1513 click es_up 08:55 mall none none
+1696 third mall  0 (5.125, 2.625) (14.625, 6.75)
+1696 click photo 08:57 mall none none
+1881 photo mall  0 (5.125, 2.625) (2.5, 7.875)
+1881 click mall_close 09:07 mall none none
+1904 mall_close mall  0 (5.125, 2.625) (2.5, 7.875)
+1904 click directory 09:07 mall none none
+1927 directory mall  0 (5.125, 2.625) (2.5, 7.875)
+1927 click level1 09:07 mall none none
+2158 level1 mall  0 (5.125, 2.625) (18.375, 3.125)
+2158 click service 09:09 mall none none
+2326 bonus mall  0 (5.125, 2.625) (2.5, 7.875)
+2326 click mall_exit 09:09 mall none none
+2405 mall_exit street  0 (5.125, 2.625) (10.0, 9.125)
+2405 click sat_home 09:09 street none none
+2895 sat_home night  0 (5.125, 2.625) (6.5, 1.625)
+2895 click phone 10:00 night none none
+2918 phone night  0 (5.125, 2.625) (6.5, 1.625)
+2918 click phone_album 10:00 night none none
+2966 phone_album night  0 (5.125, 2.625) (6.5, 1.625)
+2966 click album_frame 10:00 night none none
+3014 album_frame night  0 (5.125, 2.625) (6.5, 1.625)
+3014 click phone_close 10:00 night none none
+3037 phone_close night  0 (5.125, 2.625) (6.5, 1.625)
+3064 home night  0 (5.125, 2.625) (6.5, 1.625)
+SATURDAY MOVIE 3064 frames, 80 coins, 0 Bubu, { "薄荷猫": true, &"pair_owners": { "薄荷猫": { "giver": "布布", "owner": "一二", "day": 6 } }, &"display_toy": "薄荷猫", &"photo": { "day": 6, "pal": -1, "wear": [false, false, false], &"bubu": true, &"file": "mall-2026-12-27T12-24-16-72495064-d6-m537.png", &"toy": "薄荷猫" } }
+30 start_sun night  0 (5.125, 2.625) (6.5, 1.625)
+30 click night_bed 10:00 night none none
+68 before_night_bed night  2 (10.84556, 3.875) (11.65102, 4.25)
+153 click night_tuck 10:00 night none none
+314 before_night_tuck report  0 (11.125, 4.375) (12.5, 4.25)
+314 click next 07:30 bed none none
+352 before_next bed  0 (11.125, 4.375) (12.5, 4.25)
+352 click wake_pair 07:35 home none none
+487 before_wake_pair home  0 (11.125, 4.375) (12.5, 4.25)
+533 invite home  0 (11.125, 4.375) (12.5, 4.25)
+533 click sun_yes 07:35 home none none
+578 sun_yes home  0 (11.125, 4.375) (12.5, 4.25)
+578 click wash 07:35 home none none
+709 wash home  0 (11.125, 4.375) (2.625, 6.875)
+709 click out 07:50 home none none
+770 out home  7 (11.125, 4.375) (6.5, 1.625)
+770 click leave_pair 07:50 home none none
+795 leave_pair home  2 (8.038605, 2.625) (6.5, 1.625)
+813 click sun_go 07:50 street none none
+907 sun_go store  0 (5.125, 2.625) (10.0, 8.875)
+907 click sun_table 07:56 store none none
+971 sun_table store  0 (5.125, 2.625) (14.25, 8.125)
+971 click sun_pick0 07:56 store none none
+1016 sun_pick0 store  0 (5.125, 2.625) (14.25, 8.125)
+1016 click sun_treat 08:11 store none none
+1061 sun_treat store  0 (5.125, 2.625) (14.25, 8.125)
+1061 click sun_share 08:11 store none none
+1094 passing store  0 (5.125, 2.625) (14.25, 8.125)
+1107 sun_share store  0 (5.125, 2.625) (14.25, 8.125)
+1135 sweet store  0 (5.125, 2.625) (14.25, 8.125)
+1176 shared store  0 (5.125, 2.625) (14.25, 8.125)
+1176 click sun_chat 08:11 store none none
+1232 sunday_sun_chat store  0 (5.125, 2.625) (14.25, 8.125)
+1232 click sun_snap 08:11 store none none
+1288 sunday_sun_snap store  0 (5.125, 2.625) (14.25, 8.125)
+1288 click sun_leave 08:11 street none none
+1314 sunday_sun_leave street  0 (5.125, 2.625) (14.25, 8.125)
+1314 click sat_home 08:11 street none none
+1419 sunday_sat_home night  0 (5.125, 2.625) (6.5, 1.625)
+1419 click phone 08:17 night none none
+1445 sunday_phone night  0 (5.125, 2.625) (6.5, 1.625)
+1445 click phone_album 08:17 night none none
+1501 sunday_phone_album night  0 (5.125, 2.625) (6.5, 1.625)
+1501 click album_frame 08:17 night none none
+1557 sunday_album_frame night  0 (5.125, 2.625) (6.5, 1.625)
+1557 click phone_close 08:17 night none none
+1613 sunday_phone_close night  0 (5.125, 2.625) (6.5, 1.625)
+1627 daylight night  0 (5.125, 2.625) (6.5, 1.625)
+1627 click night_sofa 08:17 night none none
+1688 sofa night relax 0 (5.875, 4.75) (10.0, 4.75)
+1757 together night relax 0 (5.875, 4.75) (10.0, 4.75)
+1880 sunday_home night  0 (5.875, 4.75) (10.0, 4.75)
+SUNDAY MOVIE 1880 frames, 58 coins, 0 Bubu, { "薄荷猫": true, &"pair_owners": { "薄荷猫": { "giver": "布布", "owner": "一二", "day": 6 } }, &"display_toy": "薄荷猫", &"photo": { "day": 6, "pal": -1, "wear": [false, false, false], &"bubu": true, &"file": "mall-2026-12-27T12-24-16-72495064-d6-m537.png", &"toy": "薄荷猫" }, &"coffee_date": { "day": 7, "yier": "coffee", "bubu": "cake", "paid": [22, 0], "shared": true, &"photo": "cafe-2026-12-27T12-25-53-168688496-d7-m491.png" } }
+DAY PLAY failures=0

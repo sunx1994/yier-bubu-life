@@ -1,0 +1,42 @@
+阶段 L 已复核
+对照周三收尾报告、柜台提示与结账流程，重跑核心和收尾检查。选普通晚饭时保留当日小票，未喝汤不触发共餐回忆。无阻塞项。
+
+阶段 M 独立完成
+Godot 4.8 stable，macOS，Compatibility。原 2D 住宅和街景，角色、杯子、毯子共 64 张新预渲染图。
+两次实机分别从选择页开始，在第一天选周四快捷入口，正常洗漱、出门、上班和下班。模拟鼠标点击真实按钮，不改收入或情绪。临时目录独立于玩家进度。
+1280×720 送咖啡并约下班。慢慢回家、倾听、递水、盖毯、靠肩、晚饭、同床、周五问肩膀。详见 inputs.log。
+1120×630 没有送单和预约。临时碰面、安静陪伴、晚饭、同床、周五回忆。详见 inputs1120.log 和 quiet1120.png。
+两条路线的休息均只过 20 分钟，保留双方钱包。动作中途 Esc 取消，不写这次回忆。F1 可暂停返回，存读档沿用空闲时的 F2 和 F3。
+专项检查含准备好的边界状态。覆盖错过碰面、配送超时、低精力、饥饿、拒绝强制靠肩、普通沙发共用次数、冷启动读档和第二周。
+实机和无窗口检查分开执行。录像固定 24 帧，不代表正常运行帧率。
+duration 78.25 dimensions (1280.0, 720.0) fps 24.0
+COMFORT PLAY 1878 frames, 07:35 150 18 { "day": 4, "mood": "walked", "heard": true, "water": true, "close": true }
+DAY PLAY failures=0
+COMFORT PLAY 1634 frames, 07:35 150 0 { "day": 4, "mood": "easy", "heard": false, "water": false, "close": false }
+DAY PLAY failures=0
+
+Godot --headless --path . --quit-after 6000 -s res://tests/<name>.gd
+morning_comfort    COMFORT 88 checks, 0 failures.
+morning_grocery    GROCERY 107 checks, 0 failures.
+morning_grocery_wrap    MORNING_GROCERY_WRAP 80 checks, 0 failures.
+morning_day_edges    MORNING DAY EDGES 32 checks, 0 failures.
+morning_day    MORNING DAY 39 checks, 0 failures.
+morning_rain    RAIN 57 checks, 0 failures.
+morning_lunch    LUNCH 82 checks, 0 failures.
+morning_sunday    SUNDAY 68 checks, 0 failures.
+morning_saturday    SATURDAY 80 checks, 0 failures.
+morning_ride    MORNING RIDE 75 checks, 0 failures.
+morning_stroll    MORNING STROLL 63 checks, 0 failures.
+morning_night    MORNING NIGHT 55 checks, 0 failures.
+morning_memories    MORNING MEMORIES 54 checks, 0 failures.
+morning_bed    MORNING BED 27 checks, 0 failures.
+morning_breakfast    MORNING BREAKFAST 60 checks, 0 failures.
+launcher    BEAR_LAUNCHER PASS / 58
+run    BearDay checks finished with 0 failures.
+kitchen    Kitchen checks finished with 0 failures.
+flat    Connected home checks finished with 0 failures.
+morning    MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+weekend    Weekend routes: 9 stores, 1825 ticks, 0 failures.
+phone    Phone and calendar (headless): 0 failures.
+mall_life    Mall life: 0 failures.
+diner    Diner test ended with 0 failures.

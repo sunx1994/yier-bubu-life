@@ -1,0 +1,58 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+263 start bed  0 (11.125, 4.375) (12.5, 4.25)
+263 click fri_start 07:35 home none none
+334 click wash 07:35 home none none
+449 click out 07:50 home none none
+494 click leave_pair 07:50 home none none
+537 click guide 07:50 street none none
+730 click lift 08:14 lobby none none
+789 click work 08:19 office none none
+905 click meeting 10:54 office none none
+989 click lunch 11:09 office none none
+1087 click work 11:54 office none none
+1219 click director 14:09 office none none
+1302 click team 14:09 office none none
+1404 click work 14:24 office none none
+1519 office office  0 (5.125, 2.625) (3.25, 6.375)
+21 click leave 17:30 office none none
+190 invite street  0 (5.125, 2.625) (7.625, 1.875)
+190 click fri_late 17:30 street none met
+235 street street  0 (5.125, 2.625) (7.625, 1.875)
+538 cinema store  0 (5.125, 2.625) (4.5, 8.875)
+538 click cash 18:00 store none met
+624 tickets store  0 (5.125, 2.625) (3.5, 3.5)
+624 click pick0 18:00 store none met
+667 sale store ticket 0 (5.125, 2.625) (3.5, 3.5)
+704 click verify 18:00 store none met
+774 admitted store  0 (5.125, 2.625) (6.625, 5.25)
+774 click seat 18:00 store none met
+881 seated store  0 (5.125, 2.625) (13.5, 5.625)
+881 click fri_begin 20:30 store none met
+925 title store  0 (5.125, 2.625) (13.5, 5.625)
+980 screen store  0 (5.125, 2.625) (13.5, 5.625)
+1225 credits store  0 (5.125, 2.625) (13.5, 5.625)
+1225 click fri_home 22:00 store none met
+1293 exit street  0 (5.125, 2.625) (4.5, 8.875)
+1591 home night  0 (5.125, 2.625) (6.5, 1.625)
+1591 click fri_sofa 22:24 night none home
+1675 stub night  0 (5.875, 4.75) (10.0, 4.75)
+1724 question night  0 (5.875, 4.75) (10.0, 4.75)
+1724 click fri_story 22:24 night none home
+1763 answer night  0 (5.875, 4.75) (10.0, 4.75)
+1823 reply night  0 (5.875, 4.75) (10.0, 4.75)
+1823 click fri_keep 22:24 night none home
+1906 keepsake night  0 (5.875, 4.75) (10.0, 4.75)
+1906 click fri_put 22:24 night none home
+1965 kept night  0 (5.875, 4.75) (10.0, 4.75)
+1965 click night_bed 22:24 night none home
+2125 bed night  8 (11.125, 4.375) (12.5, 4.25)
+2125 click night_tuck 22:24 night none home
+2208 quilt night sleep 0 (11.125, 4.375) (12.5, 4.25)
+2257 click next 07:30 bed none none
+2287 morning bed  0 (11.125, 4.375) (12.5, 4.25)
+2287 click wake_pair 07:35 home none none
+2415 tomorrow home  0 (11.125, 4.375) (12.5, 4.25)
+FRIDAY PLAY 2415 frames, 07:35 138 0 { "day": 5, "film": 0, "share": "", "answer": "story" }
+DAY PLAY failures=0

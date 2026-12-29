@@ -1,0 +1,35 @@
+阶段 P「还记得那颗星星吗？」
+Godot 4.8 stable，macOS，Compatibility。原版 2D 场地、贴图、游戏时钟和消费规则。独立测试档与相册。成片固定 24 帧，无音轨。
+第一周使用阶段 O 的独立档和照片副本。第 7 天周日回家共同读当天咖啡页、画星星，逐日推进到第 14 天。没有直接设置日期、余额、星标或合影。
+1280 × 720 连续录制第 14 天起床到照旧约会、选蜂蜜吐司、再拍合影、并排回信和重读。另在 1120 × 630 验证此路线，均通过 F2/F3 核对回信。
+另在 1120 × 630 验证新档第 1 天吃早餐并画星，第 2 天一起起床、接邀约、再吃早饭，给第 1 天贴心。周五、商场、拥抱与异常数据另用隔离状态进行逻辑测试。
+测试框架通过游戏内动作和模拟按钮输入推进。第一周准备方法见 ../diary/验证说明.md。周日复测时在新的目录放好首周 photos 的副本，用 tests/morning_stars_seed.gd 的两个参数分别指定第 7 天的存档路径和新目录下的 repeat.bin。再用 tests/morning_stars_play.gd 传入该目录和 preview force。新档线路传入新目录和 home force。两条有窗口路线需要 --disable-render-loop --fixed-fps 24。
+duration 58.416666666666664 dimensions (1280.0, 720.0) fps 24.0
+seed
+STARS SEED 16 checks, 0 failures.
+home
+DAY PLAY failures=0
+small
+STARS PLAY 1402 frames { 14: { "origin": 7, "kind": "cafe", "reply": "now" } }
+DAY PLAY failures=0
+final
+STARS PLAY 1402 frames { 14: { "origin": 7, "kind": "cafe", "reply": "now" } }
+DAY PLAY failures=0
+
+morning_stars             STARS 29 checks, 0 failures.
+morning_diary             DIARY 36 checks, 0 failures.
+morning_friday            FRIDAY 74 checks, 0 failures.
+morning_sunday            SUNDAY 68 checks, 0 failures.
+morning_saturday          SATURDAY 80 checks, 0 failures.
+morning_breakfast         MORNING BREAKFAST 60 checks, 0 failures.
+morning_day_edges         MORNING DAY EDGES 32 checks, 0 failures.
+morning_night             MORNING NIGHT 55 checks, 0 failures.
+morning_memories          MORNING MEMORIES 54 checks, 0 failures.
+launcher                  BEAR_LAUNCHER PASS / 58
+run                       BearDay checks finished with 0 failures.
+dates                     Colleague dates: 0 failures.
+date_meet                 Date meetup: 0 failures.
+cafe                      Cafe test ended with 0 failures.
+weekend                   Weekend routes: 9 stores, 1825 ticks, 0 failures.
+kitchen                   Kitchen checks finished with 0 failures.
+flat                      Connected home checks finished with 0 failures.

@@ -1,0 +1,13 @@
+Godot 4.8 stable | T2 | headless
+MEADOW 29 checks, 0 failures.
+PARK 14 checks, 0 failures.
+SATURDAY 80 checks, 0 failures.
+SUNDAY 68 checks, 0 failures.
+MORNING MEMORIES 54 checks, 0 failures.
+MORNING NIGHT 55 checks, 0 failures.
+300 checks, 0 failures
+Native | 1280x720 | Godot Compatibility | isolated save and album
+Line to spool distance 0.00200001266785
+MEADOW PLAY 944 frames
+DAY PLAY failures=0
+meadow.mp4 | H.264, 24 fps, 944 frames, 39.33s, no audio

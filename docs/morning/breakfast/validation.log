@@ -1,0 +1,95 @@
+阶段 A 复核与阶段 B 核心验证 · Godot 4.8 · 早安，布布
+无窗口检查，运行 godot --headless --path . -s res://tests/<名称>.gd
+morning  MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+morning_wrap  MORNING_WRAP 49 checks, 0 failures.
+morning_breakfast  MORNING BREAKFAST 60 checks, 0 failures.
+kitchen  Kitchen checks finished with 0 failures.
+flat  Connected home checks finished with 0 failures.
+run  BearDay checks finished with 0 failures.
+phone  Phone and calendar (headless): 0 failures.
+continuity  Traffic + clothing checks finished with 0 failures.
+launcher  BEAR_LAUNCHER PASS / 44
+city  City tour 1490 frames, 0 failures.
+本轮开工前对照文件一致 46 / 46。包含项目设置、原版主场景、玩法脚本、住宅与一二图集、双熊 Blender 源件。
+
+实机点击录像。选择页启动，画面从住宅开始，F1 按钮退出后检查选择页。
+godot --path . --windowed --resolution 1280x720 --audio-driver Dummy --fixed-fps 24 -s res://tests/breakfast_play.gd -- OUTPUT movie
+事先建立 OUTPUT/clip/frames 目录。帧序列转为无声 H.264。固定采样帧率不代表游戏帧率。
+录制后加强了同伴占位和冰箱被挡的处理。下面两次普通速度回放使用加强后的版本。
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+24 start bed  0 (5.875, 5.375) (12.5, 4.25)
+57 wake home wake 0 (5.875, 5.375) (12.5, 4.25)
+115 ready home  0 (5.875, 5.375) (12.5, 4.25)
+262 wash home  0 (5.875, 5.375) (2.625, 6.875)
+283 switch home  0 (5.875, 5.375) (2.625, 6.875)
+345 open home  0 (0.875, 1.875) (2.625, 6.875)
+369 egg home  0 (0.875, 1.875) (2.625, 6.875)
+393 offer home  4 (0.875, 1.875) (2.625, 6.875)
+460 pass home  5 (0.875, 1.875) (2.375, 1.625)
+496 hand home  0 (0.875, 1.875) (2.375, 1.625)
+520 board home  0 (0.875, 1.875) (3.125, 1.875)
+605 cooked home  0 (0.875, 1.875) (4.375, 1.875)
+633 invite home  6 (0.875, 1.875) (4.375, 1.875)
+703 meal home breakfast 0 (0.625, 3.375) (4.5, 3.375)
+784 fed home  0 (0.625, 3.375) (4.5, 3.375)
+824 door home  7 (0.625, 3.375) (6.5, 1.625)
+910 street street  0 (5.125, 2.625) (6.5, 1.625)
+BREAKFAST frames=910 failures=0
+duration 37.916666666666664 dimensions (1280.0, 720.0) fps 24.0
+
+godot --path . --windowed --resolution 1280x720 --audio-driver Dummy -s res://tests/breakfast_play.gd -- OUTPUT timing
+正常帧率单次采样。fps 为各段平均值，peak_ms 为该段最长帧。entry 至 start 间为选择与加载。
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+entry  fps=53.4  peak_ms=59.1
+  fps=60.3  peak_ms=23.5
+  fps=59.9  peak_ms=28.6
+  fps=9.3  peak_ms=288.1
+start  fps=45.3  peak_ms=45.5
+wake  fps=48.1  peak_ms=33.9
+ready  fps=49.3  peak_ms=34.6
+wash  fps=42.6  peak_ms=39.9
+switch  fps=37.5  peak_ms=32.8
+open  fps=47.5  peak_ms=49.6
+egg  fps=40.3  peak_ms=33.8
+offer  fps=45.3  peak_ms=31.4
+pass  fps=49.3  peak_ms=45.3
+hand  fps=48.2  peak_ms=29.6
+board  fps=35.7  peak_ms=32.9
+cooked  fps=47.7  peak_ms=50.8
+invite  fps=43.8  peak_ms=38.9
+meal  fps=42.9  peak_ms=40.1
+fed  fps=43.3  peak_ms=34.4
+door  fps=44.8  peak_ms=45.6
+street  fps=43.2  peak_ms=244.8
+BREAKFAST frames=1690 failures=0
+
+godot --path . --windowed --resolution 1120x630 --audio-driver Dummy -s res://tests/breakfast_play.gd -- OUTPUT timing
+正常帧率单次采样。fps 为各段平均值，peak_ms 为该段最长帧。entry 至 start 间为选择与加载。
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+entry  fps=55.2  peak_ms=50.4
+  fps=60.3  peak_ms=33.3
+  fps=29.1  peak_ms=248.5
+start  fps=43.8  peak_ms=49.2
+wake  fps=48.5  peak_ms=34.1
+ready  fps=49.1  peak_ms=38.3
+wash  fps=42.3  peak_ms=60.4
+switch  fps=38.1  peak_ms=31.3
+open  fps=47.7  peak_ms=49.4
+egg  fps=40.9  peak_ms=38.3
+offer  fps=45.0  peak_ms=39.1
+pass  fps=49.4  peak_ms=46.6
+hand  fps=47.9  peak_ms=33.1
+board  fps=35.6  peak_ms=37.0
+cooked  fps=47.7  peak_ms=33.7
+invite  fps=42.8  peak_ms=37.1
+meal  fps=42.5  peak_ms=44.1
+fed  fps=43.1  peak_ms=41.6
+door  fps=44.6  peak_ms=43.8
+street  fps=42.7  peak_ms=257.4
+BREAKFAST frames=1681 failures=0

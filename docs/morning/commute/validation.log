@@ -1,0 +1,119 @@
+《打工熊的一天》阶段 D · 双人骑车通勤
+Godot 4.8 stable · macOS Intel · OpenGL 4.1 Compatibility · Radeon Pro 5300M
+范围为 morning.tscn 的可选通勤。原版入口、原版日程、原版素材、已有 3D 实验与正式存档没有改动。
+
+阶段 C 快速复核
+工作区快照 b8be9f2ae57955d2c293fbea863fe2e8fdccac8c9ebd363f94038bd1b9acda00，开始 D 前已复验一致。
+两轮核对 day_view.gd、morning_day_wrap.gd 与 day/wrap/交付报告.md，追踪日程、订单及存档调用。覆盖 3/3，范围外不做全库审计。
+一处非阻塞的测试缺口已修复。原 morning_day_wrap.gd 第 193 行容许任意正工资，现对三部门准时团队路线的基本工资和实际余额增量同时断言。
+碰面后在街边增加相向侧看。原版本的 F3 床边提示和送单手持杯图层保留。未复跑 C 的全部图形组合、旧 3D 全套或其他硬件。
+
+无窗口回归
+tests/morning_day.gd  MORNING DAY 39 checks, 0 failures.
+tests/morning_day_edges.gd  MORNING DAY EDGES 28 checks, 0 failures.
+tests/morning_day_wrap.gd  MORNING_DAY_WRAP 87 checks, 0 failures.
+tests/morning_ride.gd  MORNING RIDE 75 checks, 0 failures.
+tests/morning_breakfast.gd  MORNING BREAKFAST 60 checks, 0 failures.
+tests/morning_breakfast_wrap.gd  MORNING_BREAKFAST_WRAP 85 checks, 0 failures.
+tests/morning.gd  MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+tests/morning_wrap.gd  MORNING_WRAP 49 checks, 0 failures.
+tests/launcher.gd  BEAR_LAUNCHER PASS / 44
+tests/run.gd  BearDay checks finished with 0 failures.
+tests/hq.gd  Office tour 1202 frames / 0 failures
+tests/phone.gd  Phone and calendar (headless): 0 failures.
+tests/city.gd  City tour 1490 frames, 0 failures.
+tests/continuity.gd  Traffic + clothing checks finished with 0 failures.
+
+原版及角色源件抽查通过数  84
+另对照 HEAD 的 street.blend、两张 district 图、main.tscn、game.gd、life.gd、transit.gd，均无差异。
+
+常速键盘测试 · tests/morning_ride_drive.gd
+分别在原版两端人行道准备出发条件，通过真实窗口按 R、E、W、空格、E、E 完成。两段独立测试，起始余额均为 50。未写入正式存档。
+此前一次手动回程在另一个窗口同时启动测试期间超时，原因未单独确认。下面为最终版本独立运行，额外记录窗口焦点和 W 键状态。
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+FIXTURE home=false window=(1120, 630)
+2D to ready frames=40 ms=3701 fps=10.8 p95_ms=826.5 peak_ms=969.5
+board frames=29 ms=485 fps=59.8 p95_ms=18.4 peak_ms=19.9
+W down true focused true
+manual W frames=836 ms=13926 fps=60.0 p95_ms=30.5 peak_ms=40.5
+brake frames=44 ms=750 fps=58.7 p95_ms=30.3 peak_ms=33.0
+manual at (-43.77222, 0.0, -4.5) min=498 balance=48
+park frames=29 ms=466 fps=62.2 p95_ms=22.7 peak_ms=33.7
+to original 2D frames=34 ms=667 fps=50.9 p95_ms=30.7 peak_ms=74.1
+FIXTURE home=true window=(1120, 630)
+2D to ready frames=37 ms=1710 fps=21.6 p95_ms=32.6 peak_ms=990.0
+board frames=29 ms=485 fps=59.8 p95_ms=19.3 peak_ms=19.4
+W down true focused true
+manual W frames=835 ms=13908 fps=60.0 p95_ms=19.7 peak_ms=33.8
+brake frames=44 ms=732 fps=60.1 p95_ms=19.4 peak_ms=33.2
+manual at (43.76129, 0.0, -4.5) min=1058 balance=48
+park frames=29 ms=484 fps=60.0 p95_ms=19.2 peak_ms=20.4
+to original 2D frames=30 ms=667 fps=45.0 p95_ms=31.5 peak_ms=87.4
+RIDE DRIVE 16 checks, 0 failures.
+
+早期版本曾在首次绘制时单帧约 3 秒。已分帧准备街景、车辆和角色，并将后台加载限制为静态模型。加载总时间仍约 3.7 秒。
+录制 · tests/morning_ride_play.gd · 1280×720 · 24 fps · H.264 无声
+从选择页模拟真实点击，起床和早餐正常游玩。录像从玄关选择开始重置帧序号，连续保存到回到住宅。固定步长只展示操作，加载耗时以常速测试为准。
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+149 click wake_pair 07:35 home none none
+220 click wash 07:35 home none none
+335 click breakfast 07:50 home none none
+344 click share_meal 07:50 home none none
+498 click out 08:10 home none none
+30 choice home  7 (0.625, 3.375) (6.5, 1.625)
+30 click leave_pair 08:10 home none none
+93 out_door street  0 (5.125, 2.625) (6.5, 1.625)
+93 click ride_start 08:10 street none none
+142 out_park street  0 (5.125, 2.625) (6.5, 1.625)
+142 click ride_board 08:10 street none none
+185 out_bike street  0 (5.125, 2.625) (6.5, 1.625)
+185 click ride_guide 08:10 street none none
+264 out_street street  0 (5.125, 2.625) (6.5, 1.625)
+363 out_bridge street  0 (5.125, 2.625) (6.5, 1.625)
+leg out cost=2 minutes=8 at=(-43.98032, 0.0, -4.489586)
+562 out_arrived street  0 (5.125, 2.625) (6.5, 1.625)
+562 click ride_park 08:18 street none none
+602 out_stop street  0 (5.125, 2.625) (6.5, 1.625)
+602 click ride_enter 08:18 street none none
+646 lobby lobby  0 (5.125, 2.625) (6.5, 1.625)
+646 click lift 08:18 lobby none none
+727 office office  0 (5.125, 2.625) (7.625, 1.875)
+727 click work 08:23 office none none
+793 working office work 0 (5.125, 2.625) (3.25, 6.375)
+793 click pair_switch 08:23 office none none
+814 click pair_order 08:23 office pickup none
+835 click pair_pick 08:23 office pickup none
+1000 pair_pick office  0 (5.125, 2.625) (3.25, 6.375)
+1000 click pair_drop 11:13 office deliver none
+1140 pair_drop office  0 (5.125, 2.625) (3.25, 6.375)
+1140 click pair_meet 11:28 office paid booked
+1161 click pair_switch 11:28 office paid booked
+1182 click meeting 11:28 office paid booked
+1266 click lunch 11:43 office paid booked
+1364 click work 12:28 office paid booked
+1496 click director 14:43 office paid booked
+1579 click team 14:43 office paid booked
+1681 click work 14:58 office paid booked
+1780 click leave 17:30 office paid booked
+1869 in_door street  0 (5.125, 2.625) (7.625, 1.875)
+1869 click ride_start 17:30 street paid met
+1918 in_park street  0 (5.125, 2.625) (7.625, 1.875)
+1918 click ride_board 17:30 street paid met
+1961 in_bike street  0 (5.125, 2.625) (7.625, 1.875)
+1961 click ride_guide 17:30 street paid met
+2041 in_street street  0 (5.125, 2.625) (7.625, 1.875)
+2142 in_bridge street  0 (5.125, 2.625) (7.625, 1.875)
+leg in cost=2 minutes=8 at=(43.97187, 0.0, -4.468214)
+2342 in_arrived street  0 (5.125, 2.625) (7.625, 1.875)
+2342 click ride_park 17:38 street paid met
+2382 in_stop street  0 (5.125, 2.625) (7.625, 1.875)
+2382 click ride_enter 17:38 street paid met
+2426 home night  0 (5.125, 2.625) (6.5, 1.625)
+DAY PLAY failures=0
+duration 101.08333333333333 dimensions (1280.0, 720.0) fps 24.0
+最终游戏画面 19:00 到家。一二 146 币，布布 18 币。两程分别各消耗 2 币和 8 分钟。回家时间使用原版晚间规则。
+f1417a450b6fcb1d43e5c47b43869bb636b9ccf1fca56c65a8a64db1a3e70129  docs/morning/commute/commute.mp4

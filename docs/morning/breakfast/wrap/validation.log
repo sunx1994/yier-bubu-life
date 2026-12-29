@@ -1,0 +1,296 @@
+阶段 B 收尾验证 · Godot 4.8 · 共度早晨
+无窗口检查，运行 godot --headless --path . -s res://tests/<名称>.gd
+
+===== morning_breakfast =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MORNING BREAKFAST 60 checks, 0 failures.
+exit=0
+
+===== morning_breakfast_wrap =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MORNING_BREAKFAST_WRAP 85 checks, 0 failures.
+exit=0
+
+===== morning =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+exit=0
+
+===== morning_wrap =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MORNING_WRAP 49 checks, 0 failures.
+exit=0
+
+===== kitchen =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Kitchen checks finished with 0 failures.
+exit=0
+
+===== flat =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Tour frames 476
+Connected home checks finished with 0 failures.
+exit=0
+
+===== run =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+BearDay checks finished with 0 failures.
+exit=0
+
+===== launcher =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+BEAR_LAUNCHER PASS / 44
+exit=0
+
+
+有窗口收尾检查与截图。
+godot --path . --windowed --resolution 1280x720 --audio-driver Dummy -s res://tests/morning_breakfast_wrap.gd -- OUTPUT
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+home_idle_1280 fps=33.0 peak_ms=42.7
+meal_1280 fps=40.3 peak_ms=42.1
+home_idle_1120 fps=38.2 peak_ms=30.9
+MORNING_BREAKFAST_WRAP 115 checks, 0 failures.
+exit=0
+
+实机点击。选择页启动，普通速度，不锁帧。
+godot --path . --windowed --resolution 1280x720 --audio-driver Dummy -s res://tests/breakfast_play.gd -- OUTPUT timing
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+entry  fps=56.2  peak_ms=41.6
+  fps=60.4  peak_ms=32.6
+  fps=59.7  peak_ms=23.6
+  fps=7.4  peak_ms=255.4
+start  fps=44.4  peak_ms=40.6
+wake  fps=48.8  peak_ms=33.3
+ready  fps=48.8  peak_ms=33.0
+wash  fps=41.9  peak_ms=41.6
+switch  fps=37.4  peak_ms=35.6
+open  fps=47.9  peak_ms=49.9
+egg  fps=38.8  peak_ms=45.3
+offer  fps=45.4  peak_ms=33.0
+pass  fps=49.2  peak_ms=41.1
+hand  fps=47.0  peak_ms=37.2
+board  fps=34.9  peak_ms=36.9
+cooked  fps=47.8  peak_ms=40.7
+invite  fps=43.4  peak_ms=32.4
+meal  fps=41.3  peak_ms=42.6
+fed  fps=42.1  peak_ms=39.8
+door  fps=44.6  peak_ms=40.1
+street  fps=43.4  peak_ms=239.1
+BREAKFAST frames=1673 failures=0
+exit=0
+
+godot --path . --windowed --resolution 1120x630 --audio-driver Dummy -s res://tests/breakfast_play.gd -- OUTPUT timing
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+entry  fps=51.7  peak_ms=57.9
+  fps=60.0  peak_ms=31.6
+  fps=56.6  peak_ms=29.1
+  fps=4.1  peak_ms=242.1
+start  fps=44.9  peak_ms=43.6
+wake  fps=48.5  peak_ms=41.8
+ready  fps=49.1  peak_ms=44.6
+wash  fps=42.2  peak_ms=52.7
+switch  fps=37.1  peak_ms=31.6
+open  fps=47.6  peak_ms=45.3
+egg  fps=38.9  peak_ms=34.1
+offer  fps=45.5  peak_ms=32.4
+pass  fps=49.6  peak_ms=39.1
+hand  fps=47.1  peak_ms=33.7
+board  fps=34.3  peak_ms=46.4
+cooked  fps=47.6  peak_ms=34.8
+invite  fps=43.6  peak_ms=33.1
+meal  fps=41.2  peak_ms=41.4
+fed  fps=42.2  peak_ms=44.2
+door  fps=44.2  peak_ms=41.7
+street  fps=44.0  peak_ms=234.2
+BREAKFAST frames=1676 failures=0
+exit=0
+
+选择页实走截图。普通输入，不锁帧。
+godot --path . --windowed --resolution 1280x720 --audio-driver Dummy -s res://tests/breakfast_play.gd -- OUTPUT
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+24 start bed  0 (5.875, 5.375) (12.5, 4.25)
+57 wake home wake 0 (5.875, 5.375) (12.5, 4.25)
+115 ready home wake 0 (5.875, 5.375) (12.5, 4.25)
+ERROR: expected wash but clicked  at (279.0, 341.0)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/morning_play.gd:22)
+       [1] tap (res://tests/breakfast_play.gd:5)
+       [2] run (res://tests/breakfast_play.gd:41)
+       [3] wait_for (res://tests/morning_play.gd:60)
+262 wash home  0 (5.875, 5.375) (12.5, 4.25)
+ERROR: washed
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/morning_play.gd:22)
+       [1] run (res://tests/breakfast_play.gd:43)
+       [2] wait_for (res://tests/morning_play.gd:60)
+283 switch home  0 (5.875, 5.375) (12.5, 4.25)
+345 open home  2 (2.806683, 2.125) (12.5, 4.25)
+ERROR: fridge open
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/morning_play.gd:22)
+       [1] run (res://tests/breakfast_play.gd:48)
+       [2] wait_for (res://tests/morning_play.gd:60)
+ERROR: expected take_egg but clicked stop_pair at (1140.0, 645.0)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/morning_play.gd:22)
+       [1] tap (res://tests/breakfast_play.gd:5)
+       [2] run (res://tests/breakfast_play.gd:49)
+       [3] wait_for (res://tests/morning_play.gd:60)
+369 egg home  0 (2.806683, 2.125) (12.5, 4.25)
+393 offer home  1 (2.806683, 2.125) (12.5, 4.25)
+ERROR: expected accept_egg but clicked embrace at (564.0, 553.0)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/morning_play.gd:22)
+       [1] tap (res://tests/breakfast_play.gd:5)
+       [2] run (res://tests/breakfast_play.gd:53)
+       [3] wait_for (res://tests/morning_play.gd:60)
+460 pass home  2 (7.826196, 3.125) (12.75, 4.25)
+496 hand home  2 (10.63794, 3.762944) (12.75, 4.25)
+ERROR: transfer
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/morning_play.gd:22)
+       [1] run (res://tests/breakfast_play.gd:56)
+       [2] wait_for (res://tests/morning_play.gd:60)
+ERROR: expected prep but clicked  at (352.0, 132.0)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/morning_play.gd:22)
+       [1] tap (res://tests/breakfast_play.gd:5)
+       [2] run (res://tests/breakfast_play.gd:57)
+       [3] wait_for (res://tests/morning_play.gd:60)
+520 board home  3 (11.25, 4.5) (12.75, 4.25)
+ERROR: expected stove but clicked  at (443.0, 128.0)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/morning_play.gd:22)
+       [1] tap (res://tests/breakfast_play.gd:5)
+       [2] run (res://tests/breakfast_play.gd:59)
+       [3] wait_for (res://tests/morning_play.gd:60)
+605 cooked home  3 (11.25, 4.5) (12.75, 4.25)
+ERROR: expected breakfast but clicked  at (286.0, 227.0)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/morning_play.gd:22)
+       [1] tap (res://tests/breakfast_play.gd:5)
+       [2] run (res://tests/breakfast_play.gd:61)
+       [3] wait_for (res://tests/morning_play.gd:60)
+633 invite home  3 (11.25, 4.5) (12.75, 4.25)
+ERROR: expected share_meal but clicked  at (564.0, 553.0)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/morning_play.gd:22)
+       [1] tap (res://tests/breakfast_play.gd:5)
+       [2] run (res://tests/breakfast_play.gd:63)
+       [3] wait_for (res://tests/morning_play.gd:60)
+703 meal home  0 (11.25, 4.5) (12.75, 4.25)
+ERROR: together at table
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/morning_play.gd:22)
+       [1] run (res://tests/breakfast_play.gd:65)
+       [2] wait_for (res://tests/morning_play.gd:60)
+784 fed home  0 (11.25, 4.5) (12.75, 4.25)
+ERROR: 08:20 after breakfast
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/morning_play.gd:22)
+       [1] run (res://tests/breakfast_play.gd:67)
+       [2] wait_for (res://tests/morning_play.gd:60)
+ERROR: expected out but clicked  at (576.0, 144.0)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/morning_play.gd:22)
+       [1] tap (res://tests/breakfast_play.gd:5)
+       [2] run (res://tests/breakfast_play.gd:68)
+       [3] wait_for (res://tests/morning_play.gd:60)
+824 door home  0 (11.25, 4.5) (12.75, 4.25)
+ERROR: expected leave_pair but clicked to_bubu at (564.0, 553.0)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/morning_play.gd:22)
+       [1] tap (res://tests/breakfast_play.gd:5)
+       [2] run (res://tests/breakfast_play.gd:70)
+       [3] wait_for (res://tests/morning_play.gd:60)
+910 street home  0 (11.25, 4.5) (12.75, 4.25)
+ERROR: outside together
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/morning_play.gd:22)
+       [1] run (res://tests/breakfast_play.gd:72)
+       [2] wait_for (res://tests/morning_play.gd:60)
+BREAKFAST frames=910 failures=15
+exit=1
+
+选择页实走截图。breakfast_play 非 timing 路径按 24 帧计数，需 --fixed-fps 24 对齐点击。固定采样不代表游戏帧率。
+godot --path . --windowed --resolution 1280x720 --audio-driver Dummy --fixed-fps 24 -s res://tests/breakfast_play.gd -- OUTPUT
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+24 start bed  0 (5.875, 5.375) (12.5, 4.25)
+57 wake home wake 0 (5.875, 5.375) (12.5, 4.25)
+115 ready home  0 (5.875, 5.375) (12.5, 4.25)
+262 wash home  0 (5.875, 5.375) (2.625, 6.875)
+283 switch home  0 (5.875, 5.375) (2.625, 6.875)
+345 open home  0 (0.875, 1.875) (2.625, 6.875)
+369 egg home  0 (0.875, 1.875) (2.625, 6.875)
+393 offer home  4 (0.875, 1.875) (2.625, 6.875)
+460 pass home  5 (0.875, 1.875) (2.375, 1.625)
+496 hand home  0 (0.875, 1.875) (2.375, 1.625)
+520 board home  0 (0.875, 1.875) (3.125, 1.875)
+605 cooked home  0 (0.875, 1.875) (4.375, 1.875)
+633 invite home  6 (0.875, 1.875) (4.375, 1.875)
+703 meal home breakfast 0 (0.625, 3.375) (4.5, 3.375)
+784 fed home  0 (0.625, 3.375) (4.5, 3.375)
+824 door home  7 (0.625, 3.375) (6.5, 1.625)
+910 street street  0 (5.125, 2.625) (6.5, 1.625)
+BREAKFAST frames=910 failures=0
+exit=0
+
+godot --path . --windowed --resolution 1120x630 --audio-driver Dummy --fixed-fps 24 -s res://tests/breakfast_play.gd -- OUTPUT
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+24 start bed  0 (5.875, 5.375) (12.5, 4.25)
+57 wake home wake 0 (5.875, 5.375) (12.5, 4.25)
+115 ready home  0 (5.875, 5.375) (12.5, 4.25)
+262 wash home  0 (5.875, 5.375) (2.625, 6.875)
+283 switch home  0 (5.875, 5.375) (2.625, 6.875)
+345 open home  0 (0.875, 1.875) (2.625, 6.875)
+369 egg home  0 (0.875, 1.875) (2.625, 6.875)
+393 offer home  4 (0.875, 1.875) (2.625, 6.875)
+460 pass home  5 (0.875, 1.875) (2.375, 1.625)
+496 hand home  0 (0.875, 1.875) (2.375, 1.625)
+520 board home  0 (0.875, 1.875) (3.125, 1.875)
+605 cooked home  0 (0.875, 1.875) (4.375, 1.875)
+633 invite home  6 (0.875, 1.875) (4.375, 1.875)
+703 meal home breakfast 0 (0.625, 3.375) (4.5, 3.375)
+784 fed home  0 (0.625, 3.375) (4.5, 3.375)
+824 door home  7 (0.625, 3.375) (6.5, 1.625)
+910 street street  0 (5.125, 2.625) (6.5, 1.625)
+BREAKFAST frames=910 failures=0
+exit=0
+
+说明：未锁帧的 breakfast_play 截图跑失败，是因为该脚本非 timing 路径按 24 帧计数。随后用 --fixed-fps 24 重拍，1280 与 1120 均为 failures=0。帧率只取不锁帧 timing。
+inspect 复拍 fridge_busy / fridge_yield 已改用新的让路标签位置。

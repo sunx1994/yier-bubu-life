@@ -1,0 +1,101 @@
+双熊同床 · Godot 4.8 · 早安，布布
+独立测试与实机按键回放。录像为 1280x720，24 帧/秒，无音轨。
+MORNING BED 27 checks, 0 failures.
+MORNING NIGHT 55 checks, 0 failures.
+MORNING_NIGHT_WRAP 57 checks, 0 failures.
+MORNING_WRAP 50 checks, 0 failures.
+MORNING DAY EDGES 28 checks, 0 failures.
+MORNING BREAKFAST 60 checks, 0 failures.
+SUNDAY 68 checks, 0 failures.
+SATURDAY 80 checks, 0 failures.
+LUNCH 82 checks, 0 failures.
+RAIN 57 checks, 0 failures.
+MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+MORNING DAY 39 checks, 0 failures.
+MORNING_BREAKFAST_WRAP 85 checks, 0 failures.
+
+tests/morning_bed_play.gd  first
+  pixelWidth: 1280
+  pixelHeight: 720
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+36 first bed  0 (11.125, 4.375) (12.5, 4.25)
+36 click snooze 07:30 bed none none
+55 snooze bed snooze 0 (11.125, 4.375) (12.5, 4.25)
+85 covered bed  0 (11.125, 4.375) (12.5, 4.25)
+85 click wake_pair 08:05 home none none
+103 uncover home wake 0 (11.125, 4.375) (12.5, 4.25)
+128 stretch home wake 0 (11.125, 4.375) (12.5, 4.25)
+183 awake home  0 (11.125, 4.375) (12.5, 4.25)
+BED MOVIE 183 frames
+183 click wash 08:05 home none none
+312 washed home  0 (11.125, 4.375) (2.625, 6.875)
+DAY PLAY failures=0
+
+tests/morning_bed_play.gd  small
+  pixelWidth: 1120
+  pixelHeight: 630
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+36 first bed  0 (11.125, 4.375) (12.5, 4.25)
+36 click snooze 07:30 bed none none
+55 snooze bed snooze 0 (11.125, 4.375) (12.5, 4.25)
+85 covered bed  0 (11.125, 4.375) (12.5, 4.25)
+85 click wake_pair 08:05 home none none
+103 uncover home wake 0 (11.125, 4.375) (12.5, 4.25)
+128 stretch home wake 0 (11.125, 4.375) (12.5, 4.25)
+183 awake home  0 (11.125, 4.375) (12.5, 4.25)
+BED MOVIE 183 frames
+183 click wash 08:05 home none none
+312 washed home  0 (11.125, 4.375) (2.625, 6.875)
+DAY PLAY failures=0
+
+tests/morning_bed_play.gd  afterwork
+  pixelWidth: 1280
+  pixelHeight: 720
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+177 click wake_pair 07:35 home none none
+248 click wash 07:35 home none none
+363 click breakfast 07:50 home none none
+372 click share_meal 07:50 home none none
+552 click out 08:10 home none none
+569 click leave_pair 08:10 home none none
+605 click guide 08:10 street none none
+798 click lift 08:34 lobby none none
+857 click work 08:39 office none none
+900 click pair_switch 08:39 office none none
+909 click pair_order 08:39 office pickup none
+918 click pair_pick 08:39 office pickup none
+1041 click pair_drop 11:23 office deliver none
+1164 click pair_meet 11:38 office paid booked
+1173 click pair_switch 11:38 office paid booked
+1182 click meeting 11:38 office paid booked
+1266 click lunch 11:53 office paid booked
+1364 click work 12:38 office paid booked
+1496 click director 14:53 office paid booked
+1579 click team 14:53 office paid booked
+1681 click work 15:08 office paid booked
+1780 click leave 17:30 office paid booked
+1842 click guide 17:30 street paid met
+2035 click dinner 19:00 night paid home
+2044 click share_meal 19:00 night paid home
+2195 home night  0 (0.625, 3.375) (4.5, 3.375)
+20 click sleep 19:30 night paid home
+130 tucked night sleep 0 (11.125, 4.375) (12.5, 4.25)
+141 click next 07:30 bed none none
+186 first bed  0 (11.125, 4.375) (12.5, 4.25)
+186 click snooze 07:30 bed none none
+205 snooze bed snooze 0 (11.125, 4.375) (12.5, 4.25)
+235 covered bed  0 (11.125, 4.375) (12.5, 4.25)
+235 click wake_pair 08:05 home none none
+253 uncover home wake 0 (11.125, 4.375) (12.5, 4.25)
+278 stretch home wake 0 (11.125, 4.375) (12.5, 4.25)
+333 awake home  0 (11.125, 4.375) (12.5, 4.25)
+BED MOVIE 333 frames
+333 click wash 08:05 home none none
+462 washed home  0 (11.125, 4.375) (2.625, 6.875)
+DAY PLAY failures=0

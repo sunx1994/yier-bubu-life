@@ -1,0 +1,42 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+97 click wake_pair 07:35 home none none
+256 click wash 07:35 home none none
+464 click breakfast 07:50 home none none
+473 click share_meal 07:50 home none none
+793 click out 08:10 home none none
+823 click leave_pair 08:10 home none none
+902 click guide 08:10 street none none
+1203 click lift 08:34 lobby none none
+1337 click work 08:39 office none none
+1423 click pair_switch 08:39 office none none
+1432 click pair_order 08:39 office pickup none
+1441 click pair_pick 08:39 office pickup none
+1680 click pair_drop 11:26 office deliver none
+1909 click pair_meet 11:41 office paid booked
+1918 click pair_switch 11:41 office paid booked
+1927 click meeting 11:41 office paid booked
+2107 click lunch 11:56 office paid booked
+2292 click work 12:41 office paid booked
+2552 click director 14:56 office paid booked
+2686 click team 14:56 office paid booked
+2882 click work 15:11 office paid booked
+29 click leave 17:30 office paid booked
+194 click walk_start 17:30 street paid met
+259 click walk_hand 17:30 street paid met
+315 click walk_go 17:30 street paid met
+374 click walk_view 17:30 street paid met
+423 click walk_view 17:30 street paid met
+432 click walk_hand 17:30 street paid met
+488 click walk_hand 17:30 street paid met
+956 click walk_sit 17:33 street paid met
+1142 click walk_talk 17:33 street paid met
+1248 click walk_photo 17:33 street paid met
+1275 click walk_pose 17:33 street paid met
+1304 click walk_snap 17:33 street paid met
+1337 click walk_photo 17:33 street paid met
+1346 click walk_up 17:33 street paid met
+1430 click walk_home 17:33 street paid met
+River 19:00  Yier 150  Bubu 18
+DAY PLAY failures=0

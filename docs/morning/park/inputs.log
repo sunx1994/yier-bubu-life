@@ -1,0 +1,39 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+313 click sat_start 07:35 home none none
+389 click style_open 07:35 home none none
+403 click style_pick_1 07:35 home none none
+417 click style_who_1 07:35 home none none
+431 click style_pick_3 07:35 home none none
+445 click style_save 07:35 home none none
+459 click wash 07:35 home none none
+579 click out 07:50 home none none
+629 click leave_pair 07:50 home none none
+35 street street  0 (5.125, 2.625) (6.5, 1.625)
+35 click swing_open 07:50 street none none
+84 grove street  0 (5.125, 2.625) (6.5, 1.625)
+84 click swing_push 07:50 street none none
+123 first street  0 (5.125, 2.625) (6.5, 1.625)
+123 click swing_hand 07:50 street none none
+159 hands street  0 (5.125, 2.625) (6.5, 1.625)
+159 click swing_view 07:50 street none none
+206 close street  0 (5.125, 2.625) (6.5, 1.625)
+235 click swing_push 07:50 street none none
+288 high street  0 (5.125, 2.625) (6.5, 1.625)
+288 click swing_photo 07:50 street none none
+323 photo street  0 (5.125, 2.625) (6.5, 1.625)
+323 click swing_stop 07:50 street none none
+387 rest street  0 (5.125, 2.625) (6.5, 1.625)
+387 click swing_back 07:50 street none none
+416 back street  0 (5.125, 2.625) (6.5, 1.625)
+416 click phone 07:50 street none none
+430 click phone_album 07:50 street none none
+483 album street  0 (5.125, 2.625) (6.5, 1.625)
+483 click album_frame 07:50 street none none
+523 framed street  0 (5.125, 2.625) (6.5, 1.625)
+523 click phone_close 07:50 street none none
+553 street_again street  0 (5.125, 2.625) (6.5, 1.625)
+PARK PLAY 553 frames
+553 click sat_go 07:50 street none none
+DAY PLAY failures=0

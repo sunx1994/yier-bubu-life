@@ -1,0 +1,37 @@
+阶段 I Cursor 收尾验证
+Godot Engine v4.8.stable.official.6b1d9928d
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - AMD Radeon Pro 5300M
+
+无窗口回归
+tests/morning_sunday.gd           SUNDAY 68 checks, 0 failures.
+tests/morning_sunday_wrap.gd      MORNING_SUNDAY_WRAP 66 checks, 0 failures.
+tests/morning_saturday.gd         SATURDAY 80 checks, 0 failures.
+tests/morning_memories.gd         MORNING MEMORIES 54 checks, 0 failures.
+tests/morning_night.gd            MORNING NIGHT 55 checks, 0 failures.
+tests/cafe.gd                     Cafe test ended with 0 failures.
+tests/weekend.gd                  Weekend routes: 9 stores, 1825 ticks, 0 failures.
+tests/launcher.gd                 BEAR_LAUNCHER PASS / 44
+
+有窗口补测与常速帧率
+tests/morning_sunday_wrap.gd -- docs/morning/sunday/wrap
+  MORNING_SUNDAY_WRAP 88 checks, 0 failures.
+  invite_1280  fps=60.8  peak_ms=30.7  frames=122
+  home_1280    fps=31.1  peak_ms=60.3  frames=63
+  home_1120    fps=31.2  peak_ms=42.4  frames=63
+
+实机点击
+tests/morning_sunday_play.gd 1280×720  --fixed-fps 24 force
+  DAY PLAY failures=0
+  结束 28 币，布布 0 币，coffee_date.shared=true
+tests/morning_sunday_play.gd 1120×630  --fixed-fps 24 force
+  DAY PLAY failures=0
+  结束 28 币，布布 0 币，coffee_date.shared=true
+
+常速 timing 试跑
+同一脚本加 timing、不加 fixed-fps 时，主流程仍能点完，但 1.89 秒处 inviting 还不是 ask，
+现有用例报 invitation appears without input。未改该测试。固定 24 帧复跑 failures=0。
+
+复现
+Godot --headless --path . -s res://tests/morning_sunday_wrap.gd
+Godot --path . --windowed --resolution 1280x720 --audio-driver Dummy -s res://tests/morning_sunday_wrap.gd -- docs/morning/sunday/wrap
+Godot --path . --disable-render-loop --windowed --resolution 1280x720 --audio-driver Dummy --fixed-fps 24 -s res://tests/morning_sunday_play.gd -- docs/morning/sunday/wrap/play_1280 force

@@ -1,0 +1,51 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+286 load night  0 (5.125, 2.625) (6.5, 1.625)
+37 home night  0 (5.125, 2.625) (6.5, 1.625)
+37 click nest_open 08:17 night none none
+133 catalogue night  0 (5.875, 4.75) (10.0, 4.75)
+133 click nest_suggest 08:17 night none none
+207 shelf night  0 (5.875, 4.75) (10.0, 4.75)
+207 click nest_buy_sofa 08:17 night none none
+269 cushions night  0 (5.875, 4.75) (10.0, 4.75)
+269 click nest_buy_lamp 08:17 night none none
+321 lamp night  0 (5.875, 4.75) (10.0, 4.75)
+321 click nest_move 08:17 night none none
+387 move night  0 (5.875, 4.75) (10.0, 4.75)
+387 click nest_buy_plant 08:17 night none none
+444 plant night  0 (5.875, 4.75) (10.0, 4.75)
+444 click nest_photos 08:17 night none none
+515 photos night  0 (5.875, 4.75) (10.0, 4.75)
+515 click nest_reverse 08:17 night none none
+558 swap night  0 (5.875, 4.75) (10.0, 4.75)
+558 click nest_put_window 08:17 night none none
+620 window night  0 (5.875, 4.75) (10.0, 4.75)
+620 click nest_put_tv 08:17 night none none
+682 console night  0 (5.875, 4.75) (10.0, 4.75)
+682 click nest_toys 08:17 night none none
+734 toy night  0 (5.875, 4.75) (10.0, 4.75)
+734 click nest_set_desk 08:17 night none none
+790 desk night  0 (5.875, 4.75) (10.0, 4.75)
+790 click nest_set_shelf 08:17 night none none
+861 display night  0 (5.875, 4.75) (10.0, 4.75)
+861 click nest_review 08:17 night none none
+936 review night  0 (5.875, 4.75) (10.0, 4.75)
+936 click nest_yes 08:17 night none none
+1031 done night  0 (5.875, 4.75) (10.0, 4.75)
+1031 click nest_back 08:17 night none none
+1084 after night  0 (5.875, 4.75) (10.0, 4.75)
+1117 saved night  0 (5.875, 4.75) (10.0, 4.75)
+1153 reload night  0 (5.875, 4.75) (10.0, 4.75)
+1153 click nest_zoom 08:17 night none none
+1261 together night  0 (5.875, 4.75) (10.0, 4.75)
+1261 click nest_back 08:17 night none none
+1301 kept night  0 (5.875, 4.75) (10.0, 4.75)
+1301 click log_open 08:17 night none none
+1340 week night  0 (5.875, 4.75) (10.0, 4.75)
+1340 click log_other 08:17 night none none
+1432 entry night  0 (5.875, 4.75) (10.0, 4.75)
+1432 click log_close 08:17 night none none
+1480 last night  0 (5.875, 4.75) (10.0, 4.75)
+NEST PLAY 1480 frames, 563 -> 484 at 08:17
+DAY PLAY failures=0

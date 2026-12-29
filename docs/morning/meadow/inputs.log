@@ -1,0 +1,67 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+281 click sat_start 07:35 home none none
+357 click style_open 07:35 home none none
+371 click style_pick_1 07:35 home none none
+385 click style_who_1 07:35 home none none
+399 click style_pick_3 07:35 home none none
+413 click style_save 07:35 home none none
+427 click wash 07:35 home none none
+547 click out 07:50 home none none
+597 click leave_pair 07:50 home none none
+32 street street  0 (5.125, 2.625) (6.5, 1.625)
+32 click meadow_open 07:50 street none none
+77 ready street  0 (5.125, 2.625) (6.5, 1.625)
+77 click meadow_action 07:50 street none none
+119 run street  0 (5.125, 2.625) (6.5, 1.625)
+119 click meadow_action 07:50 street none none
+149 wind street  0 (5.125, 2.625) (6.5, 1.625)
+149 click meadow_action 07:50 street none none
+186 kite street  0 (5.125, 2.625) (6.5, 1.625)
+Line to spool distance 0.00200001266785
+186 click meadow_pair 07:50 street none none
+202 handover street  0 (5.125, 2.625) (6.5, 1.625)
+235 bubu street  0 (5.125, 2.625) (6.5, 1.625)
+235 click meadow_photo 07:50 street none none
+264 click meadow_disc 07:50 street none none
+305 disc street  0 (5.125, 2.625) (6.5, 1.625)
+305 click meadow_action 07:50 street none none
+330 throw0 street  0 (5.125, 2.625) (6.5, 1.625)
+330 click meadow_action 07:50 street none none
+355 catch0 street  0 (5.125, 2.625) (6.5, 1.625)
+355 click meadow_action 07:50 street none none
+380 throw1 street  0 (5.125, 2.625) (6.5, 1.625)
+380 click meadow_action 07:50 street none none
+405 catch1 street  0 (5.125, 2.625) (6.5, 1.625)
+405 click meadow_action 07:50 street none none
+430 throw2 street  0 (5.125, 2.625) (6.5, 1.625)
+430 click meadow_action 07:50 street none none
+455 catch2 street  0 (5.125, 2.625) (6.5, 1.625)
+455 click meadow_picnic 07:50 street none none
+492 picnic street  0 (5.125, 2.625) (6.5, 1.625)
+492 click meadow_action 07:50 street none none
+523 share street  0 (5.125, 2.625) (6.5, 1.625)
+541 bite street  0 (5.125, 2.625) (6.5, 1.625)
+567 ate street  0 (5.125, 2.625) (6.5, 1.625)
+567 click meadow_view 07:50 street none none
+593 click meadow_action 07:50 street none none
+642 return_gift street  0 (5.125, 2.625) (6.5, 1.625)
+670 click meadow_pair 07:50 street none none
+702 toast street  0 (5.125, 2.625) (6.5, 1.625)
+702 click meadow_photo 07:50 street none none
+756 tea street  0 (5.125, 2.625) (6.5, 1.625)
+756 click meadow_back 07:50 street none none
+784 back street  0 (5.125, 2.625) (6.5, 1.625)
+784 click phone 07:50 street none none
+798 click phone_album 07:50 street none none
+839 album street  0 (5.125, 2.625) (6.5, 1.625)
+839 click album_frame 07:50 street none none
+874 framed street  0 (5.125, 2.625) (6.5, 1.625)
+874 click album_next 07:50 street none none
+917 fly street  0 (5.125, 2.625) (6.5, 1.625)
+917 click phone_close 07:50 street none none
+944 again street  0 (5.125, 2.625) (6.5, 1.625)
+MEADOW PLAY 944 frames
+944 click sat_go 07:50 street none none
+DAY PLAY failures=0

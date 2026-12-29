@@ -1,0 +1,39 @@
+Godot 4.8 · S1 双熊衣柜
+
+Headless
+morning_closet  CLOSET 153 checks, 0 failures.
+morning_corners  CORNERS 99 checks, 0 failures.
+morning_nest  NEST 69 checks, 0 failures.
+morning_day_edges  MORNING DAY EDGES 32 checks, 0 failures.
+morning_stroll  MORNING STROLL 63 checks, 0 failures.
+morning_ride  MORNING RIDE 75 checks, 0 failures.
+morning_terrace  TERRACE 62 checks, 0 failures.
+morning_moving  MOVING 63 checks, 0 failures.
+morning_night  MORNING NIGHT 55 checks, 0 failures.
+morning_breakfast  MORNING BREAKFAST 60 checks, 0 failures.
+morning_memories  MORNING MEMORIES 54 checks, 0 failures.
+morning  MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+launcher  BEAR_LAUNCHER PASS / 58
+morning_day  MORNING DAY 39 checks, 0 failures.
+morning_sunday  SUNDAY 68 checks, 0 failures.
+morning_saturday  SATURDAY 80 checks, 0 failures.
+bear3d_core_check  BEAR_CORE PASS / 581 checks
+bear3d_lab_check  BEAR_LAB PASS / 13296 checks
+
+1120x630 · morning_closet_play · first pass
+CLOSET PLAY 1412 frames 07:52
+DAY PLAY failures=0
+
+1280x720 · morning_closet_play · fixed 24 fps · inputs.log
+CLOSET PLAY 1412 frames 07:52
+DAY PLAY failures=0
+status 2 nil read 1412 expected 1412 audio 0
+H.264 (1280.0, 720.0) 24.0 fps 1412 frames 58.833333333333336 seconds
+
+1120x630 · morning_closet_stroll · fixed 24 fps · stroll.log
+1132 home night  0 (5.125, 2.625) (6.5, 1.625)
+River 19:00  Yier 150  Bubu 18
+1132 click style_open 19:00 night paid home
+1155 reopen night  0 (5.125, 2.625) (6.5, 1.625)
+1155 click style_cancel 19:00 night paid home
+DAY PLAY failures=0

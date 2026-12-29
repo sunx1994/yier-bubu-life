@@ -1,0 +1,43 @@
+阶段 N「周五，今晚我们看电影吧」
+Godot 4.8 stable，macOS，Compatibility。沿用原版 2D 街景、影院、两部短片、检票和消费规则。双熊座椅、分享爆米花、沙发票根用原角色制作了 61 张预渲染图。
+两条有窗口路线均从选择页开始，通过真实按钮模拟点击。第一天选「直达周五电影」后洗漱、一起出门、上班、下班。从下班前开始记录连续画面到次日，临时档和相册与玩家进度分开。
+1280×720 布布送咖啡、约接下班，选 18:30《月亮的海湾》。买票 12 币，爆米花 5 币。检票、第二排、布布先递、一二回赠。散场 20:00，回家聊身边的布布，收票根、盖被、周六起床回应。见 inputs.log。
+1120×630 没有送单和预约。门口碰面，选 20:30《云上的邮差》，未买爆米花。散场 22:00，回家聊片中信封，周六记得小飞机。见 inputs1120.log、screen1120.png、keepsake1120.png、tomorrow1120.png。
+专项检查另用准备好的状态覆盖拒绝与稍后再说、配送和同事互斥、取消带路后重启读档、余额不足、早场改签、补买零食、交换递接顺序、暂停和 F1 续看、结算一次、回家读档和第二周。
+录像按固定 24 帧导出，无音轨。下列帧率是成片参数，不能用来估算日常运行性能。
+duration 113.29166666666667 dimensions (1280.0, 720.0) fps 24.0
+
+FRIDAY PLAY 2719 frames, 07:35 133 18 { "day": 5, "film": 1, "share": "both", "answer": "us" }
+DAY PLAY failures=0
+FRIDAY PLAY 2415 frames, 07:35 138 0 { "day": 5, "film": 0, "share": "", "answer": "story" }
+DAY PLAY failures=0
+
+morning_friday         FRIDAY 74 checks, 0 failures.
+morning_comfort        COMFORT 88 checks, 0 failures.
+morning_grocery        GROCERY 107 checks, 0 failures.
+morning_grocery_wrap   MORNING_GROCERY_WRAP 80 checks, 0 failures.
+morning_day_edges      MORNING DAY EDGES 32 checks, 0 failures.
+morning_day            MORNING DAY 39 checks, 0 failures.
+morning_rain           RAIN 57 checks, 0 failures.
+morning_lunch          LUNCH 82 checks, 0 failures.
+morning_sunday         SUNDAY 68 checks, 0 failures.
+morning_saturday       SATURDAY 80 checks, 0 failures.
+morning_ride           MORNING RIDE 75 checks, 0 failures.
+morning_stroll         MORNING STROLL 63 checks, 0 failures.
+morning_night          MORNING NIGHT 55 checks, 0 failures.
+morning_memories       MORNING MEMORIES 54 checks, 0 failures.
+morning_bed            MORNING BED 27 checks, 0 failures.
+morning_breakfast      MORNING BREAKFAST 60 checks, 0 failures.
+launcher               BEAR_LAUNCHER PASS / 58
+run                    BearDay checks finished with 0 failures.
+kitchen                Kitchen checks finished with 0 failures.
+flat                   Connected home checks finished with 0 failures.
+morning                MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+weekend                Weekend routes: 9 stores, 1825 ticks, 0 failures.
+phone                  Phone and calendar (headless): 0 failures.
+mall_life              Mall life: 0 failures.
+diner                  Diner test ended with 0 failures.
+shop_routes            Shop routes: 11 interiors, 6613 simulated ticks, 0 failures.
+dates                  Colleague dates: 0 failures.
+date_meet              Date meetup: 0 failures.
+checkout               Checkout test: 103 customer orders in 11 shops. 0 failures.

@@ -1,0 +1,50 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+89 click wake_pair 07:35 home none none
+242 click wash 07:35 home none none
+445 click breakfast 07:50 home none none
+454 click share_meal 07:50 home none none
+757 click out 08:10 home none none
+30 click leave_pair 08:10 home none none
+134 click ride_start 08:10 street none none
+199 click ride_board 08:10 street none none
+242 click ride_guide 08:10 street none none
+leg out cost=2 minutes=8 at=(-43.95534, 0.0, -4.489551)
+1150 click ride_park 08:18 street none none
+1190 click ride_enter 08:18 street none none
+1234 click lift 08:18 lobby none none
+1395 click work 08:23 office none none
+1481 click pair_switch 08:23 office none none
+1502 click pair_order 08:23 office pickup none
+1523 click pair_pick 08:23 office pickup none
+1752 click pair_drop 11:10 office deliver none
+1970 click pair_meet 11:25 office paid booked
+1991 click pair_switch 11:25 office paid booked
+2012 click meeting 11:25 office paid booked
+2180 click lunch 11:40 office paid booked
+2352 click work 12:25 office paid booked
+2598 click director 14:40 office paid booked
+2725 click team 14:40 office paid booked
+2912 click work 14:55 office paid booked
+3110 click leave 17:30 office paid booked
+3254 click ride_start 17:30 street paid met
+3317 click ride_board 17:30 street paid met
+3360 click ride_guide 17:30 street paid met
+leg in cost=2 minutes=8 at=(43.94606, 0.0, -4.467848)
+4281 click ride_park 17:38 street paid met
+4321 click ride_enter 17:38 street paid met
+TIMING bed frames=11 fps=44.0 p95_ms=40.4 peak_ms=40.4
+TIMING home frames=803 fps=46.8 p95_ms=28.6 peak_ms=42.4
+TIMING street frames=54 fps=33.9 p95_ms=30.3 peak_ms=238.3
+TIMING open frames=36 fps=7.2 p95_ms=985.3 peak_ms=1005.7
+TIMING preview frames=148 fps=60.0 p95_ms=19.3 peak_ms=28.1
+TIMING board frames=23 fps=60.4 p95_ms=20.0 peak_ms=28.5
+TIMING ride to office frames=939 fps=59.9 p95_ms=18.6 peak_ms=38.3
+TIMING park frames=24 fps=59.9 p95_ms=18.2 peak_ms=18.4
+TIMING enter frames=43 fps=60.0 p95_ms=18.7 peak_ms=19.2
+TIMING lobby frames=162 fps=54.5 p95_ms=24.7 peak_ms=65.8
+TIMING office frames=1854 fps=42.3 p95_ms=32.0 peak_ms=317.2
+TIMING ride home frames=953 fps=60.0 p95_ms=18.2 peak_ms=21.1
+TIMING night frames=22 fps=34.1 p95_ms=36.8 peak_ms=83.2
+DAY PLAY failures=0

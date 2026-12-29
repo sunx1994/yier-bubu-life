@@ -1,0 +1,55 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+29 start bed  0 (5.875, 5.375) (12.5, 4.25)
+29 click rain_start 07:35 home none none
+129 morning home  0 (5.875, 5.375) (12.5, 4.25)
+129 click wash 07:35 home none none
+244 click rain_take 07:50 home none none
+276 umbrella home  0 (5.875, 5.375) (2.625, 6.875)
+276 click out 07:50 home none none
+321 click leave_pair 07:50 home none none
+340 click guide 07:50 street none none
+375 commute street  0 (5.125, 2.625) (6.5, 1.625)
+533 click lift 08:14 lobby none none
+592 click work 08:19 office none none
+708 click meeting 10:54 office none none
+792 click lunch 11:09 office none none
+890 click work 11:54 office none none
+1058 message office  0 (5.125, 2.625) (3.25, 6.375)
+1058 click phone 14:09 office none none
+1094 phone office  0 (5.125, 2.625) (3.25, 6.375)
+1094 click rain_chat 14:09 office none none
+1154 rain_chat office  0 (5.125, 2.625) (3.25, 6.375)
+1154 click rain_yes 14:09 office none none
+1216 rain_yes office  0 (5.125, 2.625) (3.25, 6.375)
+1216 click phone_close 14:09 office none none
+1225 click director 14:09 office none none
+1308 click team 14:09 office none none
+1371 click work 14:24 office none none
+1511 click leave 17:30 office none none
+1603 office street  0 (5.125, 2.625) (7.625, 1.875)
+1603 click rain_pick 17:30 street none none
+1651 street street  0 (5.125, 2.625) (7.625, 1.875)
+1777 meet street  0 (5.125, 2.625) (7.625, 1.875)
+1777 click rain_share 17:45 street none met
+1827 lean street  0 (5.125, 2.625) (7.625, 1.875)
+1850 click rain_walk 17:45 street none met
+1878 walk street  0 (5.125, 2.625) (7.625, 1.875)
+1952 home night  0 (5.125, 2.625) (6.5, 1.625)
+1952 click rain_dry 19:00 night none home
+1982 wipe night  0 (5.125, 2.625) (6.5, 1.625)
+2053 dry night  0 (5.125, 2.625) (6.5, 1.625)
+2053 click rain_tea 19:00 night none home
+2099 tea night  0 (5.125, 2.625) (6.5, 1.625)
+2099 click rain_toast 19:00 night none home
+2142 toast night  0 (5.125, 2.625) (6.5, 1.625)
+2182 click rain_done 19:00 night none home
+2212 rest night  0 (5.125, 2.625) (6.5, 1.625)
+2212 click night_sofa 19:00 night none home
+2288 sofa night relax 0 (5.875, 4.75) (10.0, 4.75)
+2355 sofa_mid night relax 0 (5.875, 4.75) (10.0, 4.75)
+2411 sofa_end night relax 0 (5.875, 4.75) (10.0, 4.75)
+2464 end night  0 (5.875, 4.75) (10.0, 4.75)
+RAIN PLAY 2464 frames, 2 1160 150 0 { &"last_rain": { "day": 2, "umbrella": "home" } }
+DAY PLAY failures=0

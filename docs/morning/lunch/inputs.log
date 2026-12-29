@@ -1,0 +1,73 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+177 click sun_start 07:35 home none none
+291 click sun_yes 07:35 home none none
+300 click wash 07:35 home none none
+415 click out 07:50 home none none
+460 click leave_pair 07:50 home none none
+503 click sun_go 07:50 street none none
+561 click sun_table 07:56 store none none
+605 click sun_pick1 07:56 store none none
+614 click sun_treat 08:11 store none none
+29 start store  0 (5.125, 2.625) (14.25, 8.125)
+29 click sun_share 08:11 store none none
+65 cake store  0 (5.125, 2.625) (14.25, 8.125)
+156 promise store  0 (5.125, 2.625) (14.25, 8.125)
+156 click sun_leave 08:11 street none none
+165 click sat_home 08:11 street none none
+223 click sleep 08:17 night none none
+309 click next 07:30 bed none none
+347 monday bed  0 (5.875, 5.375) (12.5, 4.25)
+347 click wake_pair 07:35 home none none
+448 offer home  0 (5.875, 5.375) (12.5, 4.25)
+448 click wash 07:35 home none none
+584 clean home  0 (5.875, 5.375) (2.625, 6.875)
+584 click bento_offer 07:50 home none none
+627 choose home  0 (5.875, 5.375) (2.625, 6.875)
+627 click bento_toast 07:50 home none none
+664 help home  0 (5.875, 5.375) (2.625, 6.875)
+664 click bento_solo 07:50 home none none
+725 rice home  0 (3.125, 1.875) (2.625, 6.875)
+767 packing home  0 (3.125, 1.875) (2.625, 6.875)
+796 packed home  0 (3.125, 1.875) (2.625, 6.875)
+840 bag home  0 (3.125, 1.875) (2.625, 6.875)
+840 click out 08:00 home none none
+885 click leave_pair 08:00 home none none
+900 click guide 08:00 street none none
+1093 click lift 08:24 lobby none none
+1182 office office  0 (5.125, 2.625) (7.625, 1.875)
+1182 click phone 08:29 office none none
+1215 phone office  0 (5.125, 2.625) (7.625, 1.875)
+1215 click bento_chat 08:29 office none none
+1248 bento_chat office  0 (5.125, 2.625) (7.625, 1.875)
+1248 click bento_reply1 08:29 office none none
+1304 bento_reply1 office  0 (5.125, 2.625) (7.625, 1.875)
+1304 click phone_close 08:29 office none none
+1313 click work 08:29 office none none
+1429 click meeting 11:04 office none none
+1513 click lunch 11:19 office none none
+1597 closed office  0 (5.125, 2.625) (11.25, 3.125)
+1597 click bento_open 11:19 office none none
+1705 letter office  0 (5.125, 2.625) (11.25, 3.125)
+1705 click bento_snap 11:19 office none none
+1741 sent office  0 (5.125, 2.625) (11.25, 3.125)
+1741 click bento_eat 11:19 office none none
+1784 eat office lunch 0 (5.125, 2.625) (11.25, 3.125)
+1859 finished office  0 (5.125, 2.625) (11.25, 3.125)
+1859 click bento_message 12:04 office none none
+1932 answer office  0 (5.125, 2.625) (11.25, 3.125)
+1932 click phone_close 12:04 office none none
+1941 click work 12:04 office none none
+2073 click director 14:19 office none none
+2156 click team 14:19 office none none
+2219 click work 14:34 office none none
+2359 click leave 17:30 office none none
+2421 click guide 17:30 street none none
+2641 home night  0 (5.875, 5.375) (6.5, 1.625)
+2641 click night_sofa 19:00 night none none
+2712 sofa night relax 0 (5.875, 4.75) (10.0, 4.75)
+2779 memory night relax 0 (5.875, 4.75) (10.0, 4.75)
+2873 end night  0 (5.875, 4.75) (10.0, 4.75)
+LUNCH PLAY 2873 frames 8 1160 { &"coffee_date": { "day": 7, "yier": "cake", "bubu": "coffee", "paid": [22, 0], "shared": true }, &"last_bento": { "day": 8, "dish": "toast", "together": false, "cake": true, "arrived": true, "read": true, "reply": 1, "photo": true, "eaten": true } }
+DAY PLAY failures=0

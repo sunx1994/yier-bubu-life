@@ -1,0 +1,65 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+233 load night  0 (5.125, 2.625) (6.5, 1.625)
+39 home night  0 (5.125, 2.625) (6.5, 1.625)
+39 click log_open 08:17 night none none
+106 sun night  0 (5.125, 2.625) (6.5, 1.625)
+106 click log_day0 08:17 night none none
+165 day1 night  0 (5.125, 2.625) (6.5, 1.625)
+165 click log_day1 08:17 night none none
+224 day2 night  0 (5.125, 2.625) (6.5, 1.625)
+224 click log_day2 08:17 night none none
+283 day3 night  0 (5.125, 2.625) (6.5, 1.625)
+283 click log_day3 08:17 night none none
+342 day4 night  0 (5.125, 2.625) (6.5, 1.625)
+342 click log_day4 08:17 night none none
+401 day5 night  0 (5.125, 2.625) (6.5, 1.625)
+401 click log_day5 08:17 night none none
+460 day6 night  0 (5.125, 2.625) (6.5, 1.625)
+460 click log_other 08:17 night none none
+517 toy night  0 (5.125, 2.625) (6.5, 1.625)
+517 click log_day4 08:17 night none none
+559 film night  0 (5.125, 2.625) (6.5, 1.625)
+559 click log_read 08:17 night none none
+621 sit night  0 (5.875, 4.75) (10.0, 4.75)
+678 talk night  0 (5.875, 4.75) (10.0, 4.75)
+678 click log_heart 08:17 night none none
+717 heart night  0 (5.875, 4.75) (10.0, 4.75)
+760 signed night  0 (5.875, 4.75) (10.0, 4.75)
+760 click log_close 08:17 night none none
+804 marked night  0 (5.875, 4.75) (10.0, 4.75)
+804 click log_choose 08:17 night none none
+870 chosen night  0 (5.875, 4.75) (10.0, 4.75)
+870 click log_read 08:17 night none none
+974 together night  0 (5.875, 4.75) (10.0, 4.75)
+974 click log_star 08:17 night none none
+1053 star night  0 (5.875, 4.75) (10.0, 4.75)
+1053 click log_close 08:17 night none none
+1101 bond night  0 (5.875, 4.75) (10.0, 4.75)
+1101 click log_letter 08:17 night none none
+1222 letter night  0 (5.875, 4.75) (10.0, 4.75)
+1222 click log_breakfast 08:17 night none none
+1285 promise night  0 (5.875, 4.75) (10.0, 4.75)
+1285 click log_close 08:17 night none none
+1294 click log_close 08:17 night none none
+1322 back night  0 (5.875, 4.75) (10.0, 4.75)
+1322 click night_bed 08:17 night none none
+1466 bed night  8 (11.125, 4.375) (12.5, 4.25)
+1466 click night_tuck 08:17 night none none
+1598 click next 07:30 bed none none
+1629 quilt bed  0 (11.125, 4.375) (12.5, 4.25)
+1629 click wake_pair 07:35 home none none
+1802 wake home  0 (11.125, 4.375) (12.5, 4.25)
+1802 click wash 07:35 home none none
+1917 click breakfast 07:50 home none none
+1926 click share_meal 07:50 home none none
+2009 kept home breakfast 0 (0.625, 3.375) (4.5, 3.375)
+2106 click log_open 08:10 home none none
+2167 new_week home  0 (0.625, 3.375) (4.5, 3.375)
+2167 click log_prev 08:10 home none none
+2212 old_week home  0 (0.625, 3.375) (4.5, 3.375)
+2212 click log_letter 08:10 home none none
+2311 fulfilled home  0 (0.625, 3.375) (4.5, 3.375)
+DIARY PLAY 2311 frames, 08:10 563 0 days 8 marks { 5: { "film": "heart" }, 7: { "cafe": "star" } } plans { 1: { "goal": "breakfast", "made": 7, "done": 8 } }
+DAY PLAY failures=0

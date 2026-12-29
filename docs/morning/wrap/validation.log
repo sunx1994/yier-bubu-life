@@ -1,0 +1,72 @@
+阶段 A 收尾 · 早安，布布
+Godot 4.8 · OpenGL Compatibility · Radeon Pro 5300M
+
+== tests/morning.gd ==
+MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+
+== tests/morning_wrap.gd ==
+MORNING_WRAP 49 checks, 0 failures.
+
+== tests/flat.gd ==
+Tour frames 476
+Connected home checks finished with 0 failures.
+
+== tests/run.gd ==
+BearDay checks finished with 0 failures.
+
+== tests/continuity.gd ==
+Traffic + clothing checks finished with 0 failures.
+
+== tests/phone.gd ==
+Phone and calendar (headless): 0 failures.
+
+== tests/launcher.gd ==
+BEAR_LAUNCHER PASS / 44
+
+== tests/morning_wrap.gd display ==
+home_idle_1280  fps=39.7  peak_ms=30.1
+bubu_walk_1280  fps=42.5  peak_ms=26.7
+home_idle_1120  fps=39.7  peak_ms=30.8
+MORNING_WRAP 64 checks, 0 failures.
+
+== tests/morning_play.gd 1280 timing ==
+entry  fps=56.8  peak_ms=39.0
+Window (1280, 720)
+bed  fps=46.7  peak_ms=253.0
+home  fps=50.5  peak_ms=27.2
+idle  fps=41.9  peak_ms=25.6
+switch  fps=39.7  peak_ms=29.6
+step  fps=40.6  peak_ms=29.8
+ask  fps=50.7  peak_ms=23.7
+walk  fps=50.7  peak_ms=26.3
+turn  fps=56.0  peak_ms=21.2
+hug  fps=56.1  peak_ms=33.5
+release  fps=50.7  peak_ms=33.7
+yier  fps=39.7  peak_ms=29.9
+bathroom  fps=40.0  peak_ms=33.1
+wash  fps=45.9  peak_ms=29.1
+washed  fps=45.0  peak_ms=26.2
+outside  fps=39.7  peak_ms=243.3
+frames=1326 failures=0
+
+== tests/morning_play.gd 1120 timing ==
+entry  fps=56.9  peak_ms=37.5
+Window (1120, 630)
+bed  fps=46.7  peak_ms=254.7
+home  fps=50.8  peak_ms=33.5
+idle  fps=42.2  peak_ms=25.6
+switch  fps=39.8  peak_ms=29.0
+step  fps=40.6  peak_ms=28.7
+ask  fps=50.1  peak_ms=23.6
+walk  fps=50.4  peak_ms=23.5
+turn  fps=56.2  peak_ms=19.8
+hug  fps=55.8  peak_ms=33.5
+release  fps=51.1  peak_ms=33.1
+yier  fps=40.1  peak_ms=29.8
+bathroom  fps=39.8  peak_ms=31.9
+wash  fps=46.2  peak_ms=29.0
+washed  fps=45.4  peak_ms=25.4
+outside  fps=40.2  peak_ms=239.9
+frames=1330 failures=0
+
+明显卡顿：打开试玩起床段 peak 约 253–255 ms；首次出门进街道 peak 约 240–243 ms。住宅内连续操作约 40–56 FPS。

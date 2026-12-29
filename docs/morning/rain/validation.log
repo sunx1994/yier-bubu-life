@@ -1,0 +1,49 @@
+阶段 J 复核与阶段 K 实机验证　2026-12-27
+Godot 4.8 stable  ·  OpenGL Compatibility  ·  AMD Radeon Pro 5300M
+阶段 J 的手机提示已修正。和同事吃过午饭或已经做完三段工作时，不再提示午休开盒。结算规则保留。
+阶段 K 沿用 morning.tscn、原住宅、街道、公司和独立档。共伞和擦脸为原模型预渲染 2D 动作。未新增 3D 入口。
+
+原版场景、项目设置、脚本及住宅素材与既有 57 项校验结果一致。
+无窗口回归，共 26 个脚本。
+Godot --headless --path . -s res://tests/<名称>.gd
+morning_rain  RAIN 57 checks, 0 failures.
+morning_lunch  LUNCH 82 checks, 0 failures.
+morning_lunch_wrap  MORNING_LUNCH_WRAP 128 checks, 0 failures.
+morning_sunday  SUNDAY 68 checks, 0 failures.
+morning_sunday_wrap  MORNING_SUNDAY_WRAP 71 checks, 0 failures.
+morning_saturday  SATURDAY 80 checks, 0 failures.
+morning_night  MORNING NIGHT 55 checks, 0 failures.
+morning_memories  MORNING MEMORIES 54 checks, 0 failures.
+morning_breakfast  MORNING BREAKFAST 60 checks, 0 failures.
+morning_day  MORNING DAY 39 checks, 0 failures.
+morning_day_edges  MORNING DAY EDGES 28 checks, 0 failures.
+morning  MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+morning_ride  MORNING RIDE 75 checks, 0 failures.
+morning_stroll  MORNING STROLL 63 checks, 0 failures.
+phone  Phone and calendar (headless): 0 failures.
+hq  Office tour 1202 frames / 0 failures
+cafe  Cafe test ended with 0 failures.
+weekend  Weekend routes: 9 stores, 1825 ticks, 0 failures.
+continuity  Traffic + clothing checks finished with 0 failures.
+flat  Connected home checks finished with 0 failures.
+run  BearDay checks finished with 0 failures.
+launcher  BEAR_LAUNCHER PASS / 44
+city  City tour 1490 frames, 0 failures.
+dates  Colleague dates: 0 failures.
+date_meet  Date meetup: 0 failures.
+kitchen  Kitchen checks finished with 0 failures.
+
+从 launcher.tscn 点击早安，布布。通过窗口鼠标事件点击按钮，不注入游戏进度。使用临时照片目录。
+Godot --path . --disable-render-loop --windowed --resolution 1280x720 --audio-driver Dummy --fixed-fps 24 --quit-after 10000 -s res://tests/morning_rain_play.gd -- <输出目录> movie force
+1120×630 走查使用相同脚本，去掉 movie，使用单独的输出目录。两次走查间微调了擦脸文案及碰杯的手臂距离和回落。
+录制使用固定时间步长，视频播放帧率不代表设备实时性能。
+1120×630　RAIN PLAY 2464 frames, 2 1160 150 0 { &"last_rain": { "day": 2, "umbrella": "home" } }　DAY PLAY failures=0
+1280×720　RAIN PLAY 2464 frames, 2 1160 150 0 { &"last_rain": { "day": 2, "umbrella": "home" } }　DAY PLAY failures=0
+
+录像为 1280×720 无声实机，按每秒 24 帧播放。完整操作见 inputs.log。
+完整视频 rain.mp4 共 2464 帧。短片 moments.mp4 共 1104 帧，使用 [226,276)、[1034,1216)、[1570,2442) 三段源帧。没有变速。
+验证范围为双熊试玩，雨天共伞采用横向动作，未扩充 3D 天气和换装图层。未覆盖每件家具或全部部门的组合，后续建议见 Cursor收尾.md。
+
+AVFoundation 解码校验
+short duration 46.0 dimensions (1280.0, 720.0) fps 24.0
+film duration 102.66666666666667 dimensions (1280.0, 720.0) fps 24.0

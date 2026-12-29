@@ -1,0 +1,50 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+317 load night  0 (5.875, 4.75) (10.0, 4.75)
+317 click terrace_swap 08:17 night none none
+32 before night  0 (5.875, 4.75) (10.0, 4.75)
+32 click nest_open 08:17 night none none
+96 catalogue night  0 (5.875, 4.75) (10.0, 4.75)
+96 click nest_board 08:17 night none none
+139 board night  0 (5.875, 4.75) (10.0, 4.75)
+red (3.0, 7.0) 要给洗手台留条路
+205 red night  0 (5.875, 4.75) (10.0, 4.75)
+225 red_drop night  0 (5.875, 4.75) (10.0, 4.75)
+green (13.25, 8.5) 
+291 green night  0 (5.875, 4.75) (10.0, 4.75)
+311 green_drop night  0 (5.875, 4.75) (10.0, 4.75)
+311 click nest_undo 08:17 night none none
+344 undo night  0 (5.875, 4.75) (10.0, 4.75)
+344 click nest_redo 08:17 night none none
+371 redo night  0 (5.875, 4.75) (10.0, 4.75)
+shelf (17.75, 4.5) 
+437 shelf night  0 (5.875, 4.75) (10.0, 4.75)
+457 shelf_drop night  0 (5.875, 4.75) (10.0, 4.75)
+lamp (18.25, 8.0) 
+523 lamp night  0 (5.875, 4.75) (10.0, 4.75)
+543 lamp_drop night  0 (5.875, 4.75) (10.0, 4.75)
+toy (inf, inf) 
+609 toy night  0 (5.875, 4.75) (10.0, 4.75)
+629 toy_drop night  0 (5.875, 4.75) (10.0, 4.75)
+629 click nest_undo 08:17 night none none
+660 return night  0 (5.875, 4.75) (10.0, 4.75)
+660 click nest_review 08:17 night none none
+697 review night  0 (5.875, 4.75) (10.0, 4.75)
+697 click nest_compare 08:17 night none none
+737 old night  0 (5.875, 4.75) (10.0, 4.75)
+737 click nest_compare 08:17 night none none
+774 new night  0 (5.875, 4.75) (10.0, 4.75)
+774 click nest_yes 08:17 night none none
+814 done night  0 (5.875, 4.75) (10.0, 4.75)
+814 click nest_back 08:17 night none none
+853 after night  0 (5.875, 4.75) (10.0, 4.75)
+881 saved night  0 (5.875, 4.75) (10.0, 4.75)
+914 restored night  0 (5.875, 4.75) (10.0, 4.75)
+914 click read 08:17 night none none
+1031 reading night  0 (5.875, 4.75) (17.75, 5.5)
+1031 click night_sofa 08:42 night none none
+1163 lean night relax 0 (5.875, 4.75) (10.0, 4.75)
+1280 together night  0 (5.875, 4.75) (10.0, 4.75)
+MOVING PLAY 1280 frames at 09:02
+DAY PLAY failures=0

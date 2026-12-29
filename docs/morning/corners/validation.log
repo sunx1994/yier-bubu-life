@@ -1,0 +1,36 @@
+R3 · 给家添几个喜欢的角落
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Godot --headless --path . -s res://tests/<suite>.gd
+morning_corners  CORNERS 99 checks, 0 failures.
+morning_moving  MOVING 63 checks, 0 failures.
+morning_nest  NEST 69 checks, 0 failures.
+morning_terrace  TERRACE 62 checks, 0 failures.
+morning_bed  MORNING BED 27 checks, 0 failures.
+morning_night  MORNING NIGHT 55 checks, 0 failures.
+morning_breakfast  MORNING BREAKFAST 60 checks, 0 failures.
+morning_day_edges  MORNING DAY EDGES 32 checks, 0 failures.
+morning_diary  DIARY 36 checks, 0 failures.
+morning  MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+flat  Connected home checks finished with 0 failures.
+kitchen  Kitchen checks finished with 0 failures.
+run  BearDay checks finished with 0 failures.
+launcher  BEAR_LAUNCHER PASS / 58
+
+从独立的一周测试档回家，单独复制相册和进度用于两次回放。
+Godot --path . --disable-render-loop --windowed --resolution 1280x720 --audio-driver Dummy --fixed-fps 24 -s res://tests/morning_diary_play.gd -- SEED prepare force
+cp SEED/this-week.bin SEED/before.bin
+Godot --path . --disable-render-loop --windowed --resolution 1280x720 --audio-driver Dummy --fixed-fps 24 -s res://tests/morning_nest_play.gd -- SEED check force
+NEST PLAY 1480 frames, 563 -> 484 at 08:17
+DAY PLAY failures=0
+将 SEED/after.bin 和 SEED/photos/ 复制到两个独立的空目录 OUT、COMPACT。
+1280 × 720 · 扩建房，游戏内模拟按键和鼠标拖放，逐帧录制，无音轨。
+Godot --path . --disable-render-loop --windowed --resolution 1280x720 --audio-driver Dummy --fixed-fps 24 -s res://tests/morning_corners_play.gd -- OUT movie force
+CORNERS PLAY 1366 frames at 08:17
+DAY PLAY failures=0
+H.264 (1280.0, 720.0) 24.0 fps 1366 frames 56.916666666666664 seconds
+1120 × 630 · 原户型，摆放茶车、花架、云朵灯与地毯，确认后回家。
+Godot --path . --disable-render-loop --windowed --resolution 1120x630 --audio-driver Dummy --fixed-fps 24 -s res://tests/morning_corners_compact.gd -- COMPACT check force
+726 click nest_back 08:17 night none none
+759 compact night  0 (5.875, 4.75) (10.0, 4.75)
+R3 compact 1120x630, 4 gifts at 08:17
+DAY PLAY failures=0

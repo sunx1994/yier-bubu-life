@@ -1,0 +1,66 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+247 start bed  0 (11.125, 4.375) (12.5, 4.25)
+247 click care_start 07:35 home none none
+318 click wash 07:35 home none none
+433 click out 07:50 home none none
+478 click leave_pair 07:50 home none none
+521 click guide 07:50 street none none
+714 click lift 08:14 lobby none none
+773 click work 08:19 office none none
+816 click pair_switch 08:19 office none none
+825 click pair_order 08:19 office pickup none
+834 click pair_pick 08:19 office pickup none
+957 click pair_drop 11:03 office deliver none
+1080 click pair_meet 11:18 office paid booked
+1089 click pair_switch 11:18 office paid booked
+1098 click meeting 11:18 office paid booked
+1182 click lunch 11:33 office paid booked
+1280 click work 12:18 office paid booked
+1412 click director 14:33 office paid booked
+1495 click team 14:33 office paid booked
+1558 click work 14:48 office paid booked
+1714 office office  0 (5.125, 2.625) (3.25, 6.375)
+21 click leave 17:30 office paid booked
+116 gate street  0 (5.125, 2.625) (7.625, 1.875)
+116 click care_ask 17:30 street paid met
+150 notice street  0 (5.125, 2.625) (7.625, 1.875)
+205 reply street  0 (5.125, 2.625) (7.625, 1.875)
+205 click care_walk 17:30 street paid met
+264 walk street  0 (5.125, 2.625) (7.625, 1.875)
+505 home night  0 (5.125, 2.625) (6.5, 1.625)
+505 click care_sit 19:00 night paid home
+605 ask night  0 (5.875, 4.75) (10.0, 4.75)
+659 choice night  0 (5.875, 4.75) (10.0, 4.75)
+659 click care_listen 19:00 night paid home
+751 listen night  0 (5.875, 4.75) (10.0, 4.75)
+751 click care_water 19:00 night paid home
+795 cup night  0 (5.875, 4.75) (10.0, 4.75)
+795 click care_pass 19:00 night paid home
+813 pass night  0 (5.875, 4.75) (10.0, 4.75)
+852 sip night  0 (5.875, 4.75) (10.0, 4.75)
+903 warm night  0 (5.875, 4.75) (10.0, 4.75)
+903 click care_cover 19:00 night paid home
+941 blanket night  0 (5.875, 4.75) (10.0, 4.75)
+1010 covered night  0 (5.875, 4.75) (10.0, 4.75)
+1010 click care_near 19:00 night paid home
+1068 rest night  0 (5.875, 4.75) (10.0, 4.75)
+1128 peace night  0 (5.875, 4.75) (10.0, 4.75)
+1128 click care_done 19:00 night paid home
+1206 after night  0 (5.875, 4.75) (10.0, 4.75)
+1206 click dinner 19:20 night paid home
+1215 click share_meal 19:20 night paid home
+1303 dinner night dinner 0 (0.625, 3.375) (4.5, 3.375)
+1380 evening night  0 (0.625, 3.375) (4.5, 3.375)
+1380 click night_bed 19:50 night paid home
+1585 bed night  8 (11.125, 4.375) (12.5, 4.25)
+1585 click night_tuck 19:50 night paid home
+1671 quilt night sleep 0 (11.125, 4.375) (12.5, 4.25)
+1717 click next 07:30 bed none none
+1746 morning bed  0 (11.125, 4.375) (12.5, 4.25)
+1746 click wake_pair 07:35 home none none
+1809 stretch home wake 0 (11.125, 4.375) (12.5, 4.25)
+1878 tomorrow home  0 (11.125, 4.375) (12.5, 4.25)
+COMFORT PLAY 1878 frames, 07:35 150 18 { "day": 4, "mood": "walked", "heard": true, "water": true, "close": true }
+DAY PLAY failures=0

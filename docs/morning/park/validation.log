@@ -1,0 +1,15 @@
+Godot 4.8 stable | T1 双人公园秋千
+Focused headless tests
+PARK 14 checks, 0 failures.
+SATURDAY 80 checks, 0 failures.
+SUNDAY 68 checks, 0 failures.
+MORNING MEMORIES 54 checks, 0 failures.
+NEST 69 checks, 0 failures.
+MORNING NIGHT 55 checks, 0 failures.
+MORNING RIDE 75 checks, 0 failures.
+MORNING STROLL 63 checks, 0 failures.
+Total 478 checks, 0 failures
+
+1120x630 | inputs-1120.log | before weather and caption polish | failures=0
+1280x720 | inputs.log | final capture | failures=0
+park.mp4 1280x720 H.264 24 fps 553 frames decoded 23.04s | silent

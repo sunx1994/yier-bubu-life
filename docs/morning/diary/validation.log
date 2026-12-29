@@ -1,0 +1,54 @@
+阶段 O「我们一起生活的这一周」
+Godot 4.8 stable，macOS，Compatibility。使用原角色制作 19 帧沙发共读动作。双熊主线，独立档和独立相册。
+周一至周五用游戏动作推进，周末在游戏窗口模拟操作，至周日回到住宅按 F2。详见 week.log。
+两个窗口分别从选择页进入并读取上述档案，翻看七天、两次共读、两种标记、约好早餐、一起入睡、下周一吃完早餐，在旧信上核对兑现日期。
+1280 × 720 连续录制，无音轨。固定帧率用于导出视频，不能用作日常性能测量。
+1120 × 630 另测 F1 暂停和原信恢复。两次都核对了共读不增加时间、费用或状态值。
+专项测试从沙发两侧发起拥抱，茶几挡路时先走到空地。验证当日拥抱不提前兑现，次日拥抱完成，自动睡前拥抱不算。
+早期回归中周六和周日读档后比存档前多了日记页。调整归档时机后复跑两条路线及其扩展测试，下列结果取各套最近一次。
+duration 96.29166666666667 dimensions (1280.0, 720.0) fps 24.0
+
+week
+4023 saved night  0 (5.125, 2.625) (6.5, 1.625)
+DAY PLAY failures=0
+
+final
+DIARY PLAY 2311 frames, 08:10 563 0 days 8 marks { 5: { "film": "heart" }, 7: { "cafe": "star" } } plans { 1: { "goal": "breakfast", "made": 7, "done": 8 } }
+DAY PLAY failures=0
+
+small
+DIARY PLAY 2311 frames, 08:10 563 0 days 8 marks { 5: { "film": "heart" }, 7: { "cafe": "star" } } plans { 1: { "goal": "breakfast", "made": 7, "done": 8 } }
+DAY PLAY failures=0
+
+morning_diary             DIARY 36 checks, 0 failures.
+morning_saturday_wrap     MORNING_SATURDAY_WRAP 148 checks, 0 failures.
+morning_sunday_wrap       MORNING_SUNDAY_WRAP 71 checks, 0 failures.
+morning_friday            FRIDAY 74 checks, 0 failures.
+morning_comfort           COMFORT 88 checks, 0 failures.
+morning_grocery           GROCERY 107 checks, 0 failures.
+morning_grocery_wrap      MORNING_GROCERY_WRAP 80 checks, 0 failures.
+morning_day_edges         MORNING DAY EDGES 32 checks, 0 failures.
+morning_day               MORNING DAY 39 checks, 0 failures.
+morning_rain              RAIN 57 checks, 0 failures.
+morning_lunch             LUNCH 82 checks, 0 failures.
+morning_sunday            SUNDAY 68 checks, 0 failures.
+morning_saturday          SATURDAY 80 checks, 0 failures.
+morning_ride              MORNING RIDE 75 checks, 0 failures.
+morning_stroll            MORNING STROLL 63 checks, 0 failures.
+morning_night             MORNING NIGHT 55 checks, 0 failures.
+morning_memories          MORNING MEMORIES 54 checks, 0 failures.
+morning_bed               MORNING BED 27 checks, 0 failures.
+morning_breakfast         MORNING BREAKFAST 60 checks, 0 failures.
+launcher                  BEAR_LAUNCHER PASS / 58
+run                       BearDay checks finished with 0 failures.
+kitchen                   Kitchen checks finished with 0 failures.
+flat                      Connected home checks finished with 0 failures.
+morning                   MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+weekend                   Weekend routes: 9 stores, 1825 ticks, 0 failures.
+phone                     Phone and calendar (headless): 0 failures.
+mall_life                 Mall life: 0 failures.
+diner                     Diner test ended with 0 failures.
+shop_routes               Shop routes: 11 interiors, 6613 simulated ticks, 0 failures.
+dates                     Colleague dates: 0 failures.
+date_meet                 Date meetup: 0 failures.
+checkout                  Checkout test: 103 customer orders in 11 shops. 0 failures.

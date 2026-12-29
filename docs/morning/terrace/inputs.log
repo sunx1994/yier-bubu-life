@@ -1,0 +1,37 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+365 load night  0 (5.875, 4.75) (10.0, 4.75)
+54 before night  0 (5.875, 4.75) (10.0, 4.75)
+54 click terrace_swap 08:17 night none none
+140 after night  0 (5.875, 4.75) (10.0, 4.75)
+198 study night  0 (5.875, 4.75) (13.875, 8.375)
+198 click terrace_camera 08:17 night none none
+259 desk night  0 (5.875, 4.75) (13.875, 8.375)
+303 deck night  0 (5.875, 4.75) (17.125, 7.125)
+303 click terrace_camera 08:17 night none none
+332 click to_bubu 08:17 night none none
+451 both night  0 (18.625, 6.875) (17.125, 7.125)
+451 click terrace_camera 08:17 night none none
+504 balcony night  0 (18.625, 6.875) (17.125, 7.125)
+504 click greet_pair 08:17 night none none
+513 click embrace 08:17 night none none
+553 hug night  3 (18.625, 6.875) (17.125, 7.125)
+616 wind night  0 (18.625, 6.875) (17.125, 7.125)
+616 click terrace_camera 08:17 night none none
+652 click night_sofa 08:17 night none none
+819 lean night relax 0 (5.875, 4.75) (10.0, 4.75)
+937 evening night  0 (5.875, 4.75) (10.0, 4.75)
+937 click night_bed 08:37 night none none
+1060 click night_tuck 08:37 night none none
+1131 quilt night sleep 0 (11.125, 4.375) (12.5, 4.25)
+1214 report report  0 (11.125, 4.375) (12.5, 4.25)
+1214 click next 07:30 bed none none
+1260 dawn bed  0 (11.125, 4.375) (12.5, 4.25)
+1260 click wake_pair 07:35 home none none
+1323 wake home wake 0 (10.125, 3.875) (12.5, 4.25)
+1381 morning home  0 (10.125, 3.875) (11.5, 3.875)
+1381 click wash 07:35 home none none
+1523 wash home  0 (10.125, 3.875) (2.625, 6.875)
+TERRACE PLAY 1523 frames at 07:50
+DAY PLAY failures=0

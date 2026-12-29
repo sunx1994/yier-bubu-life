@@ -1,0 +1,50 @@
+阶段 H 收尾验证 · 周六，和布布去约会
+Godot 4.8 / macOS / OpenGL Compatibility / AMD Radeon Pro 5300M
+准备数据标 FIXTURE。测试相册和存档都在临时目录，未写入玩家档。
+已有 saturday.mp4 / moments.mp4 复用，本轮未重录。固定 24 fps 录像不作为性能依据。
+
+HEADLESS
+godot --headless --path . -s res://tests/morning_saturday_wrap.gd
+MORNING_SATURDAY_WRAP 148 checks, 0 failures.
+
+godot --headless --path . -s res://tests/morning_saturday.gd
+SATURDAY 80 checks, 0 failures.
+
+godot --headless --path . -s res://tests/morning_night.gd
+MORNING NIGHT 55 checks, 0 failures.
+
+godot --headless --path . -s res://tests/morning_memories.gd
+MORNING MEMORIES 54 checks, 0 failures.
+
+godot --headless --path . -s res://tests/mall.gd
+Weekend mall visit: 0 failures.
+
+godot --headless --path . -s res://tests/mall_life.gd
+Mall life: 0 failures.
+
+godot --headless --path . -s res://tests/weekend.gd
+Weekend routes: 9 stores, 1825 ticks, 0 failures.
+
+godot --headless --path . -s res://tests/launcher.gd
+BEAR_LAUNCHER PASS / 44
+
+godot --headless --path . -s res://tests/dates.gd
+Colleague dates: 0 failures.
+
+WINDOW · 静帧与常速性能
+godot --path . --windowed --resolution 1280x720 --audio-driver Dummy -s res://tests/morning_saturday_wrap.gd -- docs/morning/saturday/wrap
+mall_1280  fps=34.7  peak_ms=55.9  frames=70
+gift_1280  fps=43.5  peak_ms=35.5  frames=87
+home_1120  fps=27.0  peak_ms=47.4  frames=54
+MORNING_SATURDAY_WRAP 182 checks, 0 failures.
+
+WINDOW · 选择页实点，不锁帧，不录像
+godot --path . --windowed --resolution 1280x720 --audio-driver Dummy -s res://tests/morning_saturday_play.gd -- docs/morning/saturday/wrap/play_1280
+SATURDAY MOVIE 4702 frames, 80 coins, 0 Bubu
+DAY PLAY failures=0
+
+godot --path . --windowed --resolution 1120x630 --audio-driver Dummy -s res://tests/morning_saturday_play.gd -- docs/morning/saturday/wrap/play_1120
+SATURDAY MOVIE 4712 frames, 80 coins, 0 Bubu
+DAY PLAY failures=0
+
+实走结果：一二第一次抓空，布布接手抓到薄荷猫，送给一二，三楼合影，一楼领 30 币，回家放进相框。结束一二 80 币，布布 0 币。

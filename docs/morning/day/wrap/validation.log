@@ -1,0 +1,106 @@
+阶段 C 收尾验证 · Godot 4.8 · 早安，布布
+分支 yier-bubu-life-3D。未提交、未推送。测试只用隔离档。
+
+无窗口检查  godot --headless --path . -s res://tests/<名称>.gd
+===== morning_day =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MORNING DAY 39 checks, 0 failures.
+exit=0
+===== morning_day_edges =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MORNING DAY EDGES 28 checks, 0 failures.
+exit=0
+===== morning_day_wrap =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MORNING_DAY_WRAP 87 checks, 0 failures.
+exit=0
+===== morning_breakfast =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MORNING BREAKFAST 60 checks, 0 failures.
+exit=0
+===== morning_breakfast_wrap =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MORNING_BREAKFAST_WRAP 85 checks, 0 failures.
+exit=0
+===== morning =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+exit=0
+===== morning_wrap =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MORNING_WRAP 49 checks, 0 failures.
+exit=0
+===== hq =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Lobby 539 -> 09:04 wait 0
+Lobby 540 -> 09:05 wait 0
+Lobby 541 -> 09:18 wait 12
+Office tour 1202 frames / 0 failures
+exit=0
+===== phone =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Phone and calendar (headless): 0 failures.
+exit=0
+===== dates =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Colleague dates: 0 failures.
+exit=0
+===== date_meet =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Date meetup: 0 failures.
+exit=0
+===== weekend =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Weekend routes: 9 stores, 1825 ticks, 0 failures.
+exit=0
+===== mall =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Frames: 1703
+Weekend mall visit: 0 failures.
+exit=0
+===== launcher =====
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+BEAR_LAUNCHER PASS / 44
+exit=0
+
+选择页真实点击，固定 24 帧只用于对齐截图，不作为性能数据。
+godot --path . --windowed --resolution 1280x720 --audio-driver Dummy --fixed-fps 24 -s res://tests/morning_day_play.gd -- docs/morning/day/wrap/play_1280
+DAY PLAY failures=0
+godot --path . --windowed --resolution 1120x630 --audio-driver Dummy --fixed-fps 24 -s res://tests/morning_day_play.gd -- docs/morning/day/wrap/play_1120
+DAY PLAY failures=0
+
+普通速度、不锁帧。测量脚本 tests/morning_day_wrap.gd -- OUTPUT timing
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+first_load 1280x720  fps=56.7  peak_ms=44.9  frames=91
+first_load_ready_ms 1280x720 1753.2
+office_idle 1280x720  fps=34.6  peak_ms=64.8  frames=70
+switch_ms 1280x720 cpu=0.1 frame=387.6 brown=true
+pickup_walk 1280x720  fps=38.8  peak_ms=40.8  frames=78
+office_enter_ms 1280x720 2404.3 place=office
+deliver_walk 1280x720  fps=35.1  peak_ms=46.9  frames=71
+home_walk 1280x720  fps=27.9  peak_ms=50.6  frames=56
+first_load 1120x630  fps=61.0  peak_ms=33.7  frames=98
+first_load_ready_ms 1120x630 1679.3
+office_idle 1120x630  fps=35.2  peak_ms=43.8  frames=71
+switch_ms 1120x630 cpu=0.1 frame=380.3 brown=true
+pickup_walk 1120x630  fps=40.7  peak_ms=40.7  frames=82
+office_enter_ms 1120x630 2398.7 place=office
+deliver_walk 1120x630  fps=35.7  peak_ms=39.7  frames=72
+home_walk 1120x630  fps=27.4  peak_ms=49.5  frames=55
+MORNING_DAY_WRAP 87 checks, 0 failures.

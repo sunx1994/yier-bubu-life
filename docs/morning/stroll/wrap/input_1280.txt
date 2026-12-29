@@ -1,0 +1,15 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+FIXTURE after-work walk (1280, 720)
+load 1 frames=37 ms=3156 fps=11.7 p95_ms=821.0 peak_ms=974.8
+take hands frames=56 ms=931 fps=60.1 p95_ms=20.6 peak_ms=29.2
+W+D frames=133 ms=2212 fps=60.1 p95_ms=20.6 peak_ms=29.9
+hand walk frames=273 ms=4607 fps=59.3 p95_ms=24.3 peak_ms=36.9
+release frames=56 ms=924 fps=60.6 p95_ms=24.0 peak_ms=25.7
+walk back frames=111 ms=1868 fps=59.4 p95_ms=29.7 peak_ms=40.6
+2D street frames=32 ms=688 fps=46.5 p95_ms=33.2 peak_ms=33.5
+load 2 frames=35 ms=930 fps=37.6 p95_ms=31.6 peak_ms=266.4
+take hands frames=56 ms=955 fps=58.6 p95_ms=24.5 peak_ms=29.7
+2D street frames=34 ms=676 fps=50.3 p95_ms=31.7 peak_ms=32.6
+STROLL INPUT 13 checks, 0 failures.

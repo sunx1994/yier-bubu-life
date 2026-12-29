@@ -1,0 +1,107 @@
+《打工熊的一天》阶段 D 收尾 · 双人骑车通勤
+Godot 4.8 stable · macOS Intel · OpenGL 4.1 Compatibility · Radeon Pro 5300M
+入口仍为 F5 →「早安，布布」。未改 morning.tscn、commute.gd、route.gd、stage.gd。
+未提交、未推送。
+
+无窗口回归
+tests/morning_ride_wrap.gd  MORNING_RIDE_WRAP 73 checks, 0 failures.
+tests/morning_ride.gd  MORNING RIDE 75 checks, 0 failures.
+tests/morning_day.gd  MORNING DAY 39 checks, 0 failures.
+tests/morning_day_edges.gd  MORNING DAY EDGES 28 checks, 0 failures.
+tests/morning_day_wrap.gd  MORNING_DAY_WRAP 87 checks, 0 failures.
+tests/morning_breakfast.gd  MORNING BREAKFAST 60 checks, 0 failures.
+tests/morning_breakfast_wrap.gd  MORNING_BREAKFAST_WRAP 85 checks, 0 failures.
+tests/morning.gd  MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+tests/morning_wrap.gd  MORNING_WRAP 49 checks, 0 failures.
+tests/launcher.gd  BEAR_LAUNCHER PASS / 44
+tests/run.gd  BearDay checks finished with 0 failures.
+tests/hq.gd  Office tour 1202 frames / 0 failures
+tests/phone.gd  Phone and calendar (headless): 0 failures.
+tests/city.gd  City tour 1490 frames, 0 failures.
+tests/continuity.gd  Traffic + clothing checks finished with 0 failures.
+
+有窗口补充
+tests/morning_ride_wrap.gd  1280×720 静帧  MORNING_RIDE_WRAP 83 checks, 0 failures.
+tests/morning_ride_play.gd  1280×720 固定 24 fps 仅用于截图和录像  DAY PLAY failures=0
+tests/morning_ride_play.gd  1120×630 固定 24 fps 仅用于截图  DAY PLAY failures=0
+tests/morning_ride_play.gd  1280×720 常速 timing  DAY PLAY failures=0
+tests/morning_ride_play.gd  1120×630 常速 timing  DAY PLAY failures=0
+tests/morning_ride_drive.gd  1120×630  RIDE DRIVE 16 checks, 0 failures.
+tests/morning_ride_drive.gd  1280×720  RIDE DRIVE 16 checks, 0 failures.
+
+常速键盘 · tests/morning_ride_drive.gd
+两端均为原版人行道准备数据。真实窗口按 R、E、W、空格、E、E。起始余额 50。未写正式存档。
+
+1280×720
+FIXTURE home=false window=(1280, 720)
+2D to ready frames=40 ms=3672 fps=10.9 p95_ms=832.8 peak_ms=977.1
+board frames=28 ms=475 fps=58.9 p95_ms=19.8 peak_ms=37.9
+manual W frames=836 ms=13928 fps=60.0 p95_ms=19.5 peak_ms=26.1
+brake frames=44 ms=734 fps=60.0 p95_ms=18.8 peak_ms=20.5
+manual at (-43.7225, 0.0, -4.5) min=498 balance=48
+park frames=29 ms=479 fps=60.6 p95_ms=19.6 peak_ms=19.9
+to original 2D frames=33 ms=651 fps=50.7 p95_ms=24.9 peak_ms=75.1
+FIXTURE home=true window=(1280, 720)
+2D to ready frames=36 ms=1700 fps=21.2 p95_ms=34.6 peak_ms=1001.1
+board frames=29 ms=485 fps=59.8 p95_ms=24.6 peak_ms=33.7
+manual W frames=835 ms=13912 fps=60.0 p95_ms=20.1 peak_ms=36.0
+brake frames=44 ms=732 fps=60.1 p95_ms=18.6 peak_ms=20.3
+manual at (43.71605, 0.0, -4.5) min=1058 balance=48
+park frames=29 ms=485 fps=59.9 p95_ms=28.3 peak_ms=36.2
+to original 2D frames=29 ms=643 fps=45.1 p95_ms=35.1 peak_ms=81.9
+RIDE DRIVE 16 checks, 0 failures.
+
+1120×630
+FIXTURE home=false window=(1120, 630)
+2D to ready frames=39 ms=3687 fps=10.6 p95_ms=847.7 peak_ms=974.7
+board frames=29 ms=486 fps=59.7 p95_ms=20.4 peak_ms=21.0
+manual W frames=836 ms=13926 fps=60.0 p95_ms=20.0 peak_ms=33.9
+brake frames=44 ms=733 fps=60.0 p95_ms=20.5 peak_ms=27.4
+manual at (-43.75965, 0.0, -4.5) min=498 balance=48
+park frames=29 ms=481 fps=60.3 p95_ms=20.2 peak_ms=21.0
+to original 2D frames=33 ms=643 fps=51.3 p95_ms=28.3 peak_ms=77.4
+FIXTURE home=true window=(1120, 630)
+2D to ready frames=37 ms=1758 fps=21.0 p95_ms=48.7 peak_ms=987.4
+board frames=29 ms=483 fps=60.0 p95_ms=20.8 peak_ms=21.1
+manual W frames=836 ms=13922 fps=60.0 p95_ms=20.0 peak_ms=34.5
+brake frames=44 ms=737 fps=59.7 p95_ms=19.5 peak_ms=30.1
+manual at (43.78938, 0.0, -4.5) min=1058 balance=48
+park frames=29 ms=483 fps=60.0 p95_ms=21.3 peak_ms=28.3
+to original 2D frames=30 ms=665 fps=45.1 p95_ms=34.9 peak_ms=86.6
+RIDE DRIVE 16 checks, 0 failures.
+
+常速选择页实走 · tests/morning_ride_play.gd timing
+1280×720
+leg out cost=2 minutes=8 at=(-43.95534, 0.0, -4.489551)
+leg in cost=2 minutes=8 at=(43.94606, 0.0, -4.467848)
+TIMING open frames=36 fps=7.2 p95_ms=985.3 peak_ms=1005.7
+TIMING preview frames=148 fps=60.0 p95_ms=19.3 peak_ms=28.1
+TIMING board frames=23 fps=60.4 p95_ms=20.0 peak_ms=28.5
+TIMING ride to office frames=939 fps=59.9 p95_ms=18.6 peak_ms=38.3
+TIMING park frames=24 fps=59.9 p95_ms=18.2 peak_ms=18.4
+TIMING enter frames=43 fps=60.0 p95_ms=18.7 peak_ms=19.2
+TIMING lobby frames=162 fps=54.5 p95_ms=24.7 peak_ms=65.8
+TIMING ride home frames=953 fps=60.0 p95_ms=18.2 peak_ms=21.1
+TIMING night frames=22 fps=34.1 p95_ms=36.8 peak_ms=83.2
+DAY PLAY failures=0
+
+1120×630
+leg out cost=2 minutes=8 at=(-43.92387, 0.0, -4.48929)
+leg in cost=2 minutes=8 at=(43.94288, 0.0, -4.467757)
+TIMING open frames=36 fps=7.2 p95_ms=963.4 peak_ms=988.1
+TIMING preview frames=147 fps=60.2 p95_ms=24.8 peak_ms=32.4
+TIMING board frames=24 fps=60.2 p95_ms=19.6 peak_ms=24.6
+TIMING ride to office frames=937 fps=59.9 p95_ms=20.7 peak_ms=36.4
+TIMING park frames=24 fps=59.3 p95_ms=19.8 peak_ms=20.1
+TIMING enter frames=42 fps=60.8 p95_ms=18.4 peak_ms=22.7
+TIMING lobby frames=160 fps=53.9 p95_ms=24.2 peak_ms=70.6
+TIMING ride home frames=945 fps=59.6 p95_ms=21.4 peak_ms=37.9
+TIMING night frames=23 fps=34.6 p95_ms=41.0 peak_ms=76.2
+DAY PLAY failures=0
+
+录制 · tests/morning_ride_play.gd · 1280×720 · 24 fps · H.264 无声
+从玄关选择开始，连续保存到回到住宅。固定步长只展示操作，加载耗时以常速测试为准。
+DAY PLAY failures=0
+duration 101.08333333333333 dimensions (1280.0, 720.0) fps 24.0
+最终游戏画面 19:00 到家。一二 146 币，布布 18 币。两程分别各消耗 2 币和 8 分钟。
+75e3280ba12f217fa8f57ffbbeec4362a4615fba34c88c58b63e01404fbee04c  docs/morning/commute/wrap/commute.mp4

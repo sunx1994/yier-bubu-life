@@ -1,0 +1,10 @@
+Godot 4.8 stable | T2 wrap | isolated temp save and album
+Headless
+MEADOW WRAP 94 checks, 0 failures.
+TEMP /var/folders/_z/fhkmddfn27j8653hflqjd7380000gn/T/meadow-wrap-46665-1489923
+
+Windowed 1120x630 | Compatibility | AMD Radeon Pro 5300M
+MEADOW WRAP 107 checks, 0 failures.
+TEMP /var/folders/_z/fhkmddfn27j8653hflqjd7380000gn/T/meadow-wrap-46739-4178637
+ERROR: Texture with GL ID of 173: leaked 5460 bytes.
+ERROR: Texture with GL ID of 174: leaked 5460 bytes.

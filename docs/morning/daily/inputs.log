@@ -1,0 +1,71 @@
+Godot 4.8 / fixed step 24. Capture counter resumes after work.
+64377 click wake_pair 07:35 home none none
+64459 awake
+18 before
+18 click style_open 07:35 home none none
+41 open
+41 click style_pick_1 07:35 home none none
+64 pick_1
+64 click style_who_1 07:35 home none none
+87 who_1
+87 click style_pick_3 07:35 home none none
+127 pick_3
+127 click style_walk 07:35 home none none
+167 walk
+167 click style_save 07:35 home none none
+207 save
+207 click greet_pair 07:35 home none none
+216 click embrace 07:35 home none none
+334 hug
+334 click wash 07:35 home none none
+468 wash
+468 click breakfast 07:50 home none none
+495 breakfast
+495 click share_meal 07:50 home none none
+522 share_meal
+675 click out 08:10 home none none
+710 out
+710 click leave_pair 08:10 home none none
+737 leave_pair
+773 street
+816 pavement
+859 pavement
+859 click ride_start 08:16 street none none
+933 outside
+933 click ride_board 08:16 street none none
+1008 helmets
+1008 click ride_back 08:16 street none none
+1058 street_again
+1058 click guide 08:16 street none none
+1251 click lift 08:40 lobby none none
+1310 click work 08:45 office none none
+1376 click pair_switch 08:45 office none none
+1385 click pair_order 08:45 office pickup none
+1394 click pair_pick 08:45 office pickup none
+1529 click pair_drop 11:32 office deliver none
+1664 click pair_meet 11:47 office paid booked
+1673 click pair_switch 11:47 office paid booked
+1682 click meeting 11:47 office paid booked
+1766 click lunch 12:02 office paid booked
+1864 click work 12:47 office paid booked
+1996 click director 15:02 office paid booked
+2079 click team 15:02 office paid booked
+2181 click work 15:17 office paid booked
+2280 click leave 17:32 office paid booked
+1095 reunion
+1095 click guide 17:32 street paid met
+1318 home
+1318 click night_sofa 19:00 night paid home
+1432 lean
+1547 rested
+1547 click night_bed 19:20 night paid home
+1633 pajamas
+1686 goodnight
+1686 click night_tuck 19:20 night paid home
+1840 quilt
+1840 click next 07:30 bed none none
+1882 morning
+1882 click wake_pair 07:35 home none none
+2034 tomorrow
+DAILY PLAY 2034 frames
+DAY PLAY failures=0

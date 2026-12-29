@@ -1,0 +1,52 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+259 start bed  0 (11.125, 4.375) (12.5, 4.25)
+259 click care_start 07:35 home none none
+330 click wash 07:35 home none none
+445 click out 07:50 home none none
+490 click leave_pair 07:50 home none none
+533 click guide 07:50 street none none
+726 click lift 08:14 lobby none none
+785 click work 08:19 office none none
+901 click meeting 10:54 office none none
+985 click lunch 11:09 office none none
+1083 click work 11:54 office none none
+1215 click director 14:09 office none none
+1298 click team 14:09 office none none
+1361 click work 14:24 office none none
+1517 office office  0 (5.125, 2.625) (3.25, 6.375)
+21 click leave 17:30 office none none
+116 gate street  0 (5.125, 2.625) (7.625, 1.875)
+116 click care_ask 17:30 street none met
+150 notice street  0 (5.125, 2.625) (7.625, 1.875)
+205 reply street  0 (5.125, 2.625) (7.625, 1.875)
+205 click care_walk 17:30 street none met
+264 walk street  0 (5.125, 2.625) (7.625, 1.875)
+505 home night  0 (5.125, 2.625) (6.5, 1.625)
+505 click care_sit 19:00 night none home
+605 ask night  0 (5.875, 4.75) (10.0, 4.75)
+659 choice night  0 (5.875, 4.75) (10.0, 4.75)
+659 click care_space 19:00 night none home
+697 blanket night  0 (5.875, 4.75) (10.0, 4.75)
+766 covered night  0 (5.875, 4.75) (10.0, 4.75)
+766 click care_quiet 19:00 night none home
+824 rest night  0 (5.875, 4.75) (10.0, 4.75)
+884 peace night  0 (5.875, 4.75) (10.0, 4.75)
+884 click care_done 19:00 night none home
+962 after night  0 (5.875, 4.75) (10.0, 4.75)
+962 click dinner 19:20 night none home
+971 click share_meal 19:20 night none home
+1059 dinner night dinner 0 (0.625, 3.375) (4.5, 3.375)
+1136 evening night  0 (0.625, 3.375) (4.5, 3.375)
+1136 click night_bed 19:50 night none home
+1341 bed night  8 (11.125, 4.375) (12.5, 4.25)
+1341 click night_tuck 19:50 night none home
+1427 quilt night sleep 0 (11.125, 4.375) (12.5, 4.25)
+1473 click next 07:30 bed none none
+1502 morning bed  0 (11.125, 4.375) (12.5, 4.25)
+1502 click wake_pair 07:35 home none none
+1565 stretch home wake 0 (11.125, 4.375) (12.5, 4.25)
+1634 tomorrow home  0 (11.125, 4.375) (12.5, 4.25)
+COMFORT PLAY 1634 frames, 07:35 150 0 { "day": 4, "mood": "easy", "heard": false, "water": false, "close": false }
+DAY PLAY failures=0

@@ -1,0 +1,69 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+229 click wake_pair 07:35 home none none
+300 click terrace_swap 07:35 home none none
+309 click style_open 07:35 home none none
+318 click style_pick_1 07:35 home none none
+327 click style_who_1 07:35 home none none
+336 click style_pick_2 07:35 home none none
+360 matching home  0 (11.125, 4.375) (12.5, 4.25)
+360 click style_save 07:35 home none none
+369 click wash 07:35 home none none
+484 click breakfast 07:50 home none none
+493 click share_meal 07:50 home none none
+673 click out 08:10 home none none
+690 click leave_pair 08:10 home none none
+726 click guide 08:10 street none none
+919 click lift 08:34 lobby none none
+978 click work 08:39 office none none
+1044 click pair_switch 08:39 office none none
+1053 click pair_order 08:39 office pickup none
+1062 click pair_pick 08:39 office pickup none
+1197 click pair_drop 11:26 office deliver none
+1332 click pair_meet 11:41 office paid booked
+1341 click pair_switch 11:41 office paid booked
+1350 click meeting 11:41 office paid booked
+1434 click lunch 11:56 office paid booked
+1532 click work 12:41 office paid booked
+1664 click director 14:56 office paid booked
+1747 click team 14:56 office paid booked
+1849 click work 15:11 office paid booked
+29 office office  0 (5.125, 2.625) (3.25, 6.375)
+29 click leave 17:30 office paid booked
+130 meet street  0 (5.125, 2.625) (7.625, 1.875)
+130 click walk_start 17:30 street paid met
+181 arrival street  0 (5.125, 2.625) (7.625, 1.875)
+181 click walk_hand 17:30 street paid met
+224 hold street  0 (5.125, 2.625) (7.625, 1.875)
+224 click walk_go 17:30 street paid met
+283 walk street  0 (5.125, 2.625) (7.625, 1.875)
+283 click walk_view 17:30 street paid met
+332 bridge street  0 (5.125, 2.625) (7.625, 1.875)
+332 click walk_view 17:30 street paid met
+341 click walk_hand 17:30 street paid met
+378 release street  0 (5.125, 2.625) (7.625, 1.875)
+378 click walk_hand 17:33 street paid met
+421 again street  0 (5.125, 2.625) (7.625, 1.875)
+491 bench street  0 (5.125, 2.625) (7.625, 1.875)
+491 click walk_sit 17:33 street paid met
+588 seated street  0 (5.125, 2.625) (7.625, 1.875)
+588 click walk_talk 17:33 street paid met
+625 chat street  0 (5.125, 2.625) (7.625, 1.875)
+694 reply street  0 (5.125, 2.625) (7.625, 1.875)
+694 click walk_photo 17:33 street paid met
+721 click walk_pose 17:33 street paid met
+750 smile street  0 (5.125, 2.625) (7.625, 1.875)
+750 click walk_snap 17:33 street paid met
+783 saved street  0 (5.125, 2.625) (7.625, 1.875)
+783 click walk_photo 17:33 street paid met
+792 click walk_up 17:33 street paid met
+876 leaving street  0 (5.125, 2.625) (7.625, 1.875)
+876 click walk_home 17:33 street paid met
+913 street street  0 (5.125, 2.625) (7.625, 1.875)
+1132 home night  0 (5.125, 2.625) (6.5, 1.625)
+River 19:00  Yier 150  Bubu 18
+1132 click style_open 19:00 night paid home
+1155 reopen night  0 (5.125, 2.625) (6.5, 1.625)
+1155 click style_cancel 19:00 night paid home
+DAY PLAY failures=0

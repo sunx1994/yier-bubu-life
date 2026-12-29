@@ -1,0 +1,64 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+407 load night  0 (5.875, 4.75) (10.0, 4.75)
+407 click terrace_swap 08:17 night none none
+30 before night  0 (5.875, 4.75) (10.0, 4.75)
+30 click nest_open 08:17 night none none
+86 book night  0 (5.875, 4.75) (10.0, 4.75)
+86 click nest_board 08:17 night none none
+108 click nest_gifts 08:17 night none none
+151 gifts night  0 (5.875, 4.75) (10.0, 4.75)
+186 cart (3.0, 7.0) 要给洗手台留条路
+205 blocked_drag night  0 (5.875, 4.75) (10.0, 4.75)
+225 blocked night  0 (5.875, 4.75) (10.0, 4.75)
+260 rug (17.5, 6.5) 
+279 rug_drag night  0 (5.875, 4.75) (10.0, 4.75)
+299 rug night  0 (5.875, 4.75) (10.0, 4.75)
+299 click nest_color_rug_0 08:17 night none none
+327 mint night  0 (5.875, 4.75) (10.0, 4.75)
+362 cart (18.25, 4.5) 
+381 tea_drag night  0 (5.875, 4.75) (10.0, 4.75)
+401 tea night  0 (5.875, 4.75) (10.0, 4.75)
+436 tulip (18.5, 8.25) 
+455 flowers_drag night  0 (5.875, 4.75) (10.0, 4.75)
+475 flowers night  0 (5.875, 4.75) (10.0, 4.75)
+510 cloud (9.75, 7.5) 
+529 cloud_drag night  0 (5.875, 4.75) (10.0, 4.75)
+549 cloud night  0 (5.875, 4.75) (10.0, 4.75)
+549 click nest_color_cloud_2 08:17 night none none
+579 pink night  0 (5.875, 4.75) (10.0, 4.75)
+579 click nest_store_tulip 08:17 night none none
+605 stored night  0 (5.875, 4.75) (10.0, 4.75)
+605 click nest_undo 08:17 night none none
+634 undo night  0 (5.875, 4.75) (10.0, 4.75)
+634 click nest_light 08:17 night none none
+683 night night  0 (5.875, 4.75) (10.0, 4.75)
+683 click nest_review 08:17 night none none
+720 review night  0 (5.875, 4.75) (10.0, 4.75)
+720 click nest_compare 08:17 night none none
+759 old night  0 (5.875, 4.75) (10.0, 4.75)
+759 click nest_compare 08:17 night none none
+807 new night  0 (5.875, 4.75) (10.0, 4.75)
+807 click nest_edit 08:17 night none none
+816 click nest_light 08:17 night none none
+853 day night  0 (5.875, 4.75) (10.0, 4.75)
+853 click nest_review 08:17 night none none
+890 preview night  0 (5.875, 4.75) (10.0, 4.75)
+890 click nest_yes 08:17 night none none
+935 done night  0 (5.875, 4.75) (10.0, 4.75)
+935 click nest_back 08:17 night none none
+968 after night  0 (5.875, 4.75) (10.0, 4.75)
+988 save night  0 (5.875, 4.75) (10.0, 4.75)
+1017 load_back night  0 (5.875, 4.75) (10.0, 4.75)
+1090 one night  0 (5.875, 4.75) (17.0, 6.5)
+1090 click to_bubu 08:17 night none none
+1202 both night  0 (18.125, 6.5) (17.0, 6.5)
+1202 click terrace_camera 08:17 night none none
+1249 balcony night  0 (18.125, 6.5) (17.0, 6.5)
+1249 click greet_pair 08:17 night none none
+1258 click embrace 08:17 night none none
+1299 hug night  3 (18.5, 6.25) (17.0, 6.5)
+1366 home night  0 (18.5, 6.25) (17.0, 6.5)
+CORNERS PLAY 1366 frames at 08:17
+DAY PLAY failures=0

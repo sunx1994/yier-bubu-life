@@ -1,0 +1,137 @@
+《打工熊的一天》阶段 E · 下班后，陪你去河边
+Godot 4.8 stable · Intel Mac · OpenGL Compatibility · AMD Radeon Pro 5300M
+
+阶段 D 快速复核
+working-tree · 基线 7082d63b6e14a61f087f768ba1a174223070fd70
+Cursor 收尾复核时快照 c46c78be4231b438bf17d8c4f35f4d1fef701ef8daef4aa7ebe747e2666b5cf2，进入实现前已复验相同。
+范围为 scripts/morning/ride/bar.gd、riverside.gd、tests/morning_ride_wrap.gd，3/3。两轮对照入口、输入和验证记录。未做全仓库审计。
+没有阻塞 E 的问题。自动倒回停车区时仍提示点带路，已修正 bar.gd 的提示条件。
+加强 morning_ride_wrap.gd 的两处验证。改成实际走动后再续骑，独行导航须产生位移。未用收尾测试的混合时序做性能结论。
+未重新录 D 完整往返，D 首次加载和默认机位路标仍待优化。原提交前工作区的 README.md、project.godot 修改保持原样。
+
+阶段 E 实现和边界
+入口沿用 morning.tscn。commute.gd 共用按需加载、暖色过渡和卸载。ride/stage.gd 的足下阴影构造函数改成静态供两处使用。
+stroll/pair.gd 处理步道、靠近、落座与计时。duet.gd 控制步伐与握点。pier.gd 扩展通勤河岸。stage.gd 处理跟拍、拍照与光照。bar.gd 是当前的提示层。
+步道为公司门口往返的局部散步，长约 20 米。前后走动、左右微调，有边界。选一起回家后由 2D 街道导航。运行时不写正式游戏存档。
+开工时记录的 main.tscn、project.godot、原版 scripts/*.gd 和部分早晨核心共 52 项哈希均未改变。最终录像对应的 11 个渲染与输入文件已校对。
+未覆盖所有显示器、其他硬件、完整的历史 3D 实验和长时间游玩。首次加载有停顿。固定 24 帧的演示不反映实际加载耗时。
+
+无窗口回归。散步状态和骨骼测试使用准备好的下班碰面数据与独立临时档。15/24/60 为模拟步长。
+tests/morning_stroll.gd
+15 fps · max grip error 0.00330210430548 · path 20.1955502294004
+24 fps · max grip error 0.00327402749099 · path 20.1956349061802
+60 fps · max grip error 0.00339242513292 · path 20.1956814085133
+MORNING STROLL 63 checks, 0 failures.
+tests/morning_ride.gd
+MORNING RIDE 75 checks, 0 failures.
+tests/morning_ride_wrap.gd
+MORNING_RIDE_WRAP 73 checks, 0 failures.
+tests/morning_day.gd
+MORNING DAY 39 checks, 0 failures.
+tests/morning_day_edges.gd
+MORNING DAY EDGES 28 checks, 0 failures.
+tests/morning_day_wrap.gd
+MORNING_DAY_WRAP 87 checks, 0 failures.
+tests/morning_breakfast.gd
+MORNING BREAKFAST 60 checks, 0 failures.
+tests/morning.gd
+MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+tests/run.gd
+BearDay checks finished with 0 failures.
+tests/city.gd
+City tour 1490 frames, 0 failures.
+tests/phone.gd
+Phone and calendar (headless): 0 failures.
+tests/dates.gd
+Colleague dates: 0 failures.
+tests/date_meet.gd
+Date meetup: 0 failures.
+tests/weekend.gd
+Weekend routes: 9 stores, 1825 ticks, 0 failures.
+tests/continuity.gd
+Traffic + clothing checks finished with 0 failures.
+tests/launcher.gd
+BEAR_LAUNCHER PASS / 44
+
+1120×630 有窗口正常速度 · tests/morning_stroll_input.gd · 键盘操作，起点为下班碰面测试数据
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+FIXTURE after-work walk (1120, 630)
+load 1 frames=36 ms=2954 fps=12.2 p95_ms=789.8 peak_ms=844.7
+take hands frames=55 ms=931 fps=59.1 p95_ms=20.6 peak_ms=46.6
+W+D frames=132 ms=2218 fps=59.5 p95_ms=19.9 peak_ms=45.6
+hand walk frames=273 ms=4570 fps=59.7 p95_ms=21.5 peak_ms=50.3
+release frames=54 ms=930 fps=58.1 p95_ms=23.6 peak_ms=46.4
+walk back frames=112 ms=1852 fps=60.5 p95_ms=20.3 peak_ms=32.0
+2D street frames=32 ms=690 fps=46.4 p95_ms=30.9 peak_ms=31.7
+load 2 frames=35 ms=935 fps=37.4 p95_ms=31.6 peak_ms=240.3
+take hands frames=55 ms=921 fps=59.7 p95_ms=24.3 peak_ms=35.6
+2D street frames=33 ms=709 fps=46.6 p95_ms=31.5 peak_ms=37.6
+STROLL INPUT 13 checks, 0 failures.
+
+1280×720 有窗口 · tests/morning_stroll_play.gd · 选择页开始，全程模拟点击，仅重定向合影输出目录。录制从完成工作开始，逐帧渲染，无音轨。
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+145 click wake_pair 07:35 home none none
+216 click wash 07:35 home none none
+331 click breakfast 07:50 home none none
+340 click share_meal 07:50 home none none
+494 click out 08:10 home none none
+511 click leave_pair 08:10 home none none
+547 click guide 08:10 street none none
+740 click lift 08:34 lobby none none
+799 click work 08:39 office none none
+865 click pair_switch 08:39 office none none
+874 click pair_order 08:39 office pickup none
+883 click pair_pick 08:39 office pickup none
+1018 click pair_drop 11:26 office deliver none
+1153 click pair_meet 11:41 office paid booked
+1162 click pair_switch 11:41 office paid booked
+1171 click meeting 11:41 office paid booked
+1255 click lunch 11:56 office paid booked
+1353 click work 12:41 office paid booked
+1485 click director 14:56 office paid booked
+1568 click team 14:56 office paid booked
+1670 click work 15:11 office paid booked
+29 office office  0 (5.125, 2.625) (3.25, 6.375)
+29 click leave 17:30 office paid booked
+130 meet street  0 (5.125, 2.625) (7.625, 1.875)
+130 click walk_start 17:30 street paid met
+181 arrival street  0 (5.125, 2.625) (7.625, 1.875)
+181 click walk_hand 17:30 street paid met
+224 hold street  0 (5.125, 2.625) (7.625, 1.875)
+224 click walk_go 17:30 street paid met
+283 walk street  0 (5.125, 2.625) (7.625, 1.875)
+283 click walk_view 17:30 street paid met
+332 bridge street  0 (5.125, 2.625) (7.625, 1.875)
+332 click walk_view 17:30 street paid met
+341 click walk_hand 17:30 street paid met
+378 release street  0 (5.125, 2.625) (7.625, 1.875)
+378 click walk_hand 17:33 street paid met
+421 again street  0 (5.125, 2.625) (7.625, 1.875)
+491 bench street  0 (5.125, 2.625) (7.625, 1.875)
+491 click walk_sit 17:33 street paid met
+588 seated street  0 (5.125, 2.625) (7.625, 1.875)
+588 click walk_talk 17:33 street paid met
+625 chat street  0 (5.125, 2.625) (7.625, 1.875)
+694 reply street  0 (5.125, 2.625) (7.625, 1.875)
+694 click walk_photo 17:33 street paid met
+721 click walk_pose 17:33 street paid met
+750 smile street  0 (5.125, 2.625) (7.625, 1.875)
+750 click walk_snap 17:33 street paid met
+783 saved street  0 (5.125, 2.625) (7.625, 1.875)
+783 click walk_photo 17:33 street paid met
+792 click walk_up 17:33 street paid met
+876 leaving street  0 (5.125, 2.625) (7.625, 1.875)
+876 click walk_home 17:33 street paid met
+913 street street  0 (5.125, 2.625) (7.625, 1.875)
+1132 home night  0 (5.125, 2.625) (6.5, 1.625)
+River 19:00  Yier 150  Bubu 18
+DAY PLAY failures=0
+duration 47.166666666666664 dimensions (1280.0, 720.0) fps 24.0
+
+已抽查 14 秒解码画面，核对无界面合影与录像副本。
+d5045c7c8e58f823faa96689232606d712500ebbf630238e28dc8fa40780bc05  docs/morning/stroll/stroll.mp4
+75e27f31f717a5923cb3bf75bc8843b02fa851a0336f269895c25a9aec68f105  docs/morning/stroll/photo.png

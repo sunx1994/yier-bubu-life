@@ -1,0 +1,56 @@
+阶段 G 收尾验证 · 晚安，布布
+Godot 4.8 / macOS / OpenGL Compatibility / AMD Radeon Pro 5300M
+准备数据标 FIXTURE。测试相册和存档都在临时目录，未写入玩家档。
+
+HEADLESS
+godot --headless --path . -s res://tests/morning_night_wrap.gd
+MORNING_NIGHT_WRAP 57 checks, 0 failures.
+
+godot --headless --path . -s res://tests/morning_night.gd
+MORNING NIGHT 55 checks, 0 failures.
+
+godot --headless --path . -s res://tests/morning_memories.gd
+MORNING MEMORIES 54 checks, 0 failures.
+
+godot --headless --path . -s res://tests/morning_memories_wrap.gd
+MORNING_MEMORIES_WRAP 65 checks, 0 failures.
+
+godot --headless --path . -s res://tests/morning_breakfast.gd
+MORNING BREAKFAST 60 checks, 0 failures.
+
+godot --headless --path . -s res://tests/morning_day_edges.gd
+MORNING DAY EDGES 28 checks, 0 failures.
+
+godot --headless --path . -s res://tests/flat.gd
+Connected home checks finished with 0 failures.
+
+godot --headless --path . -s res://tests/kitchen.gd
+Kitchen checks finished with 0 failures.
+
+godot --headless --path . -s res://tests/run.gd
+BearDay checks finished with 0 failures.
+
+godot --headless --path . -s res://tests/launcher.gd
+BEAR_LAUNCHER PASS / 44
+
+WINDOW · 静帧与常速性能
+godot --path . --windowed --resolution 1280x720 --audio-driver Dummy -s res://tests/morning_night_wrap.gd -- docs/morning/night/wrap
+night_home_1280  fps=35.8  peak_ms=34.3  frames=72
+lean_1280  fps=60.7  peak_ms=31.8  frames=122
+dream_1120  fps=60.7  peak_ms=31.4  frames=122
+MORNING_NIGHT_WRAP 71 checks, 0 failures.
+静帧含 1280×720 与 1120×630。门口、相框、沙发、床边和起床提示未挡脸。
+
+WINDOW · 1120×630 选择页实走
+godot --path . --windowed --resolution 1120x630 --audio-driver Dummy --fixed-fps 24 -s res://tests/morning_night_play.gd -- docs/morning/night/wrap/play_1120
+River 19:00  Yier 150  Bubu 18
+晚饭后 click night_sofa 19:30
+沙发后 click night_bed 19:50
+MEMORIES 1098 frames at 24 fps
+DAY PLAY failures=0
+实走截图见 play_1120/。固定 24 fps 只用于截图，不代表实际性能。
+
+NOTE
+1280 连续录像复用 docs/morning/night/goodnight.mp4，未重录长视频。
+准备数据次晨静帧出现 F3 提示，是同轮补测留下的临时档。实走 morning.png 无此提示。
+未提交，未推送，未进入阶段 H。

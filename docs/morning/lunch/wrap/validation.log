@@ -1,0 +1,33 @@
+阶段 J Cursor 收尾验证
+Godot Engine v4.8.stable.official.6b1d9928d
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - AMD Radeon Pro 5300M
+
+无窗口回归
+tests/morning_lunch.gd            LUNCH 82 checks, 0 failures.
+tests/morning_lunch_wrap.gd       MORNING_LUNCH_WRAP 128 checks, 0 failures.
+tests/morning_sunday.gd           SUNDAY 68 checks, 0 failures.
+tests/morning_breakfast.gd        MORNING BREAKFAST 60 checks, 0 failures.
+tests/morning_day.gd              MORNING DAY 39 checks, 0 failures.
+tests/phone.gd                    Phone and calendar (headless): 0 failures.
+tests/hq.gd                       Office tour 1202 frames / 0 failures
+tests/kitchen.gd                  Kitchen checks finished with 0 failures.
+tests/morning.gd                  MORNING 40 checks, 0 failures.
+
+有窗口补测与常速帧率
+tests/morning_lunch_wrap.gd -- docs/morning/lunch/wrap
+  MORNING_LUNCH_WRAP 158 checks, 0 failures.
+  choose_1280  fps=60.8  peak_ms=34.5  frames=122
+  phone_1120   fps=60.8  peak_ms=24.9  frames=122
+
+实机点击
+tests/morning_lunch_play.gd 1280×720  --fixed-fps 24 force
+  DAY PLAY failures=0
+  第一天共同装煎蛋饭团，拍照后吃完，last_bento.photo=true
+tests/morning_lunch_play.gd 1120×630  --fixed-fps 24 force
+  DAY PLAY failures=0
+  同一条短路线，failures=0
+
+复现
+Godot --headless --path . -s res://tests/morning_lunch_wrap.gd
+Godot --path . --windowed --resolution 1280x720 --audio-driver Dummy -s res://tests/morning_lunch_wrap.gd -- docs/morning/lunch/wrap
+Godot --path . --disable-render-loop --windowed --resolution 1280x720 --audio-driver Dummy --fixed-fps 24 -s res://tests/morning_lunch_play.gd -- docs/morning/lunch/wrap/play_1280 force

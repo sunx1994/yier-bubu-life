@@ -1,0 +1,76 @@
+《打工熊的一天》阶段 E 收尾 · 下班后，陪你去河边
+Godot 4.8 stable · macOS Intel · OpenGL 4.1 Compatibility · Radeon Pro 5300M
+入口仍为 F5 →「早安，布布」。未改 commute.gd、pair.gd、duet.gd、stage.gd。
+未覆盖 docs/morning/stroll/ 原有材料。未提交、未推送。
+
+无窗口回归
+tests/morning_stroll_wrap.gd  MORNING_STROLL_WRAP 44 checks, 0 failures.
+tests/morning_stroll.gd  MORNING STROLL 63 checks, 0 failures.
+tests/morning_ride.gd  MORNING RIDE 75 checks, 0 failures.
+tests/morning_ride_wrap.gd  MORNING_RIDE_WRAP 73 checks, 0 failures.
+tests/morning_day.gd  MORNING DAY 39 checks, 0 failures.
+tests/morning_day_edges.gd  MORNING DAY EDGES 28 checks, 0 failures.
+tests/morning_day_wrap.gd  MORNING_DAY_WRAP 87 checks, 0 failures.
+tests/morning_breakfast.gd  MORNING BREAKFAST 60 checks, 0 failures.
+tests/morning.gd  MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+tests/morning_wrap.gd  MORNING_WRAP 49 checks, 0 failures.
+tests/launcher.gd  BEAR_LAUNCHER PASS / 44
+tests/run.gd  BearDay checks finished with 0 failures.
+tests/hq.gd  Office tour 1202 frames / 0 failures
+tests/phone.gd  Phone and calendar (headless): 0 failures.
+tests/dates.gd  Colleague dates: 0 failures.
+tests/date_meet.gd  Date meetup: 0 failures.
+tests/weekend.gd  Weekend routes: 9 stores, 1825 ticks, 0 failures.
+tests/city.gd  City tour 1490 frames, 0 failures.
+tests/continuity.gd  Traffic + clothing checks finished with 0 failures.
+
+有窗口
+tests/morning_stroll_wrap.gd  1280×720 静帧  MORNING_STROLL_WRAP 54 checks, 0 failures.
+tests/morning_stroll_play.gd  1280×720 固定 24 fps 仅用于截图  DAY PLAY failures=0
+tests/morning_stroll_play.gd  1120×630 固定 24 fps 仅用于截图  DAY PLAY failures=0
+tests/morning_stroll_play.gd  1280×720 常速  DAY PLAY failures=0  River 19:00  Yier 150  Bubu 18
+tests/morning_stroll_play.gd  1120×630 常速  DAY PLAY failures=0  River 19:00  Yier 150  Bubu 18
+tests/morning_stroll_input.gd  1280×720  STROLL INPUT 13 checks, 0 failures.
+tests/morning_stroll_input.gd  1120×630  STROLL INPUT 13 checks, 0 failures.
+
+常速键盘 · tests/morning_stroll_input.gd
+起点为下班碰面准备数据。真实窗口按 H、W、D、S、K。
+
+1280×720
+FIXTURE after-work walk (1280, 720)
+load 1 frames=37 ms=3156 fps=11.7 p95_ms=821.0 peak_ms=974.8
+take hands frames=56 ms=931 fps=60.1 p95_ms=20.6 peak_ms=29.2
+W+D frames=133 ms=2212 fps=60.1 p95_ms=20.6 peak_ms=29.9
+hand walk frames=273 ms=4607 fps=59.3 p95_ms=24.3 peak_ms=36.9
+release frames=56 ms=924 fps=60.6 p95_ms=24.0 peak_ms=25.7
+walk back frames=111 ms=1868 fps=59.4 p95_ms=29.7 peak_ms=40.6
+2D street frames=32 ms=688 fps=46.5 p95_ms=33.2 peak_ms=33.5
+load 2 frames=35 ms=930 fps=37.6 p95_ms=31.6 peak_ms=266.4
+take hands frames=56 ms=955 fps=58.6 p95_ms=24.5 peak_ms=29.7
+2D street frames=34 ms=676 fps=50.3 p95_ms=31.7 peak_ms=32.6
+STROLL INPUT 13 checks, 0 failures.
+
+1120×630
+FIXTURE after-work walk (1120, 630)
+load 1 frames=36 ms=3125 fps=11.5 p95_ms=830.5 peak_ms=959.7
+take hands frames=56 ms=933 fps=60.0 p95_ms=23.0 peak_ms=29.3
+W+D frames=133 ms=2217 fps=60.0 p95_ms=24.3 peak_ms=31.1
+hand walk frames=275 ms=4610 fps=59.6 p95_ms=24.7 peak_ms=49.9
+release frames=56 ms=935 fps=59.9 p95_ms=24.0 peak_ms=27.0
+walk back frames=112 ms=1865 fps=60.0 p95_ms=23.7 peak_ms=27.5
+2D street frames=33 ms=679 fps=48.6 p95_ms=30.6 peak_ms=30.8
+load 2 frames=36 ms=934 fps=38.5 p95_ms=33.6 peak_ms=256.8
+take hands frames=56 ms=939 fps=59.6 p95_ms=26.7 peak_ms=29.9
+2D street frames=31 ms=665 fps=46.6 p95_ms=33.7 peak_ms=44.2
+STROLL INPUT 13 checks, 0 failures.
+
+合影段补充 · tests/morning_stroll_wrap.gd timing
+1280×720  photo fps=60.2 peak_ms=38.2  back_2d_ms 680.0  second_enter_ms 1002.8
+1120×630  photo fps=61.1 peak_ms=23.0  back_2d_ms 687.6  second_enter_ms 998.5
+
+录制 · tests/morning_stroll_play.gd · 1280×720 · 24 fps · H.264 无声
+从完成工作开始，连续保存到回到住宅。固定步长只展示操作，加载耗时以常速测试为准。
+DAY PLAY failures=0
+duration 47.166666666666664 dimensions (1280.0, 720.0) fps 24.0
+最终游戏画面 19:00 到家。一二 150 币，布布 18 币。
+b06e98f65cb471fe7383bb56bb3e773111a0e6949c968f8c5c84279ac5bfa69c  docs/morning/stroll/wrap/stroll.mp4

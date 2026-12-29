@@ -1,0 +1,50 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+237 click wake_pair 07:35 home none none
+313 click style_open 07:35 home none none
+327 click style_pick_1 07:35 home none none
+341 click style_save 07:35 home none none
+355 click wash 07:35 home none none
+475 click out 07:50 home none none
+525 click leave_pair 07:50 home none none
+568 click guide 07:50 street none none
+766 click lift 08:14 lobby none none
+41 office office  0 (5.125, 2.625) (7.625, 1.875)
+41 click sky_open 08:19 office none none
+89 tower office  0 (5.125, 2.625) (7.625, 1.875)
+135 side office  0 (5.125, 2.625) (7.625, 1.875)
+135 click sky_2 08:19 office none none
+175 Studio office  0 (5.125, 2.625) (7.625, 1.875)
+175 click sky_more 08:19 office none none
+219 walk2 office  0 (5.125, 2.625) (7.625, 1.875)
+269 detail2 office  0 (5.125, 2.625) (7.625, 1.875)
+269 click sky_1 08:19 office none none
+309 Cafe office  0 (5.125, 2.625) (7.625, 1.875)
+309 click sky_more 08:19 office none none
+353 walk1 office  0 (5.125, 2.625) (7.625, 1.875)
+403 detail1 office  0 (5.125, 2.625) (7.625, 1.875)
+403 click sky_3 08:19 office none none
+443 Garden office  0 (5.125, 2.625) (7.625, 1.875)
+443 click sky_more 08:19 office none none
+487 walk3 office  0 (5.125, 2.625) (7.625, 1.875)
+537 detail3 office  0 (5.125, 2.625) (7.625, 1.875)
+537 click sky_more 08:19 office none none
+546 click sky_more 08:19 office none none
+555 click sky_more 08:19 office none none
+600 close office  0 (5.125, 2.625) (7.625, 1.875)
+600 click sky_0 08:19 office none none
+636 panorama office  0 (5.125, 2.625) (7.625, 1.875)
+636 click sky_exit 08:19 office none none
+666 back office  0 (5.125, 2.625) (7.625, 1.875)
+666 click work 08:19 office none none
+745 typing office work 0 (5.125, 2.625) (3.25, 6.375)
+800 first office  0 (5.125, 2.625) (3.25, 6.375)
+800 click meeting 10:54 office none none
+899 briefing office  0 (5.125, 2.625) (4.75, 3.5)
+899 click lunch 11:09 office none none
+1021 break office  0 (5.125, 2.625) (11.25, 3.125)
+1021 click rest 11:54 office none none
+1094 coffee office  0 (5.125, 2.625) (11.625, 1.625)
+OFFICE PLAY 1094 frames
+DAY PLAY failures=0

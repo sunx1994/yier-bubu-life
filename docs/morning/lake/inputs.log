@@ -1,0 +1,59 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+285 click sat_start 07:35 home none none
+361 click style_open 07:35 home none none
+375 click style_pick_1 07:35 home none none
+389 click style_who_1 07:35 home none none
+403 click style_pick_3 07:35 home none none
+417 click style_save 07:35 home none none
+431 click wash 07:35 home none none
+551 click out 07:50 home none none
+601 click leave_pair 07:50 home none none
+32 street street  0 (5.125, 2.625) (6.5, 1.625)
+32 click lake_open 07:50 street none none
+74 pier street  0 (5.125, 2.625) (6.5, 1.625)
+74 click lake_right 07:50 street none none
+83 click lake_action 07:50 street none none
+96 rowing street  0 (5.125, 2.625) (6.5, 1.625)
+122 click lake_action 07:50 street none none
+161 glide street  0 (5.125, 2.625) (6.5, 1.625)
+161 click lake_action 07:50 street none none
+200 click lake_fish 07:50 street none none
+237 rod street  0 (5.125, 2.625) (6.5, 1.625)
+237 click lake_action 07:50 street none none
+268 float street  0 (5.125, 2.625) (6.5, 1.625)
+315 bite street  0 (5.125, 2.625) (6.5, 1.625)
+315 click lake_action 07:50 street none none
+337 fish street  0 (5.125, 2.625) (6.5, 1.625)
+377 release street  0 (5.125, 2.625) (6.5, 1.625)
+377 click lake_feed 07:50 street none none
+429 ducks street  0 (5.125, 2.625) (6.5, 1.625)
+429 click lake_action 07:50 street none none
+444 toss0 street  0 (5.125, 2.625) (6.5, 1.625)
+473 eat0 street  0 (5.125, 2.625) (6.5, 1.625)
+527 gather0 street  0 (5.125, 2.625) (6.5, 1.625)
+527 click lake_action 07:50 street none none
+542 toss1 street  0 (5.125, 2.625) (6.5, 1.625)
+571 eat1 street  0 (5.125, 2.625) (6.5, 1.625)
+625 gather1 street  0 (5.125, 2.625) (6.5, 1.625)
+625 click lake_pose 07:50 street none none
+673 together street  0 (5.125, 2.625) (6.5, 1.625)
+702 click lake_pair 07:50 street none none
+740 wave street  0 (5.125, 2.625) (6.5, 1.625)
+740 click lake_pair 07:50 street none none
+780 look street  0 (5.125, 2.625) (6.5, 1.625)
+780 click lake_photo 07:50 street none none
+828 saved street  0 (5.125, 2.625) (6.5, 1.625)
+828 click lake_back 07:50 street none none
+857 back street  0 (5.125, 2.625) (6.5, 1.625)
+857 click phone 07:50 street none none
+871 click phone_album 07:50 street none none
+917 album street  0 (5.125, 2.625) (6.5, 1.625)
+917 click album_frame 07:50 street none none
+962 framed street  0 (5.125, 2.625) (6.5, 1.625)
+962 click phone_close 07:50 street none none
+988 again street  0 (5.125, 2.625) (6.5, 1.625)
+LAKE PLAY 988 frames
+988 click sat_go 07:50 street none none
+DAY PLAY failures=0

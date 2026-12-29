@@ -1,0 +1,15 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+238 click wake_pair 07:35 home none none
+349 click wash 07:35 home none none
+489 door home  0 (11.125, 4.375) (2.625, 6.875)
+489 click log_post 07:50 home none none
+525 request home  0 (11.125, 4.375) (2.625, 6.875)
+525 click log_yes 07:50 home none none
+534 click share_meal 07:50 home none none
+714 click log_post 08:10 home none none
+752 morning home  0 (0.625, 3.375) (4.5, 3.375)
+752 click log_then 08:10 home none none
+783 toast home  0 (0.625, 3.375) (4.5, 3.375)
+DAY PLAY failures=0

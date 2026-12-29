@@ -1,0 +1,64 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+257 click wake_pair 07:35 home none none
+37 bedroom home  0 (11.125, 4.375) (12.5, 4.25)
+37 click style_open 07:35 home none none
+86 wardrobe home  0 (11.125, 4.375) (12.5, 4.25)
+86 click style_pick_1 07:35 home none none
+132 berry home  0 (11.125, 4.375) (12.5, 4.25)
+132 click style_who_1 07:35 home none none
+158 switch home  0 (11.125, 4.375) (12.5, 4.25)
+158 click style_pick_2 07:35 home none none
+205 sailor home  0 (11.125, 4.375) (12.5, 4.25)
+205 click style_tab_3 07:35 home none none
+234 shoes home  0 (11.125, 4.375) (12.5, 4.25)
+234 click style_pick_3 07:35 home none none
+275 boots home  0 (11.125, 4.375) (12.5, 4.25)
+275 click style_tab_4 07:35 home none none
+300 hats home  0 (11.125, 4.375) (12.5, 4.25)
+300 click style_pick_3 07:35 home none none
+332 hat home  0 (11.125, 4.375) (12.5, 4.25)
+332 click style_tab_5 07:35 home none none
+369 bags home  0 (11.125, 4.375) (12.5, 4.25)
+369 click style_pick_1 07:35 home none none
+414 pack home  0 (11.125, 4.375) (12.5, 4.25)
+414 click style_front 07:35 home none none
+451 front home  0 (11.125, 4.375) (12.5, 4.25)
+451 click style_tab_0 07:35 home none none
+480 mixed home  0 (11.125, 4.375) (12.5, 4.25)
+480 click style_pick_3 07:35 home none none
+521 trail home  0 (11.125, 4.375) (12.5, 4.25)
+521 click style_match 07:35 home none none
+559 twins home  0 (11.125, 4.375) (12.5, 4.25)
+591 turn home  0 (11.125, 4.375) (12.5, 4.25)
+621 click style_front 07:35 home none none
+630 click style_walk 07:35 home none none
+692 walk home  0 (11.125, 4.375) (12.5, 4.25)
+692 click style_who_0 07:35 home none none
+701 click style_pick_1 07:35 home none none
+733 pair home  0 (11.125, 4.375) (12.5, 4.25)
+733 click style_hi 07:35 home none none
+768 wave home  0 (11.125, 4.375) (12.5, 4.25)
+768 click style_snap 07:35 home none none
+811 kept home  0 (11.125, 4.375) (12.5, 4.25)
+811 click style_save 07:35 home none none
+850 back home  0 (11.125, 4.375) (12.5, 4.25)
+850 click phone 07:35 home none none
+859 click phone_album 07:35 home none none
+913 album home  0 (11.125, 4.375) (12.5, 4.25)
+913 click album_frame 07:35 home none none
+948 frame home  0 (11.125, 4.375) (12.5, 4.25)
+948 click phone_close 07:35 home none none
+984 window home  0 (11.125, 4.375) (12.5, 4.25)
+984 click wash 07:35 home none none
+1099 click out 07:50 home none none
+1144 click leave_pair 07:50 home none none
+1187 click ride_start 07:50 street none none
+1251 outside street  0 (5.125, 2.625) (6.5, 1.625)
+1251 click ride_board 07:50 street none none
+1283 helmets street  0 (5.125, 2.625) (6.5, 1.625)
+1283 click ride_guide 07:50 street none none
+1412 ride street  0 (5.125, 2.625) (6.5, 1.625)
+CLOSET PLAY 1412 frames 07:52
+DAY PLAY failures=0

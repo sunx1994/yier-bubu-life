@@ -1,0 +1,48 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+255 load bed  0 (11.125, 4.375) (12.5, 4.25)
+23 bed bed  0 (11.125, 4.375) (12.5, 4.25)
+23 click wake_pair 07:35 home none none
+223 invite home  0 (11.125, 4.375) (12.5, 4.25)
+223 click sun_yes 07:35 home none none
+245 sun_yes home  0 (11.125, 4.375) (12.5, 4.25)
+245 click wash 07:35 home none none
+373 wash home  0 (11.125, 4.375) (2.625, 6.875)
+373 click out 07:50 home none none
+431 out home  7 (11.125, 4.375) (6.5, 1.625)
+431 click leave_pair 07:50 home none none
+453 leave_pair home  2 (8.521994, 2.646994) (6.5, 1.625)
+474 click sun_go 07:50 street none none
+545 sun_go store  0 (5.125, 2.625) (10.0, 8.875)
+545 click sun_table 07:56 store none none
+608 sun_table store  0 (5.125, 2.625) (14.25, 8.125)
+608 click sun_pick2 07:56 store none none
+652 sun_pick2 store  0 (5.125, 2.625) (14.25, 8.125)
+652 click sun_treat 08:08 store none none
+696 sun_treat store  0 (5.125, 2.625) (14.25, 8.125)
+696 click sun_share 08:08 store none none
+718 sun_share store  0 (5.125, 2.625) (14.25, 8.125)
+802 sweet store  0 (5.125, 2.625) (14.25, 8.125)
+802 click sun_chat 08:08 store none none
+867 chat store  0 (5.125, 2.625) (14.25, 8.125)
+867 click sun_snap 08:08 store none none
+928 photo store  0 (5.125, 2.625) (14.25, 8.125)
+928 click sun_leave 08:08 street none none
+942 click sat_home 08:08 street none none
+1039 home night  0 (5.125, 2.625) (6.5, 1.625)
+1039 click log_post 08:14 night none none
+1123 pair night  0 (5.125, 2.625) (6.5, 1.625)
+1123 click log_now 08:14 night none none
+1216 answer night  0 (5.125, 2.625) (6.5, 1.625)
+1216 click log_close 08:14 night none none
+1225 click log_open 08:14 night none none
+1280 entry night  0 (5.125, 2.625) (6.5, 1.625)
+1280 click log_prev 08:14 night none none
+1330 past night  0 (5.125, 2.625) (6.5, 1.625)
+1330 click log_link 08:14 night none none
+1402 kept night  0 (5.125, 2.625) (6.5, 1.625)
+STARS PLAY 1402 frames { 14: { "origin": 7, "kind": "cafe", "reply": "now" } }
+1402 click log_close 08:14 night none none
+1411 click log_close 08:14 night none none
+DAY PLAY failures=0

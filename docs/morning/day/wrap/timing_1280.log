@@ -1,0 +1,42 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+93 click wake_pair 07:35 home none none
+245 click wash 07:35 home none none
+450 click breakfast 07:50 home none none
+459 click share_meal 07:50 home none none
+761 click out 08:10 home none none
+789 click leave_pair 08:10 home none none
+864 click guide 08:10 street none none
+1150 click lift 08:34 lobby none none
+1316 office office  0 (5.125, 2.625) (7.625, 1.875)
+1316 click work 08:39 office none none
+1400 typing office work 0 (5.125, 2.625) (3.25, 6.375)
+1400 click pair_switch 08:39 office none none
+1437 order office work 0 (5.125, 2.625) (3.25, 6.375)
+1437 click pair_order 08:39 office pickup none
+1470 accepted office work 0 (5.125, 2.625) (3.25, 6.375)
+1470 click pair_pick 08:39 office pickup none
+1523 walking office  0 (5.125, 2.625) (3.25, 6.375)
+1703 cafe office  0 (5.125, 2.625) (3.25, 6.375)
+1703 click pair_drop 11:29 office deliver none
+1756 carrying office  0 (5.125, 2.625) (3.25, 6.375)
+1931 paid office  0 (5.125, 2.625) (3.25, 6.375)
+1931 click pair_meet 11:44 office paid booked
+1976 booked office  0 (5.125, 2.625) (3.25, 6.375)
+1976 click pair_switch 11:44 office paid booked
+2009 resume office  0 (5.125, 2.625) (3.25, 6.375)
+2009 click meeting 11:44 office paid booked
+2174 click lunch 11:59 office paid booked
+2347 click work 12:44 office paid booked
+2594 click director 14:59 office paid booked
+2721 click team 14:59 office paid booked
+2908 click work 15:14 office paid booked
+3106 click leave 17:30 office paid booked
+3266 reunion street  0 (5.125, 2.625) (7.625, 1.875)
+3266 click guide 17:30 street paid met
+3590 home night  0 (5.125, 2.625) (6.5, 1.625)
+3590 click sleep 19:00 night paid home
+3760 click next 07:30 bed none none
+3786 tomorrow bed  0 (5.875, 5.375) (12.5, 4.25)
+DAY PLAY failures=0

@@ -1,0 +1,66 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+245 click sat_start 07:35 home none none
+321 click wash 07:35 home none none
+441 click out 07:50 home none none
+491 click leave_pair 07:50 home none none
+534 click sat_go 07:50 street none none
+37 mall mall  0 (5.125, 2.625) (10.0, 9.125)
+37 click visit_cloth 08:38 mall none none
+154 entry store  0 (5.125, 2.625) (10.0, 8.875)
+154 click style_open 08:38 store none none
+213 hat store  0 (5.125, 2.625) (10.0, 8.875)
+213 click style_tab_0 08:38 store none none
+255 rabbit store  0 (5.125, 2.625) (10.0, 8.875)
+255 click style_walk 08:38 store none none
+297 walk store  0 (5.125, 2.625) (10.0, 8.875)
+297 click style_tab_4 08:38 store none none
+329 ears store  0 (5.125, 2.625) (10.0, 8.875)
+329 click style_gift 08:38 store none none
+375 voucher store  0 (5.125, 2.625) (10.0, 8.875)
+375 click style_pay 08:38 store none none
+402 first store  0 (5.125, 2.625) (10.0, 8.875)
+474 received store  0 (5.125, 2.625) (10.0, 8.875)
+474 click style_more 08:38 store none none
+513 complete store  0 (5.125, 2.625) (10.0, 8.875)
+513 click style_self 08:38 store none none
+552 pay store  0 (5.125, 2.625) (10.0, 8.875)
+552 click style_pay 08:38 store none none
+649 bought store  0 (5.125, 2.625) (10.0, 8.875)
+649 click style_other 08:38 store none none
+686 fern store  0 (5.125, 2.625) (10.0, 8.875)
+686 click style_pick_4 08:38 store none none
+726 twins store  0 (5.125, 2.625) (10.0, 8.875)
+726 click style_pick_5 08:38 store none none
+761 deer store  0 (5.125, 2.625) (10.0, 8.875)
+761 click style_gift 08:38 store none none
+803 gift store  0 (5.125, 2.625) (10.0, 8.875)
+803 click style_pay 08:38 store none none
+829 second store  0 (5.125, 2.625) (10.0, 8.875)
+906 thanks store  0 (5.125, 2.625) (10.0, 8.875)
+906 click style_more 08:38 store none none
+930 owned store  0 (5.125, 2.625) (10.0, 8.875)
+930 click style_hi 08:38 store none none
+960 pair store  0 (5.125, 2.625) (10.0, 8.875)
+960 click style_snap 08:38 store none none
+998 printed store  0 (5.125, 2.625) (10.0, 8.875)
+998 click style_cancel 08:38 store none none
+1030 shop store  0 (5.125, 2.625) (10.0, 8.875)
+1030 click shop_exit 08:38 mall none none
+1044 click mall_exit 08:38 mall none none
+1127 click sat_home 08:38 street none none
+1607 home night  0 (5.125, 2.625) (6.5, 1.625)
+1639 save night  0 (5.125, 2.625) (6.5, 1.625)
+1639 click style_open 09:29 night none none
+1680 closet night  0 (5.125, 2.625) (6.5, 1.625)
+1680 click style_tab_4 09:29 night none none
+1716 yier night  0 (5.125, 2.625) (6.5, 1.625)
+1716 click style_who_1 09:29 night none none
+1750 bubu night  0 (5.125, 2.625) (6.5, 1.625)
+1750 click style_tab_0 09:29 night none none
+1795 sets night  0 (5.125, 2.625) (6.5, 1.625)
+1795 click style_cancel 09:29 night none none
+1827 bedroom night  0 (5.125, 2.625) (6.5, 1.625)
+BOUTIQUE PLAY 1827 frames, Yier 18 Bubu 0 bought 8 pieces at 09:29
+DAY PLAY failures=0

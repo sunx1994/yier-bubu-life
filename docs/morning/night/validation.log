@@ -1,0 +1,147 @@
+阶段 G · 晚安，布布
+Godot 4.8 · 原版房间 + 55 张双熊透明姿态。测试档和相册使用临时目录。
+
+阶段 F 复核
+损坏的相册记录静默回退。共餐入座前保留邀请者，布布的对话可触发。实走检查等待晚饭完成。
+
+无窗口检查，使用 --headless --path . -s res://tests/<name>.gd
+morning_night  MORNING NIGHT 55 checks, 0 failures.
+morning_memories  MORNING MEMORIES 54 checks, 0 failures.
+morning_memories_wrap  MORNING_MEMORIES_WRAP 65 checks, 0 failures.
+morning_breakfast  MORNING BREAKFAST 60 checks, 0 failures.
+morning_day  MORNING DAY 39 checks, 0 failures.
+morning_day_edges  MORNING DAY EDGES 28 checks, 0 failures.
+morning_day_wrap  MORNING_DAY_WRAP 87 checks, 0 failures.
+morning_stroll  MORNING STROLL 63 checks, 0 failures.
+morning_ride  MORNING RIDE 75 checks, 0 failures.
+morning  MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+flat  Connected home checks finished with 0 failures.
+kitchen  Kitchen checks finished with 0 failures.
+run  BearDay checks finished with 0 failures.
+continuity  Traffic + clothing checks finished with 0 failures.
+phone  Phone and calendar (headless): 0 failures.
+weekend  Weekend routes: 9 stores, 1825 ticks, 0 failures.
+launcher  BEAR_LAUNCHER PASS / 44
+
+阶段 F 窗口复核（临时相册样本）
+MORNING_MEMORIES_WRAP 85 checks, 0 failures.
+
+阶段 F 1120×630 实走，未设置 --fixed-fps，普通睡觉分支，摘录 tests/morning_memories_play.gd
+1107 click share_meal 19:00 night paid home
+1304 fed night  0 (0.625, 3.375) (4.5, 3.375)
+1304 click sleep 19:30 night paid home
+1434 click next 07:30 bed none none
+1593 tomorrow home  0 (5.875, 5.375) (12.5, 4.25)
+DAY PLAY failures=0
+
+阶段 G 1280×720 连续实机，启动页真实鼠标事件驱动，录制从晚饭选择起，全程无快进或插帧。
+Godot --path . --disable-render-loop --windowed --resolution 1280x720 --audio-driver Dummy --fixed-fps 24 -s res://tests/morning_night_play.gd -- <新的临时目录> movie force
+输出为连续 JPEG 帧，H.264 静音编码。固定帧率用于录制，不能用作性能指标。
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+193 click wake_pair 07:35 home none none
+264 click wash 07:35 home none none
+379 click breakfast 07:50 home none none
+388 click share_meal 07:50 home none none
+542 click out 08:10 home none none
+559 click leave_pair 08:10 home none none
+595 click guide 08:10 street none none
+788 click lift 08:34 lobby none none
+847 click work 08:39 office none none
+913 click pair_switch 08:39 office none none
+922 click pair_order 08:39 office pickup none
+931 click pair_pick 08:39 office pickup none
+1066 click pair_drop 11:26 office deliver none
+1201 click pair_meet 11:41 office paid booked
+1210 click pair_switch 11:41 office paid booked
+1219 click meeting 11:41 office paid booked
+1303 click lunch 11:56 office paid booked
+1401 click work 12:41 office paid booked
+1533 click director 14:56 office paid booked
+1616 click team 14:56 office paid booked
+1718 click work 15:11 office paid booked
+29 office office  0 (5.125, 2.625) (3.25, 6.375)
+29 click leave 17:30 office paid booked
+130 meet street  0 (5.125, 2.625) (7.625, 1.875)
+130 click walk_start 17:30 street paid met
+181 arrival street  0 (5.125, 2.625) (7.625, 1.875)
+181 click walk_hand 17:30 street paid met
+224 hold street  0 (5.125, 2.625) (7.625, 1.875)
+224 click walk_go 17:30 street paid met
+283 walk street  0 (5.125, 2.625) (7.625, 1.875)
+283 click walk_view 17:30 street paid met
+332 bridge street  0 (5.125, 2.625) (7.625, 1.875)
+332 click walk_view 17:30 street paid met
+341 click walk_hand 17:30 street paid met
+378 release street  0 (5.125, 2.625) (7.625, 1.875)
+378 click walk_hand 17:33 street paid met
+421 again street  0 (5.125, 2.625) (7.625, 1.875)
+491 bench street  0 (5.125, 2.625) (7.625, 1.875)
+491 click walk_sit 17:33 street paid met
+588 seated street  0 (5.125, 2.625) (7.625, 1.875)
+0 click walk_talk 17:33 street paid met
+37 chat street  0 (5.125, 2.625) (7.625, 1.875)
+106 reply street  0 (5.125, 2.625) (7.625, 1.875)
+106 click walk_photo 17:33 street paid met
+133 click walk_snap 17:33 street paid met
+160 click walk_pose 17:33 street paid met
+189 smile street  0 (5.125, 2.625) (7.625, 1.875)
+189 click walk_snap 17:33 street paid met
+222 saved street  0 (5.125, 2.625) (7.625, 1.875)
+222 click walk_photo 17:33 street paid met
+231 click walk_up 17:33 street paid met
+315 leaving street  0 (5.125, 2.625) (7.625, 1.875)
+315 click walk_home 17:33 street paid met
+352 street street  0 (5.125, 2.625) (7.625, 1.875)
+571 home night  0 (5.125, 2.625) (6.5, 1.625)
+River 19:00  Yier 150  Bubu 18
+571 click phone 19:00 night paid home
+603 phone night  0 (5.125, 2.625) (6.5, 1.625)
+603 click phone_album 19:00 night paid home
+646 album night  0 (5.125, 2.625) (6.5, 1.625)
+646 click album_prev 19:00 night paid home
+678 other night  0 (5.125, 2.625) (6.5, 1.625)
+678 click album_next 19:00 night paid home
+705 click album_star 19:00 night paid home
+732 click album_frame 19:00 night paid home
+770 pinned night  0 (5.125, 2.625) (6.5, 1.625)
+770 click phone_close 19:00 night paid home
+818 frame night  0 (5.125, 2.625) (6.5, 1.625)
+818 click frame_album 19:00 night paid home
+853 reopen night  0 (5.125, 2.625) (6.5, 1.625)
+853 click phone_close 19:00 night paid home
+886 click dinner 19:00 night paid home
+924 invite night  6 (5.125, 2.625) (6.5, 1.625)
+19 choice night  6 (5.125, 2.625) (6.5, 1.625)
+19 click share_meal 19:00 night paid home
+94 dinner night dinner 0 (0.625, 3.375) (4.5, 3.375)
+131 talk night dinner 0 (0.625, 3.375) (4.5, 3.375)
+202 fed night  0 (0.625, 3.375) (4.5, 3.375)
+202 click night_sofa 19:30 night paid home
+294 sofa night relax 0 (5.875, 4.75) (10.0, 4.75)
+335 lean night relax 0 (5.875, 4.75) (10.0, 4.75)
+452 evening night  0 (5.875, 4.75) (10.0, 4.75)
+452 click night_bed 19:50 night paid home
+540 hug night  3 (11.125, 4.375) (12.5, 4.25)
+609 goodnight night  8 (11.125, 4.375) (12.5, 4.25)
+609 click night_again 19:50 night paid home
+709 click night_tuck 19:50 night paid home
+757 lay night sleep 0 (11.125, 4.375) (12.5, 4.25)
+789 quilt night sleep 0 (11.125, 4.375) (12.5, 4.25)
+814 dream night sleep 0 (11.125, 4.375) (12.5, 4.25)
+869 report report  0 (11.125, 4.375) (12.5, 4.25)
+869 click next 07:30 bed none none
+919 morning bed  0 (11.125, 4.375) (12.5, 4.25)
+919 click wake_pair 07:35 home none none
+983 stretch home wake 0 (11.125, 4.375) (12.5, 4.25)
+1063 tomorrow home  0 (11.125, 4.375) (12.5, 4.25)
+1063 click to_bubu 07:35 home none none
+1098 bubu home  0 (11.125, 4.375) (12.5, 4.25)
+MEMORIES 1098 frames at 24 fps, selected river-2026-12-27T03-08-15-67429408-d1-m1053.png
+DAY PLAY failures=0
+duration 45.75 dimensions (1280.0, 720.0) fps 24.0
+
+保护检查
+原版入口、工程配置、原版游戏脚本、两份 Blender 源模型及住宅素材共 57 项，与本轮开始时 SHA-256 一致。
+git diff --check 通过。

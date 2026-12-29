@@ -1,0 +1,75 @@
+阶段 A · 早安，布布
+Godot 4.8 · OpenGL Compatibility · Radeon Pro 5300M
+
+原规则与互动回归
+MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+Connected home checks finished with 0 failures.
+BearDay checks finished with 0 failures.
+Phone and calendar (headless): 0 failures.
+Traffic + clothing checks finished with 0 failures.
+BEAR_LAUNCHER PASS / 44
+
+46 个原文件与本轮开始前的 SHA-256 一致，含原版主场景、项目设置、原版核心脚本、住宅与一二基础图和双熊源模型。
+
+连续录像 · 选择页起步，模拟鼠标点击，无传送、剪接或音轨。固定步长采集。
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+Window (1280, 720) Render (1280.0, 720.0)
+152 home home  0 (5.875, 5.375) (12.5, 4.25)
+182 idle home  0 (5.875, 5.375) (12.5, 4.25)
+211 switch home  0 (5.875, 5.375) (12.5, 4.25)
+244 step home  0 (5.875, 3.375) (12.5, 4.25)
+274 ask home  1 (5.875, 3.375) (12.5, 4.25)
+295 walk home  2 (9.14572, 3.125) (12.75, 4.25)
+331 turn home  3 (11.25, 4.5) (12.75, 4.25)
+357 hug home  3 (11.25, 4.5) (12.75, 4.25)
+417 release home  0 (11.25, 4.5) (12.75, 4.25)
+447 yier home  0 (11.25, 4.5) (12.75, 4.25)
+491 bathroom home  0 (11.25, 4.5) (6.760433, 6.875)
+547 wash home wash 0 (11.25, 4.5) (2.625, 6.875)
+594 washed home  0 (11.25, 4.5) (2.625, 6.875)
+688 outside street  0 (5.875, 5.375) (6.5, 1.625)
+frames=688 failures=0
+duration 28.666666666666668 dimensions (1280.0, 720.0) fps 24.0
+
+1120 × 630 同路线，等待场景加载完成再起床
+758 outside street  0 (5.875, 5.375) (6.5, 1.625)
+frames=758 failures=0
+
+正常速度，未录屏，游戏内逐段测量。每段记录平均帧率和最长帧耗时。bed 包含打开试玩的加载，outside 包含首次进入街道。1280 测试换人后直接发起拥抱，1120 还先让布布单独走动。两次测量均在最后一次按键防连击调整前。
+Window (1280, 720)
+bed  fps=47.7  peak_ms=251.6
+home  fps=51.8  peak_ms=27.1
+idle  fps=43.3  peak_ms=25.9
+switch  fps=41.7  peak_ms=27.9
+ask  fps=50.5  peak_ms=24.0
+walk  fps=52.0  peak_ms=24.4
+turn  fps=56.9  peak_ms=20.0
+hug  fps=55.3  peak_ms=20.6
+release  fps=50.6  peak_ms=43.1
+yier  fps=41.4  peak_ms=28.1
+bathroom  fps=41.4  peak_ms=30.1
+wash  fps=47.5  peak_ms=26.9
+washed  fps=46.2  peak_ms=25.7
+outside  fps=40.5  peak_ms=238.6
+frames=1321 failures=0
+Window (1120, 630)
+bed  fps=46.8  peak_ms=245.1
+home  fps=50.7  peak_ms=33.2
+idle  fps=43.0  peak_ms=41.9
+switch  fps=41.2  peak_ms=28.4
+step  fps=42.0  peak_ms=29.6
+ask  fps=50.4  peak_ms=23.0
+walk  fps=50.5  peak_ms=24.9
+turn  fps=55.5  peak_ms=33.3
+hug  fps=56.0  peak_ms=19.9
+release  fps=51.0  peak_ms=33.5
+yier  fps=41.3  peak_ms=28.3
+bathroom  fps=41.4  peak_ms=30.9
+wash  fps=47.2  peak_ms=30.1
+washed  fps=46.4  peak_ms=25.2
+outside  fps=40.3  peak_ms=235.3
+frames=1342 failures=0
+
+小窗口首轮固定步长回放等候不足，场景加载完成前测试提前退出。改为等待异步加载后复测通过。

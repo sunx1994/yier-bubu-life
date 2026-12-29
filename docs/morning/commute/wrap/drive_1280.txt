@@ -1,0 +1,22 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+FIXTURE home=false window=(1280, 720)
+2D to ready frames=40 ms=3672 fps=10.9 p95_ms=832.8 peak_ms=977.1
+board frames=28 ms=475 fps=58.9 p95_ms=19.8 peak_ms=37.9
+W down true focused true
+manual W frames=836 ms=13928 fps=60.0 p95_ms=19.5 peak_ms=26.1
+brake frames=44 ms=734 fps=60.0 p95_ms=18.8 peak_ms=20.5
+manual at (-43.7225, 0.0, -4.5) min=498 balance=48
+park frames=29 ms=479 fps=60.6 p95_ms=19.6 peak_ms=19.9
+to original 2D frames=33 ms=651 fps=50.7 p95_ms=24.9 peak_ms=75.1
+FIXTURE home=true window=(1280, 720)
+2D to ready frames=36 ms=1700 fps=21.2 p95_ms=34.6 peak_ms=1001.1
+board frames=29 ms=485 fps=59.8 p95_ms=24.6 peak_ms=33.7
+W down true focused true
+manual W frames=835 ms=13912 fps=60.0 p95_ms=20.1 peak_ms=36.0
+brake frames=44 ms=732 fps=60.1 p95_ms=18.6 peak_ms=20.3
+manual at (43.71605, 0.0, -4.5) min=1058 balance=48
+park frames=29 ms=485 fps=59.9 p95_ms=28.3 peak_ms=36.2
+to original 2D frames=29 ms=643 fps=45.1 p95_ms=35.1 peak_ms=81.9
+RIDE DRIVE 16 checks, 0 failures.

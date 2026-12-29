@@ -1,0 +1,54 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+215 start bed  0 (11.125, 4.375) (12.5, 4.25)
+215 click veg_start 07:35 home none none
+286 click wash 07:35 home none none
+401 click out 07:50 home none none
+446 click leave_pair 07:50 home none none
+489 click guide 07:50 street none none
+682 click lift 08:14 lobby none none
+741 click work 08:19 office none none
+857 click meeting 10:54 office none none
+941 click lunch 11:09 office none none
+1039 click work 11:54 office none none
+1171 click director 14:09 office none none
+1254 click team 14:09 office none none
+1356 click work 14:24 office none none
+1471 office office  0 (5.125, 2.625) (3.25, 6.375)
+21 click leave 17:30 office none none
+116 gate street  0 (5.125, 2.625) (7.625, 1.875)
+116 click veg_go 17:30 street none met
+187 market street  0 (5.125, 2.625) (7.625, 1.875)
+187 click veg_right 17:30 street none met
+199 pick street  0 (5.125, 2.625) (7.625, 1.875)
+237 second street  0 (5.125, 2.625) (7.625, 1.875)
+237 click veg_left 17:30 street none met
+283 cart street  0 (5.125, 2.625) (7.625, 1.875)
+283 click veg_bill 17:30 street none met
+325 bill street  0 (5.125, 2.625) (7.625, 1.875)
+325 click veg_yier 17:40 street none met
+371 bag street  0 (5.125, 2.625) (7.625, 1.875)
+371 click veg_home 17:40 street none met
+422 walk street  0 (5.125, 2.625) (7.625, 1.875)
+627 home night  0 (5.125, 2.625) (6.5, 1.625)
+627 click veg_cook 19:00 night none home
+652 together night  0 (3.125, 1.875) (4.375, 1.875)
+687 kitchen night  0 (3.125, 1.875) (4.375, 1.875)
+687 click veg_cut 19:00 night none home
+705 cut night  0 (3.125, 1.875) (4.375, 1.875)
+744 click veg_add 19:00 night none home
+761 pour night  0 (3.125, 1.875) (4.375, 1.875)
+792 click veg_stir 19:00 night none home
+819 pot night  0 (3.125, 1.875) (4.375, 1.875)
+878 soup night  0 (3.125, 1.875) (4.375, 1.875)
+878 click veg_serve 19:10 night none home
+941 dinner night cook 0 (0.625, 3.375) (4.5, 3.375)
+977 talk night cook 0 (0.625, 3.375) (4.5, 3.375)
+1023 after night  0 (0.625, 3.375) (4.5, 3.375)
+1023 click night_sofa 19:35 night none home
+1108 sofa night relax 0 (5.875, 4.75) (10.0, 4.75)
+1176 score night relax 0 (5.875, 4.75) (10.0, 4.75)
+1266 end night  0 (5.875, 4.75) (10.0, 4.75)
+GROCERY PLAY 1266 frames, 19:55 138 0 { &"last_soup": { "items": [1, 2], "payer": "veg_yier", "paid": (12, 0), "state": "shared", &"day": 3 } }
+DAY PLAY failures=0

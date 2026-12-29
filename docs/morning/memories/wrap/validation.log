@@ -1,0 +1,68 @@
+阶段 F 收尾验证 · 把晚霞带回家
+Godot 4.8 / macOS / OpenGL Compatibility / AMD Radeon Pro 5300M
+准备数据标 FIXTURE。测试相册和存档都在临时目录，未写入玩家 user:// 相册。
+
+HEADLESS
+godot --headless --path . -s res://tests/morning_memories_wrap.gd
+MORNING_MEMORIES_WRAP 64 checks, 0 failures.
+损坏 keepsakes.json 时 album.gd restore 仍打印 Parse JSON failed，随后按坏档忽略。
+
+godot --headless --path . -s res://tests/morning_memories.gd
+MORNING MEMORIES 54 checks, 0 failures.
+
+godot --headless --path . -s res://tests/morning_stroll.gd
+MORNING STROLL 63 checks, 0 failures.
+
+godot --headless --path . -s res://tests/morning_breakfast.gd
+MORNING BREAKFAST 60 checks, 0 failures.
+
+godot --headless --path . -s res://tests/morning_day.gd
+MORNING DAY 39 checks, 0 failures.
+
+godot --headless --path . -s res://tests/morning.gd
+MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+
+godot --headless --path . -s res://tests/flat.gd
+Tour frames 476
+Connected home checks finished with 0 failures.
+
+godot --headless --path . -s res://tests/kitchen.gd
+Kitchen checks finished with 0 failures.
+
+godot --headless --path . -s res://tests/phone.gd
+Phone and calendar (headless): 0 failures.
+
+godot --headless --path . -s res://tests/dates.gd
+Colleague dates: 0 failures.
+
+godot --headless --path . -s res://tests/weekend.gd
+Weekend routes: 9 stores, 1825 ticks, 0 failures.
+
+godot --headless --path . -s res://tests/run.gd
+BearDay checks finished with 0 failures.
+
+godot --headless --path . -s res://tests/launcher.gd
+BEAR_LAUNCHER PASS / 44
+
+WINDOW · 静帧与常速性能
+godot --path . --windowed --resolution 1280x720 --audio-driver Dummy -s res://tests/morning_memories_wrap.gd -- docs/morning/memories/wrap
+night_frame_1280  fps=38.5  peak_ms=51.9  frames=78
+album_1280  fps=44.6  peak_ms=29.6  frames=90
+dinner_1280  fps=46.0  peak_ms=26.2  frames=56
+dinner_1120  fps=46.1  peak_ms=33.1  frames=93
+MORNING_MEMORIES_WRAP 84 checks, 0 failures.
+静帧含 1280×720 与 1120×630。相册翻页按钮在照片两侧，准备图中央的脸部标记未被遮挡。
+
+WINDOW · 1120×630 选择页实走
+godot --path . --windowed --resolution 1120x630 --audio-driver Dummy --fixed-fps 24 -s res://tests/morning_memories_play.gd -- docs/morning/memories/wrap/play_1120
+River 19:00  Yier 150  Bubu 18
+晚饭后 click sleep 19:30
+MEMORIES 1337 frames at 24 fps
+DAY PLAY failures=0
+真实合影见 play_1120/album.png、pinned.png、frame.png、dinner.png、talk.png、tomorrow.png。
+固定 24 fps 只用于这条实走截图，不代表实际性能。
+
+NOTE
+未锁帧的 1120 实走曾在晚饭动画结束前触发原测试「one dinner」。同一趟随后睡觉已到 19:30。改用原测试约定的 --fixed-fps 24 后通过。
+1280 连续录像复用 docs/morning/memories/memories.mp4，未重录长视频。
+未提交，未推送，未进入阶段 G。

@@ -1,0 +1,77 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+235 start bed  0 (11.125, 4.375) (12.5, 4.25)
+235 click fri_start 07:35 home none none
+306 click wash 07:35 home none none
+421 click out 07:50 home none none
+466 click leave_pair 07:50 home none none
+509 click guide 07:50 street none none
+702 click lift 08:14 lobby none none
+761 click work 08:19 office none none
+804 click pair_switch 08:19 office none none
+813 click pair_order 08:19 office pickup none
+822 click pair_pick 08:19 office pickup none
+945 click pair_drop 11:03 office deliver none
+1068 click pair_meet 11:18 office paid booked
+1077 click pair_switch 11:18 office paid booked
+1086 click meeting 11:18 office paid booked
+1170 click lunch 11:33 office paid booked
+1268 click work 12:18 office paid booked
+1400 click director 14:33 office paid booked
+1483 click team 14:33 office paid booked
+1585 click work 14:48 office paid booked
+1700 office office  0 (5.125, 2.625) (3.25, 6.375)
+21 click leave 17:30 office paid booked
+190 invite street  0 (5.125, 2.625) (7.625, 1.875)
+190 click fri_early 17:30 street paid met
+235 street street  0 (5.125, 2.625) (7.625, 1.875)
+515 cinema store  0 (5.125, 2.625) (4.5, 8.875)
+515 click cash 18:00 store paid met
+601 tickets store  0 (5.125, 2.625) (3.5, 3.5)
+601 click pick1 18:00 store paid met
+644 sale store ticket 0 (5.125, 2.625) (3.5, 3.5)
+681 click popcorn 18:00 store paid met
+742 popcorn store  0 (5.125, 2.625) (1.5, 3.5)
+742 click verify 18:00 store paid met
+824 admitted store  0 (5.125, 2.625) (6.625, 5.25)
+824 click seat 18:00 store paid met
+931 seated store  0 (5.125, 2.625) (13.5, 5.625)
+931 click fri_begin 18:30 store paid met
+975 title store  0 (5.125, 2.625) (13.5, 5.625)
+1030 screen store  0 (5.125, 2.625) (13.5, 5.625)
+1113 pop store  0 (5.125, 2.625) (13.5, 5.625)
+1113 click fri_take 18:30 store paid met
+1136 take store  0 (5.125, 2.625) (13.5, 5.625)
+1152 taste store  0 (5.125, 2.625) (13.5, 5.625)
+1202 smile store  0 (5.125, 2.625) (13.5, 5.625)
+1202 click fri_more 18:30 store paid met
+1224 give store  0 (5.125, 2.625) (13.5, 5.625)
+1238 crunch store  0 (5.125, 2.625) (13.5, 5.625)
+1295 both store  0 (5.125, 2.625) (13.5, 5.625)
+1295 click fri_watch 18:30 store paid met
+1320 whale store  0 (5.125, 2.625) (13.5, 5.625)
+1529 credits store  0 (5.125, 2.625) (13.5, 5.625)
+1529 click fri_home 20:00 store paid met
+1597 exit street  0 (5.125, 2.625) (4.5, 8.875)
+1895 home night  0 (5.125, 2.625) (6.5, 1.625)
+1895 click fri_sofa 20:24 night paid home
+1979 stub night  0 (5.875, 4.75) (10.0, 4.75)
+2028 question night  0 (5.875, 4.75) (10.0, 4.75)
+2028 click fri_us 20:24 night paid home
+2067 answer night  0 (5.875, 4.75) (10.0, 4.75)
+2127 reply night  0 (5.875, 4.75) (10.0, 4.75)
+2127 click fri_keep 20:24 night paid home
+2210 keepsake night  0 (5.875, 4.75) (10.0, 4.75)
+2210 click fri_put 20:24 night paid home
+2269 kept night  0 (5.875, 4.75) (10.0, 4.75)
+2269 click night_bed 20:24 night paid home
+2429 bed night  8 (11.125, 4.375) (12.5, 4.25)
+2429 click night_tuck 20:24 night paid home
+2512 quilt night sleep 0 (11.125, 4.375) (12.5, 4.25)
+2561 click next 07:30 bed none none
+2591 morning bed  0 (11.125, 4.375) (12.5, 4.25)
+2591 click wake_pair 07:35 home none none
+2719 tomorrow home  0 (11.125, 4.375) (12.5, 4.25)
+FRIDAY PLAY 2719 frames, 07:35 133 18 { "day": 5, "film": 1, "share": "both", "answer": "us" }
+DAY PLAY failures=0

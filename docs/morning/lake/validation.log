@@ -1,0 +1,22 @@
+Godot 4.8 · Mac / AMD Radeon Pro 5300M · Compatibility
+Temporary checkpoints and photo folders. No player data.
+
+morning_lake headless   LAKE 53 checks, 0 failures.
+morning_meadow_wrap headless   MEADOW WRAP 95 checks, 0 failures.
+morning_meadow_wrap window 1120x630   MEADOW WRAP 108 checks, 0 failures.
+morning_meadow headless   MEADOW 29 checks, 0 failures.
+morning_park headless   PARK 14 checks, 0 failures.
+morning_ride headless   MORNING RIDE 75 checks, 0 failures.
+morning_saturday headless   SATURDAY 80 checks, 0 failures.
+morning_sunday headless   SUNDAY 68 checks, 0 failures.
+morning_memories headless   MORNING MEMORIES 54 checks, 0 failures.
+morning_night headless   MORNING NIGHT 55 checks, 0 failures.
+launcher headless   BEAR_LAUNCHER PASS / 58
+morning_meadow_play window 1120x630   MEADOW PLAY 944 frames / DAY PLAY failures=0
+morning_lake_play window 1120x630   LAKE PLAY 988 frames / DAY PLAY failures=0
+morning_lake_play movie 1280x720   LAKE PLAY 988 frames / DAY PLAY failures=0
+
+T2 before fix: 2 x 5460 byte GL textures on exit, also with a minimal never-rendered Sky.
+T2 after first-draw sky initialization: no exit errors in 1120x630 wrap or real photo play.
+T3 real PNG identical to photo.png. Album frame preference confirmed on both runs.
+MP4 decode verified at 1280x720, H.264 yuv420p, 988 frames, 24 fps, 41.17 seconds, silent.

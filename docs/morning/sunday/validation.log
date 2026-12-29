@@ -1,0 +1,48 @@
+阶段 H 复核与阶段 I 核心验收
+
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 ATI-7.1.8 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon Pro 5300M OpenGL Engine
+
+无窗口回归。每行摘自本轮对应测试的末行。
+tests/morning_sunday.gd    SUNDAY 68 checks, 0 failures.
+tests/morning_saturday.gd    SATURDAY 80 checks, 0 failures.
+tests/morning_saturday_wrap.gd    MORNING_SATURDAY_WRAP 148 checks, 0 failures.
+tests/morning_night.gd    MORNING NIGHT 55 checks, 0 failures.
+tests/morning_memories.gd    MORNING MEMORIES 54 checks, 0 failures.
+tests/morning_stroll.gd    MORNING STROLL 63 checks, 0 failures.
+tests/morning_ride.gd    MORNING RIDE 75 checks, 0 failures.
+tests/morning_day.gd    MORNING DAY 39 checks, 0 failures.
+tests/morning_breakfast.gd    MORNING BREAKFAST 60 checks, 0 failures.
+tests/morning.gd    MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+tests/launcher.gd    BEAR_LAUNCHER PASS / 44
+tests/flat.gd    Connected home checks finished with 0 failures.
+tests/run.gd    BearDay checks finished with 0 failures.
+tests/continuity.gd    Traffic + clothing checks finished with 0 failures.
+tests/weekend.gd    Weekend routes: 9 stores, 1825 ticks, 0 failures.
+tests/cafe.gd    Cafe test ended with 0 failures.
+tests/phone.gd    Phone and calendar (headless): 0 failures.
+tests/dates.gd    Colleague dates: 0 failures.
+tests/date_meet.gd    Date meetup: 0 failures.
+tests/mall_life.gd    Mall life: 0 failures.
+
+阶段 H 复核修正了换人鼓励时机和扶梯前后间距。扶梯上下行各采样 101 个位置验证双熊脚点间隔，未逐帧检查全部人群遮挡。
+双熊住宅以 18:00 为日夜分界。测试覆盖 17:59、18:00、提前下班、周末独行和结伴。
+原版入口、项目配置和原版逻辑共 57 个文件与此前的本地校验清单一致。
+
+实机从 launcher.tscn 进入，使用真实鼠标事件和独立的临时相册。固定 24 帧录制，不代表常速帧率。
+1280×720 周六实际完成抓取、赠送、合影和回家，再从住宅连续记录到周日回家靠在沙发上。详见 inputs.log。
+1120×630 从周日快捷入口开始，没有虚构周六礼物或收入。
+DAY PLAY failures=0
+
+一二付 22 币，布布余额未变。07:56 入座，08:11 结账后合影，08:17 到家。双熊相册内同时保留周六商场照和周日咖啡店照。
+分账和布布请客用独立测试余额覆盖。周日捷径跳过工作日，布布初始余额是 0。
+
+H.264 无声实机，两份文件均已在 14 秒处解码核对。
+sunday.mp4  duration 78.33333333333333 dimensions (1280.0, 720.0) fps 24.0
+moments.mp4  duration 27.916666666666668 dimensions (1280.0, 720.0) fps 24.0
+短片使用连续录像的原始帧，片段为 [471,589)、[942,1182)、[1224,1271)、[1450,1611)、[1669,1773)。
+
+复现方式
+Godot --headless --path . -s res://tests/morning_sunday.gd
+Godot --path . --disable-render-loop --windowed --resolution 1280x720 --audio-driver Dummy --fixed-fps 24 -s res://tests/morning_sunday_play.gd -- <新临时目录> movie force
+Godot --path . --disable-render-loop --windowed --resolution 1120x630 --audio-driver Dummy --fixed-fps 24 -s res://tests/morning_sunday_play.gd -- <另一新临时目录> force
