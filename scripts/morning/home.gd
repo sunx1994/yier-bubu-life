@@ -66,7 +66,7 @@ func _process(delta: float) -> void:
 		evening.shared_bed = false
 
 func save() -> void:
-	# Never write a preview into either existing save slot, including on window close.
+	# The classic save hook runs mid-action. The pair scene saves after both bears settle.
 	pass
 
 func together() -> bool:

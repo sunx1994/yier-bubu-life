@@ -159,7 +159,7 @@ func _card(index: int) -> void:
 	text_at(str(index+1),key,19,CREAM,HORIZONTAL_ALIGNMENT_CENTER,true)
 	var title := "早安，布布  ·  双熊 2D" if target == DUO else "独立 3D  ·  自由探索"
 	text_at(title,rect.position+Vector2(27,332),28,INK,HORIZONTAL_ALIGNMENT_LEFT)
-	var hint := "一起起床  ·  F2 手动存档 / 床边 F3 继续" if target == DUO else "按 E 起床进入 3D  ·  F2 保存 / F3 读取"
+	var hint := "自动保存  ·  F2 存档  ·  继续 / 新游戏" if target == DUO else "按 E 起床进入 3D  ·  F2 保存 / F3 读取"
 	if opened[target]: hint = "本次游戏已暂停，可从离开的地方继续"
 	text_at(hint,rect.position+Vector2(28,367),17,Color("785e50"),HORIZONTAL_ALIGNMENT_LEFT)
 	var arrow := rect.position+Vector2(482,348)

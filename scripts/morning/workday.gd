@@ -74,10 +74,12 @@ func request(id:String) -> void:
 	super.request(id)
 
 func use_slot(restore:bool) -> void:
+	slot.last_ok = false
 	if not slot.allowed(self,restore):
 		shift.say("请等动作结束，在安全位置存读档。")
 		return
 	var ok: bool = slot.read_into(self) if restore else slot.write(self)
+	slot.last_ok = ok
 	var line := "已继续双熊的一天。" if restore else "双熊已存档，按 F3 可继续。"
 	if not ok: line = "双熊档无效或不存在，当前进度保留。" if restore else "双熊档写入失败。"
 	shift.say(line)
@@ -150,10 +152,4 @@ func draw_ui() -> void:
 	if shift.can_split(self):
 		DayView.office_bar(self)
 	elif life.place=="bed" and timer<=0 and slot.exists():
-		chip(Vector2(640,552),"pair_restore","F3  继续双熊的一天","clock",false,false)
-
-func pause_menu() -> void:
-	super.pause_menu()
-	if not confirming:
-		# The trial only writes on an explicit checkpoint, unlike the classic scene.
-		cta(Rect2(402,492,476,68),"退出游戏（不自动保存）","quit","",true,21)
+		chip(Vector2(640,552),"pair_restore","F3  读取手动档","clock",false,false)
