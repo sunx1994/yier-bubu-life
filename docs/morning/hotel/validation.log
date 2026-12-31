@@ -1,0 +1,69 @@
+W3 · Godot 4.8 stable · 独立存档与相册
+无窗口回归（W3 项为追加末班车及房内读档后的复跑）
+morning_hotel exit 0
+HOTEL 126 checks, 0 failures.
+morning_beach exit 0
+BEACH 44 checks, 0 failures.
+morning_beach_wrap exit 0
+BEACH WRAP 229 checks, 0 failures.
+morning_rail exit 0
+RAIL 49 checks, 0 failures.
+morning_rail_wrap exit 0
+RAIL WRAP 238 checks, 0 failures.
+morning_transit exit 0
+TRANSIT 57 checks, 0 failures.
+morning_day exit 0
+MORNING DAY 39 checks, 0 failures.
+morning_night exit 0
+MORNING NIGHT 55 checks, 0 failures.
+morning_lunch exit 0
+LUNCH 82 checks, 0 failures.
+morning_saturday exit 0
+SATURDAY 80 checks, 0 failures.
+morning_sunday exit 0
+SUNDAY 68 checks, 0 failures.
+morning_memories exit 0
+MORNING MEMORIES 54 checks, 0 failures.
+morning_diary exit 0
+DIARY 36 checks, 0 failures.
+morning exit 0
+MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+city exit 0
+City tour 1490 frames, 0 failures.
+weekend exit 0
+Weekend routes: 9 stores, 1825 ticks, 0 failures.
+launcher exit 0
+BEAR_LAUNCHER PASS / 58
+
+W2 窗口复核 1120x630
+BEACH WRAP 320 checks, 0 failures.
+
+W3 启动器实点 1120x630 · 24 fps 固定步进
+HOTEL PLAY 1322 frames
+DAY PLAY failures=0
+
+W3 启动器实点 1280x720 · 24 fps 固定步进
+HOTEL PLAY 1322 frames
+DAY PLAY failures=0
+
+W3 录像 55.08 s · H.264 · 1280x720 · 24 fps · 无声 · 全片解码通过
+41 pier
+100 inn
+147 shell
+202 suite
+240 book
+284 deck
+329 sun
+366 hug
+470 dusk
+513 night
+547 saved
+576 quilt
+646 sleep
+801 dawn
+859 morning
+933 Sunday
+1011 sand
+1182 back
+1242 album
+1295 frame
