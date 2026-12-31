@@ -13,7 +13,7 @@ func _init() -> void:
 
 func prepare_life() -> void:
 	super.prepare_life()
-	get_window().title = "打工熊的一天 · 双熊小厨房  |  起床后 K 进入厨房    F2 / F3 独立存读档"
+	get_window().title = "熊熊的模拟人生 · 双熊小厨房  |  起床后 K 进入厨房    F2 / F3 独立存读档"
 
 func can_enter() -> bool:
 	return not outdoors and life.place in ["home","night"] and not paused and phone.page=="" and _can_checkpoint()

@@ -13,7 +13,7 @@ var release_keys := false
 func prepare_life() -> void:
 	life.phone_preview = true
 	save_path = checkpoint.path()
-	get_window().title = "打工熊的一天 · 双熊通勤  |  P 手机    Tab 换人    F2 / F3 独立存读档"
+	get_window().title = "熊熊的模拟人生 · 双熊通勤  |  P 手机    Tab 换人    F2 / F3 独立存读档"
 
 func _ready() -> void:
 	# Skip the base loader even on the very first launch.

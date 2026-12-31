@@ -14,7 +14,7 @@ func _init() -> void:
 func prepare_life() -> void:
 	if preview_atrium: checkpoint.filename = "bear_mall1_demo_v1.bin"
 	super.prepare_life()
-	get_window().title = "打工熊的一天 · 松果商场    V 切镜头    K 切换室内"
+	get_window().title = "熊熊的模拟人生 · 松果商场    V 切镜头    K 切换室内"
 
 func _ready() -> void:
 	super._ready()

@@ -20,7 +20,7 @@ func _ready() -> void:
 	_show_mode()
 
 func _show_mode() -> void:
-	get_window().title = "打工熊的一天" if active == Choice.MENU else "打工熊的一天 · " + TITLES[active] + "     F1 选择页    F4 切换版本"
+	get_window().title = "熊熊的模拟人生" if active == Choice.MENU else "熊熊的模拟人生 · " + TITLES[active] + "     F1 选择页    F4 切换版本"
 	chooser.refresh(active, sessions.map(func(game): return game != null))
 
 func _request(mode: int) -> void:

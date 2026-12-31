@@ -11,7 +11,7 @@ func _init() -> void:
 
 func prepare_life() -> void:
 	super.prepare_life()
-	get_window().title = "打工熊的一天 · 办公室    V 切镜头    K 切换室内"
+	get_window().title = "熊熊的模拟人生 · 办公室    V 切镜头    K 切换室内"
 
 func at_desk_floor() -> bool:
 	return life.place=="office" and not outdoors and not in_kitchen

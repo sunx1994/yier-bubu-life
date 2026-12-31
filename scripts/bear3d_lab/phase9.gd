@@ -10,7 +10,7 @@ func _init() -> void:
 
 func prepare_life() -> void:
 	super.prepare_life()
-	get_window().title = "打工熊的一天 · 双熊的家   |   K 切换住宅    V 切换镜头"
+	get_window().title = "熊熊的模拟人生 · 双熊的家   |   K 切换住宅    V 切换镜头"
 
 func _entry_button() -> void:
 	var screen := Bar._screen(self)

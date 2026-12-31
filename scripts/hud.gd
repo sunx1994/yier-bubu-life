@@ -208,7 +208,7 @@ func pause_menu() -> void:
 		cta(Rect2(405,470,221,70),"取消","back","",true)
 		cta(Rect2(654,470,221,70),"重新开始","reset")
 	else:
-		text_at("打工熊的一天",Vector2(640,150),32)
+		text_at("熊熊的模拟人生",Vector2(640,150),32)
 		if life.place in ["office","lobby"]:
 			text_at("9 点后到楼下要多排 12 分钟，迟到扣 10 金币。",Vector2(640,214),19)
 			text_at("点同事或按 C 看同事录，聊兴趣、约午饭。",Vector2(640,262),19)
