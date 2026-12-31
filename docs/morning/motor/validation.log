@@ -1,0 +1,45 @@
+AD · 布布，我们买辆车吧　Godot 4.8 stable　macOS OpenGL Compatibility
+
+实机用单独的相册和双熊档，从选择页点入周六约会，洗漱、同行、进入街道。
+未注入车辆、钱包、时钟或停车状态。小游戏内使用按键和鼠标输入。
+1280×720　morning_motor_play.gd　2003 帧，24 fps 固定步进，83.46 秒，0 失败
+1120×630　morning_motor_play.gd　1989 帧，0 失败
+FFmpeg -xerror 解码 2003 帧，H.264 yuv420p 无声。固定步进用于录制，不代表运行帧率。
+
+07:50　双熊看三款车，布布推荐，换成草莓红，确认薄荷小圆。一二 50 → 8，布布 0。
+手动加速、转弯、刹车 → G 领航 → 花田切车头 → 蓝溪桥 → 接手开进黄线，空格刹停。
+08:20　E 确认停车，到湖 1 次。切近景和全景，C 拍照，换布布驾驶。
+08:50　返程领航、镇上停车、退出到原街道、回家翻日记再 F2。余额 8 / 0。
+morning_motor.gd -- replay 读取正式录像的存档，独立进程 4 项通过。
+检查两只熊的余额、车型车色与到湖记录、日记解图、手机相册。
+
+morning_motor.gd 无窗口专项 72 项通过
+通勤与手机拦截、暂停与移出场景树、试色取消、余额不足、平摊、重复进出、换驾驶员、
+踏板接管、倒车与路肩、三款车在 16 / 24 / 60 步每秒下手动入位及辅助修正、
+往返计时、二次出游、周日邀约、工作日请假、跨天、旧档和异常数据。
+
+AC 复核
+morning_farm 70 项、morning_farm_wrap 无窗口 151 项、1120×630 窗口 223 项通过。
+跨进程小店读档 4 项、删照后读档 5 项通过。
+修正 shop-load 缺少最后一个参数时的越界。缺参返回 2，正常参数重跑 151 项和 4 项通过。
+
+其他回归均通过
+morning                MORNING 40 checks, 0 failures.
+morning_breakfast      MORNING BREAKFAST 60 checks, 0 failures.
+morning_day            MORNING DAY 39 checks, 0 failures.
+morning_night          MORNING NIGHT 55 checks, 0 failures.
+morning_saturday       SATURDAY 80 checks, 0 failures.
+morning_sunday         SUNDAY 68 checks, 0 failures.
+morning_plans          MORNING PLANS 129 checks, 0 failures.
+morning_transit        TRANSIT 57 checks, 0 failures.
+morning_ride           MORNING RIDE 75 checks, 0 failures.
+morning_pets           MORNING PETS 55 checks, 0 failures.
+morning_diary          DIARY 36 checks, 0 failures.
+morning_memories       MORNING MEMORIES 54 checks, 0 failures.
+morning_daily          DAILY 1222 checks, 0 failures.
+morning_roastery       ROASTERY 733 checks, 0 failures.
+launcher               BEAR_LAUNCHER PASS / 58
+cafe                   Cafe test ended with 0 failures.
+weekend                Weekend routes: 9 stores, 1825 ticks, 0 failures.
+morning_closet         CLOSET 153 checks, 0 failures.
+run                    BearDay checks finished with 0 failures.
