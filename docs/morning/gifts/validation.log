@@ -1,0 +1,83 @@
+W4 · Godot 4.8 stable · 独立双熊档与相册
+W3 复核（无窗口 / 1120×630）
+HOTEL WRAP 391 checks, 0 failures.
+HOTEL WRAP 480 checks, 0 failures.
+无窗口回归（23 组）
+morning_gifts exit 0
+GIFTS 144 checks, 0 failures.
+morning_hotel exit 0
+HOTEL 126 checks, 0 failures.
+morning_hotel_wrap exit 0
+HOTEL WRAP 391 checks, 0 failures.
+morning_beach exit 0
+BEACH 44 checks, 0 failures.
+morning_beach_wrap exit 0
+BEACH WRAP 229 checks, 0 failures.
+morning_rail exit 0
+RAIL 49 checks, 0 failures.
+morning_rail_wrap exit 0
+RAIL WRAP 238 checks, 0 failures.
+morning_transit exit 0
+TRANSIT 57 checks, 0 failures.
+morning_neighbors exit 0
+NEIGHBORS 63 checks, 0 failures.
+morning_park exit 0
+PARK 14 checks, 0 failures.
+morning_closet exit 0
+CLOSET 153 checks, 0 failures.
+morning_terrace exit 0
+TERRACE 62 checks, 0 failures.
+morning_nest exit 0
+NEST 69 checks, 0 failures.
+morning_day exit 0
+MORNING DAY 39 checks, 0 failures.
+morning_saturday exit 0
+SATURDAY 80 checks, 0 failures.
+morning_sunday exit 0
+SUNDAY 68 checks, 0 failures.
+morning_memories exit 0
+MORNING MEMORIES 54 checks, 0 failures.
+morning_night exit 0
+MORNING NIGHT 55 checks, 0 failures.
+morning_lunch exit 0
+LUNCH 82 checks, 0 failures.
+morning exit 0
+MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+city exit 0
+City tour 1490 frames, 0 failures.
+weekend exit 0
+Weekend routes: 9 stores, 1825 ticks, 0 failures.
+launcher exit 0
+BEAR_LAUNCHER PASS / 58
+最终版 W4 专项复跑
+GIFTS 144 checks, 0 failures.
+1120×630 回放（调整拥抱与投递插画前）
+GIFTS PLAY 1927 frames
+DAY PLAY failures=0
+1280×720 最终版连续回放（晴海站下车前开始，固定 24 帧/秒，无声）
+GIFTS PLAY 1927 frames
+DAY PLAY failures=0
+实机关键帧
+184 pier street
+329 shell street
+508 shop street
+587 chime street
+626 purchase street
+667 wrapped street
+710 card street
+796 bay street
+879 post street
+1093 back street
+1519 home night
+1561 parcel night
+1600 hug night
+1673 tray night
+1745 listen night
+1796 delivered night
+1865 letter night
+1927 saved night
+FFmpeg 严格解码与黑帧检测（blackdetect=d=0.08:pix_th=0.03）
+  Duration: 00:01:20.29, start: 0.000000, bitrate: 2716 kb/s
+    Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuv420p, 1280x720 [SAR 1:1 DAR 16:9], 2714 kb/s, 24 fps, 24 tbr, 12288 tbn, 48 tbc (default)
+frame= 1927 fps=1380 q=-0.0 Lsize=N/A time=00:01:20.29 bitrate=N/A speed=57.5x
+black_start events 0
