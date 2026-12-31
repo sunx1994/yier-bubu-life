@@ -1,0 +1,33 @@
+AC · 阳台上的小农场 · Godot 4.8 · macOS OpenGL
+所有回放使用独立临时相册与存档。主回放从选择页进入，未注入作物、日历、订单或钱包。
+morning_farm_play.gd · 1280×720 · 3329 帧 · 24 fps 固定步进 · 138.71 秒 · H.264 无声 · 0 失败
+FFmpeg -xerror 解码到 3329 帧。固定步进用于采集，并非实时帧率。
+周一播种、浇水 → 各忙各的 → 提前回家、F2 → 过夜 → 早晨三盆成熟、合影 → 收获各 2 份
+切菜、煮汤、一起喝 → 送 1 份草莓 → 菜篮各剩 1 份 → 日记显示当天照片 → 周二按日程去开店
+进货 10 币 → 草莓牛乳收入 10 币、小费 2 币 → 实耗鲜奶 2 币 → 利润 10 币 → 一二到账 7、布布到账 5
+1120×630 全路线初测通过。其后修正水壶和盆沿遮挡、日记配图。录像启动后另补了送货不算到店的判断，复跑农场、开店和日程专项。
+morning_farm    MORNING FARM 70 checks, 0 failures
+morning_farm -- replay    FARM RESTART 5 checks, 0 failures
+run    BearDay checks finished with 0 failures
+morning    MORNING 40 checks, 0 failures
+morning_breakfast    MORNING BREAKFAST 60 checks, 0 failures
+morning_night    MORNING NIGHT 55 checks, 0 failures
+morning_grocery    GROCERY 107 checks, 0 failures
+morning_diary    DIARY 36 checks, 0 failures
+morning_terrace    TERRACE 62 checks, 0 failures
+morning_moving    MOVING 63 checks, 0 failures
+morning_day    MORNING DAY 39 checks, 0 failures
+morning_memories    MORNING MEMORIES 54 checks, 0 failures
+morning_ride    MORNING RIDE 75 checks, 0 failures
+morning_closet    CLOSET 153 checks, 0 failures
+morning_hotel    HOTEL 126 checks, 0 failures
+morning_plans    MORNING PLANS 129 checks, 0 failures
+morning_plans_wrap    PLANS TEA LOAD 5 checks, 0 failures PLANS WRAP 153 checks, 0 failures
+morning_roastery    ROASTERY 733 checks, 0 failures
+morning_roastery_wrap    ROASTERY WRAP 223 checks, 0 failures
+morning_pets    MORNING PETS 55 checks, 0 failures
+morning_pets_wrap    PETS WRAP 105 checks, 0 failures
+morning_pets_wrap 1120×630    PETS PHOTO LOAD 5 checks, 0 failures PETS WRAP 174 checks, 0 failures
+launcher    BEAR_LAUNCHER PASS / 58
+cafe    Cafe test ended with 0 failures
+weekend    Weekend routes: 9 stores, 1825 ticks, 0 failures
