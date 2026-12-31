@@ -1,0 +1,14 @@
+AE 星松营地 | Godot 4.8 stable | 临时存档与相册
+godot --path . --headless -s res://tests/morning_camp.gd
+45 项通过，0 失败。周六与周日两条路线、超时拦截、搭帐篷、双面火候、星空 F2、日期校验、暂停、单次房租、日出自动档、次日返程。
+
+godot --path . --windowed --resolution 1280x720 --audio-driver Dummy --fixed-fps 24 --disable-render-loop -s res://tests/morning_camp_play.gd -- "$TEMP_RUN" movie force
+从周六起床进入车行，购车后用 G 领航。录制段为风车湖停车后至周日回镇，0 失败。
+camp.mp4 H.264 1280x720 24 fps 无声，完整解码 1391 帧，57.96 秒。
+
+godot --path . --windowed --resolution 1120x630 --audio-driver Dummy -s res://tests/morning_camp.gd -- replay "$TEMP_RUN"
+新进程读取上一步星空档副本与实拍相册，9 项通过，0 失败。复核选择、余额、车辆、日记照片、3D 场景、F3、日出和周日继续同行。
+
+无窗口回归均为 0 失败
+morning_motor 72 / morning_checkpoint 64 / morning_diary 36 / morning_memories 54
+morning_hotel 126 / morning_plans 129 / morning 40 / launcher 58 / run (BearDay) PASS
