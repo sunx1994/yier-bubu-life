@@ -1,0 +1,83 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ISLET 109 checks, 0 failures.
+
+1280x720 movie
+2031 click phone_close 19:00 street none none
+2040 click sat_home 19:00 street none none
+2583 home night  0 (5.125, 2.625) (6.5, 1.625)
+2583 click isle_book 19:57 night none none
+2645 keepsake night  0 (5.125, 2.625) (6.5, 1.625)
+2645 click isle_back 19:57 night none none
+2711 saved night  0 (5.125, 2.625) (6.5, 1.625)
+ISLET PLAY 2711 frames
+DAY PLAY failures=0
+
+1120x630
+2031 click phone_close 19:00 street none none
+2040 click sat_home 19:00 street none none
+2583 home night  0 (5.125, 2.625) (6.5, 1.625)
+2583 click isle_book 19:57 night none none
+2645 keepsake night  0 (5.125, 2.625) (6.5, 1.625)
+2645 click isle_back 19:57 night none none
+2711 saved night  0 (5.125, 2.625) (6.5, 1.625)
+ISLET PLAY 2711 frames
+DAY PLAY failures=0
+
+islet.mp4 1280x720 H.264 24fps 00:01:52.96, 2711 decoded frames, blackdetect d=0.08 pix_th=0.03 no segments
+
+Regression tests
+morning_flight_wrap exit 0
+FLIGHT WRAP 214 checks, 0 failures.
+morning_flight exit 0
+FLIGHT 134 checks, 0 failures.
+morning_gifts_wrap exit 0
+GIFTS WRAP 329 checks, 0 failures.
+morning_gifts exit 0
+GIFTS 144 checks, 0 failures.
+morning_hotel exit 0
+HOTEL 126 checks, 0 failures.
+morning_hotel_wrap exit 0
+HOTEL WRAP 391 checks, 0 failures.
+morning_beach exit 0
+BEACH 44 checks, 0 failures.
+morning_beach_wrap exit 0
+BEACH WRAP 229 checks, 0 failures.
+morning_rail exit 0
+RAIL 49 checks, 0 failures.
+morning_rail_wrap exit 0
+RAIL WRAP 238 checks, 0 failures.
+morning_transit exit 0
+TRANSIT 57 checks, 0 failures.
+morning_neighbors exit 0
+NEIGHBORS 63 checks, 0 failures.
+morning_park exit 0
+PARK 14 checks, 0 failures.
+morning_closet exit 0
+CLOSET 153 checks, 0 failures.
+morning_terrace exit 0
+TERRACE 62 checks, 0 failures.
+morning_nest exit 0
+NEST 69 checks, 0 failures.
+morning_day exit 0
+MORNING DAY 39 checks, 0 failures.
+morning_friday exit 0
+FRIDAY 74 checks, 0 failures.
+morning_saturday exit 0
+SATURDAY 80 checks, 0 failures.
+morning_sunday exit 0
+SUNDAY 68 checks, 0 failures.
+morning_memories exit 0
+MORNING MEMORIES 54 checks, 0 failures.
+morning_night exit 0
+MORNING NIGHT 55 checks, 0 failures.
+morning_lunch exit 0
+LUNCH 82 checks, 0 failures.
+morning exit 0
+MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+city exit 0
+City tour 1490 frames, 0 failures.
+weekend exit 0
+Weekend routes: 9 stores, 1825 ticks, 0 failures.
+launcher exit 0
+BEAR_LAUNCHER PASS / 58
