@@ -1,7 +1,7 @@
 Unicode true
 !include "MUI2.nsh"
 !include "x64.nsh"
-!define GAME "打工熊的一天"
+!define GAME "熊熊的模拟人生"
 !define KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\BearDay"
 Name "${GAME} ${VERSION}"
 OutFile "${OUTPUT}"
@@ -33,6 +33,8 @@ Section
   File "${PAYLOAD}/Bear.ico"
   File "${PAYLOAD}/Licenses.txt"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
+  Delete "$DESKTOP\打工熊的一天.lnk"
+  Delete "$SMPROGRAMS\打工熊的一天.lnk"
   CreateShortcut "$DESKTOP\${GAME}.lnk" "$INSTDIR\BearDay.exe" "" "$INSTDIR\Bear.ico"
   CreateShortcut "$SMPROGRAMS\${GAME}.lnk" "$INSTDIR\BearDay.exe" "" "$INSTDIR\Bear.ico"
   WriteRegStr HKCU "${KEY}" "DisplayName" "${GAME}"

@@ -13,8 +13,8 @@ from tools import TOOLS, digest, ensure
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DIST = ROOT / 'dist'
-NAME = '打工熊的一天'
-ICON = ROOT / (NAME + '.app/Contents/Resources/Bear.icns')
+NAME = '熊熊的模拟人生'
+ICON_SVG = ROOT / 'assets/icon.svg'
 GODOT = next((p for p in (Path(os.getenv('GODOT', '')),
                           Path('/Applications/Godot.app/Contents/MacOS/Godot'),
                           Path.home() / 'Applications/Godot.app/Contents/MacOS/Godot',
@@ -68,7 +68,7 @@ def snapshot(work):
                    if f.is_file() and f.suffix in {'.gd','.gdshader','.tscn','.tres','.glb','.png','.jpg','.svg','.wav','.ogg'})
     (work / 'manifest.txt').write_text('\n'.join(files))
     preset = (HERE / 'presets.cfg').read_text()
-    for key, value in [('TOOLS', TOOLS), ('ICON', ICON), ('WIN', work/'win'), ('VERSION', version)]:
+    for key, value in [('TOOLS', TOOLS), ('ICON', work/'Bear.icns'), ('WIN', work/'win'), ('VERSION', version)]:
         preset = preset.replace('@'+key+'@', str(value))
     (game / 'export_presets.cfg').write_text(preset)
     return version
@@ -99,16 +99,38 @@ def verify_pack(work, pack, platform):
     print(len(files), '项打包文件，', result.split('CHECKED ')[1].splitlines()[0], '项加载成功', flush=True)
 
 
-def win_icon(work):
+def make_icons(work):
+    preview = work / 'icon-preview'
+    preview.mkdir()
+    run('qlmanage', '-t', '-s', '1024', '-o', preview, ICON_SVG,
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    png = work / 'icon.png'
+    (preview / 'icon.svg.png').replace(png)
+    iconset = work / 'Bear.iconset'
+    iconset.mkdir()
+    for name, size in (
+        ('icon_16x16.png', 16), ('icon_16x16@2x.png', 32),
+        ('icon_32x32.png', 32), ('icon_32x32@2x.png', 64),
+        ('icon_128x128.png', 128), ('icon_128x128@2x.png', 256),
+        ('icon_256x256.png', 256), ('icon_256x256@2x.png', 512),
+        ('icon_512x512.png', 512), ('icon_512x512@2x.png', 1024),
+    ):
+        run('sips', '-z', str(size), str(size), png, '--out', iconset / name,
+            stdout=subprocess.DEVNULL)
+    run('iconutil', '-c', 'icns', iconset, '-o', work / 'Bear.icns')
+    return png
+
+
+def win_icon(work, png):
     # ICO directory followed by the PNG payloads for each Windows icon size.
     sizes = (16, 32, 48, 64, 128, 256)
     header = struct.pack('<HHH', 0, 1, len(sizes))
     images = bytearray()
-    png = work/'icon.png'
+    sized = work/'icon-size.png'
     for size in sizes:
-        run('sips', '-s', 'format', 'png', '-z', str(size), str(size), ICON,
-            '--out', png, stdout=subprocess.DEVNULL)
-        data = png.read_bytes()
+        run('sips', '-s', 'format', 'png', '-z', str(size), str(size), png,
+            '--out', sized, stdout=subprocess.DEVNULL)
+        data = sized.read_bytes()
         header += struct.pack('<BBBBHHII', size % 256, size % 256, 0, 0, 1, 32,
                               len(data), 6 + 16 * len(sizes) + len(images))
         images.extend(data)
@@ -118,12 +140,13 @@ def win_icon(work):
 def prepare(work):
     (work/'win').mkdir()
     (work/'mac').mkdir()
+    png = make_icons(work)
     version = snapshot(work)
-    win_icon(work)
+    win_icon(work, png)
     engine(work, '导入游戏', '--path', work/'game', '--import')
     notice = work/'win/Licenses.txt'
     engine(work, '生成许可', '--path', work/'game', '--script', HERE/'licenses.gd', '--', notice)
-    notice.write_text((ROOT/'LICENSE').read_text()+'\n'+notice.read_text())
+    notice.write_text((ROOT/'LICENSE').read_text()+'\n'+(ROOT/'NOTICE').read_text()+'\n'+notice.read_text())
     return version
 
 
@@ -178,6 +201,10 @@ def finish(work, version):
     for item in (setup, dmg):
         item.replace(DIST/item.name)
         print('已生成', DIST/item.name)
+    keep = {setup.name, dmg.name}
+    for item in DIST.iterdir():
+        if item.suffix.lower() in {'.exe', '.dmg'} and item.name not in keep:
+            item.unlink()
 
 
 def main():
