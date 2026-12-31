@@ -1,0 +1,63 @@
+Godot 4.8 stable · V 一起坐公交和地铁 · 独立测试档
+U 复核 1120x630
+NEIGHBORS WRAP 129 checks, 0 failures.
+无窗口回归
+morning_transit exit 0
+TRANSIT 57 checks, 0 failures.
+city exit 0
+City tour 1490 frames, 0 failures.
+morning_neighbors_wrap exit 0
+NEIGHBORS WRAP 99 checks, 0 failures.
+morning_neighbors exit 0
+NEIGHBORS 63 checks, 0 failures.
+morning_park exit 0
+PARK 14 checks, 0 failures.
+morning_meadow exit 0
+MEADOW 29 checks, 0 failures.
+morning_lake exit 0
+LAKE 53 checks, 0 failures.
+morning_saturday exit 0
+SATURDAY 80 checks, 0 failures.
+morning_sunday exit 0
+SUNDAY 68 checks, 0 failures.
+morning_memories exit 0
+MORNING MEMORIES 54 checks, 0 failures.
+morning_ride exit 0
+MORNING RIDE 75 checks, 0 failures.
+morning_day exit 0
+MORNING DAY 39 checks, 0 failures.
+launcher exit 0
+BEAR_LAUNCHER PASS / 58
+从选择页点按，街道开始计帧，两次行程各拍照一次，相册装框后进入商场
+1280x720
+TRANSIT PLAY 1575 frames
+DAY PLAY failures=0
+1120x630
+TRANSIT PLAY 1575 frames
+DAY PLAY failures=0
+公交 07:53 → 08:03，合影 08:00。地铁 08:03 → 08:15，合影 08:10。一二 50 → 48 → 45 币，布布钱包不变。
+transit.mp4 · 1280x720 · H.264 · 24 fps 固定步进 · 65.63 s · 无声 · 完整解码 1575 帧，未检出持续 0.08 秒的黑屏。
+以下为录像内点击帧号、操作、结算前的游戏时钟
+27 trip_open 07:50
+36 trip_bus 07:50
+45 trip_to3 07:50
+84 trip_go 07:50
+243 trip_go 07:53
+380 trip_hand 07:53
+412 trip_view 07:53
+457 trip_snap 07:53
+535 trip_go 07:53
+687 trip_open 08:03
+696 trip_rail 08:03
+705 trip_to5 08:03
+744 trip_go 08:03
+861 trip_go 08:03
+998 trip_hand 08:03
+1030 trip_view 08:03
+1075 trip_snap 08:03
+1182 trip_go 08:03
+1334 phone 08:15
+1348 phone_album 08:15
+1406 album_frame 08:15
+1445 phone_close 08:15
+1473 sat_go 08:15
