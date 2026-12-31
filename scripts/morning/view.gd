@@ -45,6 +45,7 @@ func draw(c) -> void:
 	decorate(c,night,false)
 	kitchen(c,night)
 	guest(c)
+	if c.has_method("draw_companion"): c.draw_companion(base,night)
 	if hugging:
 		embrace(c,center,night)
 		occlude(c,base,night,(c.room_pos+c.bubu)*.5)

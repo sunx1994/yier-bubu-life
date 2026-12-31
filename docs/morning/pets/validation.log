@@ -1,0 +1,35 @@
+AB · 家里来了一个小家伙 · Godot 4.8 · macOS OpenGL
+一次真实选择页输入回放，独立临时相册与存档。没有替换游戏时间或钱包。
+1280×720 · morning_pets_play.gd · 2825 帧 · 24 fps 固定步进 · 117.71 秒 · H.264 无声 · 0 失败
+FFmpeg -xerror 解码到最后一帧，2825 帧。固定步进仅用于录制。
+第一天领养 → 照顾 → 合影、上框、日记 → 分头上班 → 自主送达 → 提前回家、迎门 → F2 → 次日亲密 5
+新进程读取录像里的 pair.bin 与 photos 目录 · morning_pets.gd -- replay · 8 项通过
+1120×630 调整版 · 领养至日记 1270 帧 · 0 失败。次日与日记照片检查在最终版 1280×720 执行。
+1120×630 住宅与旧操作 · morning_plans_wrap.gd · 189 项通过
+
+无窗口回归 · 各用例取最后一轮结果
+launcher.gd    BEAR_LAUNCHER PASS / 58
+morning.gd    MORNING 40 checks, 0 failures.
+morning_breakfast.gd    MORNING BREAKFAST 60 checks, 0 failures.
+morning_closet.gd    CLOSET 153 checks, 0 failures.
+morning_day.gd    MORNING DAY 39 checks, 0 failures.
+morning_day_edges.gd    MORNING DAY EDGES 32 checks, 0 failures.
+morning_diary.gd    DIARY 36 checks, 0 failures.
+morning_lake.gd    LAKE 53 checks, 0 failures.
+morning_meadow.gd    MEADOW 29 checks, 0 failures.
+morning_memories.gd    MORNING MEMORIES 54 checks, 0 failures.
+morning_moving.gd    MOVING 63 checks, 0 failures.
+morning_nest.gd    NEST 69 checks, 0 failures.
+morning_night.gd    MORNING NIGHT 55 checks, 0 failures.
+morning_park.gd    PARK 14 checks, 0 failures.
+morning_pets.gd    MORNING PETS 55 checks, 0 failures.
+morning_plans.gd    MORNING PLANS 129 checks, 0 failures.
+morning_plans_wrap.gd    PLANS WRAP 153 checks, 0 failures.
+morning_ride.gd    MORNING RIDE 75 checks, 0 failures.
+morning_roastery.gd    ROASTERY 733 checks, 0 failures.
+morning_terrace.gd    TERRACE 62 checks, 0 failures.
+
+AC 前复核及接入后回归
+修复宠物面板暂停。校正住店补测的租房条件与迎门判定时机。
+morning_pets.gd 55 项通过
+morning_pets_wrap.gd 无窗口 105 项通过，1120×630 窗口 174 项通过，照片子进程 5 项通过
