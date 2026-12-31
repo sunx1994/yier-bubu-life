@@ -181,6 +181,8 @@ func report() -> void:
 	bear_frame("bear/front",Vector2(640,212),118,0.94)
 	text_at("第 %d 天结束啦  ·  %s" % [life.day, life.rank_name()],Vector2(640,249),26)
 	var job_line := ("周末休息  ·  松果商场集章 %d / 3"%mall.stamps(life)) if life.weekend() else life.job_name()
+	if life.flags.has("pair_leave"): job_line = "今天请假  ·  不计工资"
+	if life.flags.has("pair_early"): job_line = "提前下班  ·  不计工资"
 	if life.next_job() != life.job_index(): job_line += "   ·   明天去"+Life.JOB_NAME[life.next_job()]
 	text_at(job_line, Vector2(640,282),18,FAINT)
 	var net: int = life.coins-life.morning_coins

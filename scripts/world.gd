@@ -351,7 +351,7 @@ func signal_lamp(world_x: float, world_y: float, vertical: bool) -> void:
 	disk(p + Vector2(0, -46), 6, Color("5dde78") if grn_on else Color("245038"), INK, 1)
 
 func street() -> void:
-	var evening := life.minutes>=1080 if life.weekend() else life.flags.has("off")
+	var evening := life.minutes>=1080 if life.weekend() or life.flags.has("pair_early") else life.flags.has("off")
 	var cam:=Vector2(camera_x,camera_y)
 	if camera_x<0: draw_texture_rect(tex("city/district_west"),Rect2(Vector2(-2560,-1240)-cam,Vector2(2560,2970)),false)
 	if camera_x> -1280: draw_texture_rect(tex("city/district_east"),Rect2(Vector2(0,-1240)-cam,Vector2(2880,2970)),false)

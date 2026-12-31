@@ -1,0 +1,64 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+AA · 今天，由我们自己安排
+
+Godot 窗口实机 · tests/morning_plans_play.gd · 隔离存档与相册
+1280×720 · 24 fps · H.264 · 132.50 秒 · 无声 · FFmpeg 完整解码通过
+PLANS PLAY 3180 frames
+DAY PLAY failures=0
+1120×630 · 双日流程
+PLANS PLAY 3129 frames
+DAY PLAY failures=0
+1120×630 · 新进程读取成片存档，第二天四条记录还原。检查住宅、街道及手帐入口。
+RESTART & UI 16 checks, 0 failures.
+1280×720 · tests/morning_ride_drive.gd 需要真实窗口，手动骑行往返并切回 2D。
+RIDE DRIVE 16 checks, 0 failures.
+
+无窗口测试 · 40 组 · 同一套件取最后一次结果
+morning_plans.gd    MORNING PLANS 122 checks, 0 failures.
+morning_roastery_wrap.gd    ROASTERY WRAP 223 checks, 0 failures.
+morning_roastery.gd    ROASTERY 733 checks, 0 failures.
+morning_islet.gd    ISLET 109 checks, 0 failures.
+morning_flight_wrap.gd    FLIGHT WRAP 214 checks, 0 failures.
+morning_flight.gd    FLIGHT 134 checks, 0 failures.
+morning_gifts_wrap.gd    GIFTS WRAP 329 checks, 0 failures.
+morning_gifts.gd    GIFTS 144 checks, 0 failures.
+morning_hotel.gd    HOTEL 126 checks, 0 failures.
+morning_hotel_wrap.gd    HOTEL WRAP 391 checks, 0 failures.
+morning_beach.gd    BEACH 44 checks, 0 failures.
+morning_beach_wrap.gd    BEACH WRAP 229 checks, 0 failures.
+morning_rail.gd    RAIL 49 checks, 0 failures.
+morning_rail_wrap.gd    RAIL WRAP 238 checks, 0 failures.
+morning_transit.gd    TRANSIT 57 checks, 0 failures.
+morning_neighbors.gd    NEIGHBORS 63 checks, 0 failures.
+morning_park.gd    PARK 14 checks, 0 failures.
+morning_closet.gd    CLOSET 153 checks, 0 failures.
+morning_terrace.gd    TERRACE 62 checks, 0 failures.
+morning_nest.gd    NEST 69 checks, 0 failures.
+morning_day_edges.gd    MORNING DAY EDGES 32 checks, 0 failures.
+morning_day.gd    MORNING DAY 39 checks, 0 failures.
+morning_friday.gd    FRIDAY 74 checks, 0 failures.
+morning_saturday.gd    SATURDAY 80 checks, 0 failures.
+morning_sunday.gd    SUNDAY 68 checks, 0 failures.
+morning_memories.gd    MORNING MEMORIES 54 checks, 0 failures.
+morning_night.gd    MORNING NIGHT 55 checks, 0 failures.
+morning_lunch.gd    LUNCH 82 checks, 0 failures.
+morning_grocery.gd    GROCERY 107 checks, 0 failures.
+morning_diary.gd    DIARY 36 checks, 0 failures.
+morning.gd    MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+cafe.gd    Cafe test ended with 0 failures.
+city.gd    City tour 1490 frames, 0 failures.
+weekend.gd    Weekend routes: 9 stores, 1825 ticks, 0 failures.
+launcher.gd    BEAR_LAUNCHER PASS / 58
+morning_ride.gd    MORNING RIDE 75 checks, 0 failures.
+morning_breakfast.gd    MORNING BREAKFAST 60 checks, 0 failures.
+phone.gd    Phone and calendar (headless): 0 failures.
+mall.gd    Weekend mall visit: 0 failures.
+diner.gd    Diner test ended with 0 failures.
+
+AA 送单修复复测 · Godot 4.8
+自主取餐和配送时同步推进路口交通。暂停、手机和手帐继续冻结。手动接管仍使用原有更新路径。
+原补测脚本保留。新增用例在布布走到路口后放置挡路出租车，先开手机，再关手机，验证没有切换角色、没有读档也能回公司且只付一次配送费。
+无窗口 morning_plans.gd    129 项通过
+无窗口 morning_plans_wrap.gd    153 项通过
+1120×630 morning_plans_wrap.gd    189 项通过
+两次独立茶饮读档检查各 5 项通过。实机中的送达和回家可见 ../pets/pets.mp4 的 01:15 至 01:42。

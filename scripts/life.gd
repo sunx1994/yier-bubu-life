@@ -136,7 +136,7 @@ func partner_dept() -> int:
 	return (job_index()+2-day%2)%3
 
 func office_task() -> String:
-	if work==3: return "leave"
+	if work==3 or flags.has("pair_early"): return "leave"
 	if work==1 and not flags.has("meeting"): return "meeting"
 	if work==2 and not flags.has("team") and not flags.has("bonus"):
 		return flags.get("assignment","director")
@@ -193,7 +193,7 @@ func salary_base() -> int:
 func total_pay() -> int:
 	# Never recalculate an already-paid shift after a raise or a job change.
 	if flags.has("paid"): return int(flags.paid)
-	if weekend(): return 0
+	if weekend() or flags.has("pair_early"): return 0
 	return salary_base() + (20 if flags.has("bonus") else 0) - (10 if flags.has("late") else 0)
 
 # A single transaction per action, including the boss decision and the paycheck.
@@ -318,6 +318,7 @@ func act(id: String) -> String:
 			place = "night"
 			flags.erase("partner")
 			if weekend(): return "到家啦，还可以再出门逛逛。"
+			if flags.has("pair_early"): return "今天早早回家，一起歇一歇吧。"
 			minutes = maxi(minutes, int(SHIFTS[job_index()].end) + 90)
 			return "到家啦，今晚想做什么？"
 		"dinner":

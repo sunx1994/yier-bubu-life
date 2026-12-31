@@ -58,7 +58,7 @@ static func contact(size:Vector2) -> MeshInstance3D:
 
 func build(r: Route) -> void:
 	add_child(road)
-	road.build(r.home)
+	road.build(r.dusk)
 	add_child(bike)
 	bike.build()
 	bike.add_child(contact(Vector2(1.83,4.45)))

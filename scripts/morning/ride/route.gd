@@ -14,6 +14,7 @@ const SCALE := (Life.HOME - Life.OFFICE) / (2. * DOOR)
 const AREA := AABB(Vector3(-END,-1,-EDGE), Vector3(END*2,2,EDGE*2))
 var drive: Drive
 var home: bool
+var dusk: bool
 var direction: float
 var parking: Vector3
 var stops: Array[Vector3]
@@ -28,6 +29,7 @@ var fare_key: String
 
 func _init(l) -> void:
 	home = l.flags.has("off")
+	dusk = home and (not l.flags.has("pair_early") or l.minutes>=1080)
 	direction = 1. if home else -1.
 	fare_key = "commute_return" if home else "commute_out"
 	parking = Vector3(direction*DOOR,0,BAY)

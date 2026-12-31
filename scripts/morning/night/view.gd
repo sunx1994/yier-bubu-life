@@ -74,6 +74,7 @@ func sofa_open(c) -> String:
 	if c.memories.print_image: return "那张晚霞里，你正好在看我。"
 	if c.life.flags.has("cook"): return "晚上的面好香，汤也喝完了。"
 	if c.life.flags.has("dinner"): return "刚才那顿饭，吃得好暖。"
+	if c.life.flags.has("pair_leave"): return "休息的时候就想靠着你。"
 	if c.life.weekend(): return "周末就想靠着你。"
 	if c.shift.order=="paid" or c.life.flags.has("off"): return "今天跑了一天，终于能歇歇脚了。"
 	return "沙发这边，给你留了个位置。"
@@ -96,6 +97,7 @@ func bedside_line(c) -> String:
 	if hug_again: return "再抱一会儿，还是关灯？"
 	if c.memories.print_image: return "看着相框，再抱一下好不好？"
 	if ate(c): return "吃饱了，要不要关灯？"
+	if c.life.flags.has("pair_leave"): return "今天玩够啦，早点休息吧。"
 	if c.life.weekend(): return "周末也早点休息吧。"
 	return "关灯吗？还是再抱一下？"
 
@@ -116,6 +118,7 @@ func sleep_open(c) -> String:
 	if c.memories.print_image and c.memories.framed.get_slice("-",0) in ["kite","disc","picnic"]: return "晚安，梦里也一起去草地上玩吧。"
 	if c.memories.print_image: return "晚霞还在窗边，安心睡吧。"
 	if ate(c): return "吃饱了，被角给你掖好啦。"
+	if c.life.flags.has("pair_leave"): return "今天没白请假，睡个好觉吧。"
 	if c.life.weekend(): return "周末也要好好睡。"
 	return "被角给你掖好啦。"
 

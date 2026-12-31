@@ -35,7 +35,7 @@ static func draw(c,r:Route,side:bool) -> void:
 	var l = c.life
 	var dest := "松果里" if r.home else "办公园区"
 	c.paper(Rect2(26,23,243,60),28)
-	c.icon("moon" if r.home else "sun",Vector2(60,53),.94)
+	c.icon("moon" if r.dusk else "sun",Vector2(60,53),.94)
 	c.text_at(l.clock(),Vector2(125,54),26,c.INK,1,true)
 	c.stroke([Vector2(178,35),Vector2(178,71)],Color("e6c9a8"),2)
 	c.icon("coin",Vector2(204,53),.7)
@@ -60,7 +60,7 @@ static func draw(c,r:Route,side:bool) -> void:
 	var title: String = LABELS[id]
 	if r.parked:
 		line = "车停好啦，牵着手回家吧" if r.home else "布布在楼下等，一二先去上班吧"
-		help = "进门后继续今晚的生活 · K 可回到街上" if r.home else "进大楼乘电梯 · 到岗后按 Tab 切布布"
+		help = "进门后继续今天的生活 · K 可回到街上" if r.home else "进大楼乘电梯 · 到岗后按 Tab 切布布"
 		if r.home: title = "一起回家"
 	elif r.mounted:
 		var mode := "自动带路" if r.guided else "自己骑"

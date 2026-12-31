@@ -82,11 +82,7 @@ func command(c,id:String) -> void:
 			say("已取消接下班，各自回家吧。")
 		"pair_order":
 			if not brown or order!="none" or now(c)>=end(l): return
-			order_id = JOB.id
-			accepted = l.day
-			ready_at = now(c)+JOB.prep
-			order = "pickup"
-			say("接到啦，先到松果咖啡取热拿铁。")
+			take_order(c)
 		"pair_cancel":
 			if not brown or order not in ["pickup","deliver"]: return
 			stop()
@@ -99,6 +95,14 @@ func command(c,id:String) -> void:
 			target = id
 			notice_left = 0.
 	reconcile(c)
+
+func take_order(c) -> void:
+	if order!="none" or now(c)>=end(c.life): return
+	order_id = JOB.id
+	accepted = c.life.day
+	ready_at = now(c)+JOB.prep
+	order = "pickup"
+	say("接到啦，先到松果咖啡取热拿铁。")
 
 func finish(c) -> void:
 	var action := target
@@ -121,7 +125,9 @@ func finish(c) -> void:
 func tick(c,delta:float) -> void:
 	notice_left = maxf(0.,notice_left-delta)
 	if not brown: return
-	var input: Vector2 = c.axes()
+	walk_route(c,delta,c.axes())
+
+func walk_route(c,delta:float,input:Vector2) -> void:
 	moving = false
 	var step := Vector2.ZERO
 	if input!=Vector2.ZERO:
