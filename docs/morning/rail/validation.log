@@ -1,0 +1,82 @@
+Godot 4.8 stable · W1 第一次和布布坐火车 · 独立存档及相册
+V 换乘复核 1120x630
+TRANSIT WRAP 200 checks, 0 failures.
+无窗口回归
+morning_rail exit 0
+RAIL 49 checks, 0 failures.
+morning_transit exit 0
+TRANSIT 57 checks, 0 failures.
+morning_transit_wrap exit 0
+TRANSIT WRAP 171 checks, 0 failures.
+city exit 0
+City tour 1490 frames, 0 failures.
+weekend exit 0
+Weekend routes: 9 stores, 1825 ticks, 0 failures.
+morning exit 0
+MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+morning_neighbors exit 0
+NEIGHBORS 63 checks, 0 failures.
+morning_lake exit 0
+LAKE 53 checks, 0 failures.
+morning_saturday exit 0
+SATURDAY 80 checks, 0 failures.
+morning_sunday exit 0
+SUNDAY 68 checks, 0 failures.
+morning_memories exit 0
+MORNING MEMORIES 54 checks, 0 failures.
+morning_ride exit 0
+MORNING RIDE 75 checks, 0 failures.
+morning_day exit 0
+MORNING DAY 39 checks, 0 failures.
+launcher exit 0
+BEAR_LAUNCHER PASS / 58
+最终版火车专项复跑
+RAIL 49 checks, 0 failures.
+连续点按 · 从选择页开始，周六出门后计帧
+1280x720
+RAIL PLAY 2756 frames
+DAY PLAY failures=0
+1120x630
+RAIL PLAY 2756 frames
+DAY PLAY failures=0
+地铁到松果广场 → 松果站 08:09 → 晴海市 09:09 → 松果广场 10:09 → 公交到松果里 10:31
+一二 50 → 47 → 27 → 27 → 25 币。布布钱包不变。三张实拍照片入册，最后一张装框。
+rail.mp4 · H.264 · 1280x720 · 24 fps 固定步进 · 114.83 s · 无声 · 完整解码 2756 帧，未检出持续 0.08 秒的黑屏。
+录像内点击记录（帧号、操作与主时钟，车上显示时间到站后才计入主时钟）
+23 trip_open 07:50
+37 trip_rail 07:50
+51 rail_open 07:50
+87 trip_go 07:50
+220 trip_go 07:53
+367 trip_back 07:53
+515 rail_open 08:09
+615 rail_go 08:09
+629 rail_b 08:09
+683 rail_go 08:09
+730 rail_go 08:09
+962 rail_go 08:09
+1107 rail_eat 08:09
+1206 rail_hand 08:09
+1248 rail_rest 08:09
+1351 rail_rest 08:09
+1383 rail_view 08:09
+1443 rail_view 08:09
+1452 rail_hand 08:09
+1502 rail_snap 08:09
+1652 rail_go 08:09
+1802 rail_snap 09:09
+1832 rail_go 09:09
+1941 rail_hand 09:09
+1982 rail_snap 09:09
+2015 rail_back 09:09
+2151 phone 10:09
+2165 phone_album 10:09
+2223 album_frame 10:09
+2259 phone_close 10:09
+2273 trip_open 10:09
+2287 trip_bus 10:09
+2301 trip_to2 10:09
+2346 trip_go 10:09
+2437 trip_go 10:09
+2543 trip_hand 10:09
+2596 trip_back 10:09
