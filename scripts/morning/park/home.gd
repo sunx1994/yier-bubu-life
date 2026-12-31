@@ -1,8 +1,9 @@
 extends "res://scripts/morning/office/home.gd"
 ## One lazy park viewport at a time. The 2D game owns all date and save state.
-const PARKS := {"swing":"res://scripts/morning/park/swing.gd",
+const PARKS := {"neighbors":"res://scripts/morning/neighbors/visit.gd",
+	"swing":"res://scripts/morning/park/swing.gd",
 	"meadow":"res://scripts/morning/meadow/outing.gd","lake":"res://scripts/morning/lake/outing.gd"}
-const KEYS := {KEY_G:"swing_open",KEY_T:"meadow_open",KEY_L:"lake_open"}
+const KEYS := {KEY_U:"neighbors_open",KEY_G:"swing_open",KEY_T:"meadow_open",KEY_L:"lake_open"}
 var park_visit
 var park_intro := 0
 var swing:
@@ -13,8 +14,19 @@ var meadow:
 var lake:
 	get: return park_visit if life.panel=="lake" else null
 
+var neighbors:
+	get: return park_visit if life.panel=="neighbors" else null
+
 func can_swing() -> bool:
-	return life.place=="street" and on_date() and not paused and life.panel=="" \
+	return on_date() and _sidewalk()
+
+func can_neighbors() -> bool:
+	return _sidewalk() and phase==Phase.FREE and not City.bikes(life) and store.pal.who(life)<0 \
+		and not shift.brown and not shift.moving and shift.target=="" and shift.order not in ["pickup","deliver"] \
+		and shift.meet!="booked" and rain_scene=="" and crossing=="" and not stepping
+
+func _sidewalk() -> bool:
+	return life.place=="street" and not paused and life.panel=="" \
 		and phone.page=="" and not walking and not has_route and room_dest.x<0 \
 		and timer<=0. and pending=="" and mall.waiting=="" and not ride and not stroll \
 		and curtain<=0. and not releasing and not Traffic.in_road(life.position.y)
@@ -27,7 +39,9 @@ func _enter_park(kind:String) -> void:
 	if park_visit: park_visit.free()
 	park_visit = model.new()
 	add_child(park_visit)
-	park_visit.build(life)
+	if kind=="neighbors":
+		park_visit.build(life,on_date() or breakfast.accompanied or shift.meet=="met")
+	else: park_visit.build(life)
 	life.panel = kind
 	park_intro = 0
 	buttons.clear()
@@ -36,7 +50,10 @@ func _enter_park(kind:String) -> void:
 
 func request(id:String) -> void:
 	if id in KEYS.values():
-		if can_swing() or (park_visit and id!=life.panel+"_open" and park_intro>=2):
+		var allowed := can_neighbors() if id=="neighbors_open" else can_swing()
+		if park_visit:
+			allowed = park_intro>=2 and id!=life.panel+"_open" and on_date()
+		if allowed:
 			_enter_park(id.trim_suffix("_open"))
 		return
 	if not park_visit:
@@ -52,7 +69,7 @@ func request(id:String) -> void:
 		play_cue("tap")
 	elif park_intro>=2 and id.begins_with(life.panel+"_"):
 		if id==life.panel+"_photo":
-			if park_visit.flash>0.: return
+			if park_visit.flash>0. or (neighbors and neighbors.journal): return
 			if not testing and park_visit.photo(self):
 				park_visit.flash = .29
 				park_visit.say("合影已存好，去相册选作相框吧。")
@@ -65,7 +82,7 @@ func _input(e:InputEvent) -> void:
 	var key:bool = e is InputEventKey and e.pressed and not e.echo
 	var click:bool = e is InputEventMouseButton and e.button_index==MOUSE_BUTTON_LEFT
 	var id := button_id(e.position) if click and e.pressed else ""
-	if key and e.keycode in KEYS and (park_visit or can_swing()):
+	if key and e.keycode in KEYS and (park_visit or (can_neighbors() if e.keycode==KEY_U else can_swing())):
 		id = KEYS[e.keycode]
 	if id in KEYS.values():
 		request(id)
@@ -109,10 +126,11 @@ func _draw() -> void:
 	if park_intro>=2: park_visit.controls(self)
 	else:
 		draw_rect(SCREEN,CREAM)
-		text_at("一起去滨河公园",Vector2(640,360),24,TEAL)
+		text_at("去松果集市" if neighbors else "一起去滨河公园",Vector2(640,360),24,TEAL)
 
 func draw_ui() -> void:
 	super.draw_ui()
+	if can_neighbors(): chip(Vector2(1162,119),"neighbors_open","拜访街坊 · U","heart",false,false)
 	if can_swing():
 		chip(Vector2(389,498),"swing_open","公园秋千 · G","heart",false,false)
 		chip(Vector2(1059 if cafe_invited() else 889,498),"meadow_open","草地放风筝 · T","heart",false,false)

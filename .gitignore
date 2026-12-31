@@ -14,3 +14,6 @@ __pycache__/
 /docs/morning/**/wrap/play_*/**/*.png
 /docs/morning/**/wrap/timing_*/**/*.png
 /docs/*.zip
+
+# Local installers and cached export tools
+/dist/

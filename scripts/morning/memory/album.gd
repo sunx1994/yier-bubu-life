@@ -3,7 +3,11 @@ extends RefCounted
 ## checkpoint can be rewound without rewinding the player's photographs.
 const PREFS := "keepsakes.json"
 const PLACES := {"river":"滨河步道","mall":"松果商场","cafe":"松果咖啡","style":"双熊衣柜","swing":"公园秋千",
-	"lake":"湖上合影","kite":"一起放风筝","disc":"草地飞盘","picnic":"双熊野餐"}
+	"express":"海风号列车","seaside":"晴海市","beach":"晴海沙滩","hotel":"听海旅店",
+	"air":"松果航空","island":"云朵岛","roastery":"两颗豆子",
+	"kitten":"家里的小猫","puppy":"家里的小狗","garden":"阳台小农场","drive":"风车湖自驾","camp":"星松营地",
+	"pier":"云朵栈道","sundae":"云朵冰铺","reef":"玻璃船","beacon":"爱心灯塔",
+	"bus":"松果巴士","metro":"地铁一号线","neighbors":"松果街坊","lake":"湖上合影","kite":"一起放风筝","disc":"草地飞盘","picnic":"双熊野餐"}
 var directory := ""
 var stars := {}
 var framed := ""

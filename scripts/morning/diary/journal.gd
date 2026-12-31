@@ -7,7 +7,7 @@ const Box = preload("res://scripts/morning/lunch/box.gd")
 const Toys = preload("res://scripts/mall_crane.gd")
 const Menu = preload("res://scripts/shop_catalog.gd")
 const Films = preload("res://scripts/cinema_show.gd")
-const ORDER := ["bento","rain","soup","care","film","mall","gift","cafe","river","bridge","breakfast","dinner","hug","bed","nest"]
+const ORDER := ["bento","rain","soup","care","film","mall","gift","cafe","river","bridge","breakfast","dinner","hug","bed","nest","free_day","pet","farm","drive","camp"]
 const STAGES := ["刚开始合写","有了小默契","心照不宣","最好的搭档"]
 const WISH := {"breakfast":"一起吃早饭","hug":"给你一个拥抱"}
 const ARCHIVE := 104
@@ -25,10 +25,24 @@ static func filename(name,prefix:String,d:int) -> String:
 	return ""
 
 static func valid(kind,data,d:int) -> bool:
-	if not data is Array or data.size()>3: return false
+	if not data is Array or data.size()>(4 if kind=="pet" else 3): return false
 	for v in data:
 		if not (v is bool or v is int or v is String): return false
 	match kind:
+		"camp":
+			return data.size() in [2,3] and data[0] is int and data[0] in [0,1,2] and data[1] is bool and (data.size()==2 or (data[2]!="" and filename(data[2],"camp",d)==data[2]))
+		"drive":
+			if data.size()<2 or not data[0] is int or data[0] not in [0,1,2]: return false
+			if not data[1] is int or data[1]<0 or data[1]>d*24: return false
+			return data.size()==2 or (data[2]!="" and data[2]==filename(data[2],"drive",d))
+		"farm":
+			if data.size() not in [1,2] or data[0] not in ["water","pick","soup","berry","both","photo"]: return false
+			return data.size()==1 or (data[1]!="" and data[1]==filename(data[1],"garden",d))
+		"pet":
+			if data.size()<3 or data[0] not in ["cat","dog"] or not data[1] is String or data[1].length() not in [2,3]: return false
+			if data[2] not in ["adopt","eat","pet","play","sleep","photo"]: return false
+			return data.size()==3 or (data[3]!="" and data[3]==filename(data[3],"kitten" if data[0]=="cat" else "puppy",d))
+		"free_day": return data.size()==1 and data[0] in ["park","shop","trip","delivery","garden","early"]
 		"nest": return data.size()==2 and data[0] in ["","tv","window"] and (data[1]=="" or data[1] in Toys.TOYS)
 		"bento": return data.size()==2 and data[0] in Box.MENU and data[1] is bool
 		"rain": return data in [["home"],["borrowed"]]
@@ -80,6 +94,12 @@ static func note(l,d,kind:String,data:=[]) -> void:
 	if not good_date(d,l) or not valid(kind,data,d): return
 	var j := book(l)
 	if not j.days.has(d): j.days[d] = {}
+	# Keep the first completed activity even if the pair does more that day.
+	if kind in ["free_day","pet"] and valid(kind,j.days[d].get(kind),d):
+		if kind=="pet" and data.size()==4:
+			var entry:Array = j.days[d].pet
+			if entry[0]==data[0] and entry[1]==data[1]: j.days[d].pet = entry.slice(0,3)+[data[3]]
+		return
 	j.days[d][kind] = data.duplicate()
 
 # Import the dated receipts both on old saves and before a new week replaces

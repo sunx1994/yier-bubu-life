@@ -1,0 +1,59 @@
+Godot 4.8 | U | isolated save and album | headless (test, exit status, summary)
+morning_neighbors 0 NEIGHBORS 63 checks, 0 failures.
+morning_lake_wrap 0 LAKE WRAP 113 checks, 0 failures.
+morning_lake 0 LAKE 53 checks, 0 failures.
+morning_park 0 PARK 14 checks, 0 failures.
+morning_meadow 0 MEADOW 29 checks, 0 failures.
+morning_nest 0 NEST 69 checks, 0 failures.
+morning_daily 0 DAILY 1222 checks, 0 failures.
+morning_saturday 0 SATURDAY 80 checks, 0 failures.
+morning_sunday 0 SUNDAY 68 checks, 0 failures.
+morning_day 0 MORNING DAY 39 checks, 0 failures.
+morning_memories 0 MORNING MEMORIES 54 checks, 0 failures.
+morning 0 MORNING 40 checks, 0 failures. Original after exit ["street", 1, 470, 50, [50, 90, 98, 67, 76]]
+run 0 BearDay checks finished with 0 failures.
+city 0 City tour 1490 frames, 0 failures.
+weekend 0 Weekend routes: 9 stores, 1825 ticks, 0 failures.
+neighbors 0 Neighbor test: true
+launcher 0 BEAR_LAUNCHER PASS / 58
+
+1120x630 | first-day smoke before final material & return-gift pass
+NEIGHBORS PLAY 1171 frames
+DAY PLAY failures=0
+1280x720 | 24 fps fixed step | live launcher + pointer inputs | silent H.264, 3012 decoded frames
+277 click sat_start 07:35 home none none
+32 click neighbors_open 07:50 street none none
+90 click neighbors_rabbit 07:50 street none none
+154 click neighbors_talk 07:50 street none none
+205 click neighbors_other 07:50 street none none
+264 click neighbors_help 07:50 street none none
+324 click neighbors_cat 07:50 street none none
+383 click neighbors_help 07:50 street none none
+430 click neighbors_book 07:50 street none none
+483 click neighbors_book 07:50 street none none
+508 click neighbors_rabbit 07:50 street none none
+568 click neighbors_help 07:50 street none none
+628 click neighbors_dog 07:50 street none none
+698 click neighbors_help 07:50 street none none
+761 click neighbors_group 07:50 street none none
+874 click neighbors_photo 07:50 street none none
+912 click neighbors_back 07:50 street none none
+942 click neighbors_open 07:50 street none none
+980 click neighbors_rabbit 07:50 street none none
+1044 click neighbors_back 07:50 street none none
+1082 click phone_album 07:50 street none none
+1138 click album_frame 07:50 street none none
+1202 click sat_go 07:50 street none none
+1678 click sat_home 08:38 street none none
+2134 click night_bed 09:29 night none none
+2257 click night_tuck 09:29 night none none
+2408 click wake_pair 07:35 home none none
+2528 click sun_yes 07:35 home none none
+2755 click neighbors_open 07:50 street none none
+2790 click neighbors_rabbit 07:50 street none none
+2856 click neighbors_talk 07:50 street none none
+2923 click neighbors_book 07:50 street none none
+2975 click neighbors_book 07:50 street none none
+2984 click neighbors_back 07:50 street none none
+NEIGHBORS PLAY 3012 frames
+DAY PLAY failures=0

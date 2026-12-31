@@ -19,6 +19,38 @@ var from_home := false
 # Title, Yier's entry, Bubu's entry, Bubu's prompt at the sofa.
 static func story(k:String,a:Array) -> Array:
 	match k:
+		"camp":
+			if a[0]==2: return ["湖上的第一缕光","从帐篷里醒来，太阳刚好爬过山头。","我悄悄数了三下，才舍得叫醒你。","明年还来这里吧。"]
+			return ["今晚住在星空下","我们分了最后一串"+("玉米" if a[1] else "彩椒")+"，一起等到流星。","你说想再去旅行，我已经开始挑路线了。" if a[0]==0 else "你说想常常这样，一起坐到火光变小。","上回许的愿，还记得吗？"]
+		"drive":
+			var model:String = ["薄荷小圆","蜜糖跑跑","山野伙伴"][a[0]]
+			if a[1]==0: return ["我们的第一辆车","今天拿到了「"+model+"」的钥匙。","我把两边的后视镜都擦亮了。","第一次兜风，去哪儿呢？"]
+			return ["开车去风车湖","第 %d 次开着「%s」来到湖边。"%[a[1],model],"过桥的时候，两只耳朵都被风吹起来了。","下次换我开，你看花。"]
+		"farm":
+			match a[0]:
+				"photo": return ["阳台上的合影","一二按下快门的时候，我还在看你。","以后每次丰收，都来这里拍一张吧。","下回换我来拍。"]
+				"water": return ["第一片叶子","一二扶着小苗，我来浇水。","明天醒了，先去阳台看看。","你猜谁先长大？"]
+				"pick": return ["丰收的小阳台","今天的菜篮子，沉甸甸的。","刚摘的，闻起来还有太阳的味道。","一起做顿饭吧？"]
+				"soup": return ["从花盆到餐桌","小番茄和胡萝卜，煮成了两碗汤。","我把最甜的那一块留给你了。","明天再种两盆吧。"]
+				"berry": return ["小店的新原料","我们把自家种的草莓送到了两颗豆子。","明天的草莓牛乳，应该会很甜吧。","下次你来拉花？"]
+				"both": return ["一半给你，一半给小店","蔬菜煮成两碗汤，草莓留给了小店。","这么小的阳台，够我们忙好一阵呢。","再种一茬吧？"]
+		"pet":
+			var pet_name:String = a[1]
+			match a[2]:
+				"adopt": return [pet_name+"到家啦","今天，和布布领养了一只"+("小橘猫。" if a[0]=="cat" else "小狗。"),"一叫它的名字，两只耳朵就竖了起来。","家里多了一串小脚印呢。"]
+				"eat": return [pet_name+"开饭啦","刚放下小碗，它就凑过来了。","胡子上还挂着一粒呢。","明天换我来喂吧。"]
+				"play": return ["谁接住了球","和布布传球，"+pet_name+"跳得比球高。","我俩都没舍得把球收起来。","还要再来一局吗？"]
+				"pet": return ["毛茸茸的手心",pet_name+"把脑袋靠在手心里。","它眯起眼睛的时候，好像你呀。","再去摸摸它吧？"]
+				"photo": return ["一家三口",pet_name+"坐在我们中间，拍了一张合照。","刚才它看镜头了！","要不要把这张摆在家里？"]
+				"sleep": return [pet_name+"的小梦","我们陪它安安静静地睡着了。","爪子动了一下，在梦里跑步呢。","你猜它梦见了什么？"]
+		"free_day":
+			match a[0]:
+				"park": return ["草地上的风","和布布在草地上玩，玩得忘了时间。","风一吹，草尖挠得脚心好痒。","下次还去那片草地，好不好？"]
+				"shop": return ["两颗豆子打烊啦","和布布一起开店，也一起结了账。","打烊了，爪子上还有咖啡香。","下回开店，咱俩换个班吧？"]
+				"trip": return ["坐火车去看海","和布布坐上海风号，一路到了海边。","刚下火车，耳朵就被海风吹歪了。","下次坐火车，你想坐靠窗那边吗？"]
+				"delivery": return ["布布送咖啡","今天的咖啡，布布自己全送完了。","最后一杯送到，脚步都轻了。","想听听我在路上碰见了谁吗？"]
+				"garden": return ["窗台上的薄荷","布布把窗台上的薄荷照料得真好。","轻轻碰一下叶子，爪子就香了。","明早一起数数，长新叶子了吗？"]
+				"early": return ["提早下班啦","今天早早收工，和布布一起出了公司。","忽然多出一段时间，想跟你慢慢走。","要是明天也能早走，你想去哪儿？"]
 		"nest":
 			var mine:String = {"tv":"两张合影并排摆在了电视柜上。","window":"醒来就能看见窗边的两张合影。","":"和布布窝在沙发里，把家重新布置了一遍。"}[a[0]]
 			return ["小家的新角落",mine,"给%s也留了个位置。"%a[1] if a[1]!="" else "一点一点，家里都是我们喜欢的样子。","以后慢慢挑，不急着把家填满。"]
@@ -84,7 +116,8 @@ func choose(c,d:int,index:=0) -> void:
 	c.buttons.clear()
 
 static func picture(c,k:String,a:Array) -> ImageTexture:
-	if k not in ["mall","river","cafe"] or a[-1]=="" or c.album=="": return null
+	if k not in ["mall","river","cafe"] and not (k=="pet" and a.size()==4) and not (k=="farm" and a.size()==2) and not (k in ["drive","camp"] and a.size()==3): return null
+	if a[-1]=="" or c.album=="": return null
 	if c.memories.directory!=c.album: c.memories.restore(c.album)
 	return c.memories._load_photo(a[-1],false)
 

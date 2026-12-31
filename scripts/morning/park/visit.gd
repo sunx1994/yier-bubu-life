@@ -12,6 +12,7 @@ var speech := 3.
 var flash := 0.
 var contacts:Array[MeshInstance3D] = []
 var photo_kind := "swing"
+var saved_basename := ""
 var line := ""
 
 func setup(l,landscape:Node3D,platform:Node3D) -> void:
@@ -42,10 +43,13 @@ func say(text:String) -> void:
 	line = text
 	speech = 2.55
 
-func photo(c) -> bool:
+func photo(c,minutes:int=-1) -> bool:
 	if c.album.is_empty() or DirAccess.make_dir_recursive_absolute(c.album)!=OK: return false
 	var shot := get_texture().get_image()
 	if not shot or shot.get_size()!=size: return false
 	var stamp := Time.get_datetime_string_from_system().replace(":","-")
-	var name := "%s-%s-%d-d%d-m%d.png"%[photo_kind,stamp,Time.get_ticks_usec(),c.life.day,c.life.minutes]
-	return shot.save_png(c.album.path_join(name))==OK
+	if minutes<0: minutes = c.life.minutes
+	var name := "%s-%s-%d-d%d-m%d.png"%[photo_kind,stamp,Time.get_ticks_usec(),c.life.day,minutes]
+	if shot.save_png(c.album.path_join(name))!=OK: return false
+	saved_basename = name
+	return true
