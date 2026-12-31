@@ -1,6 +1,6 @@
 # 怎么参与
 
-这是 Godot 4 的 2.5D 游戏「打工熊的一天」。日常开发在 `main` 上进行。外人请 **Fork 后提 Pull Request**，不要申请直接推这个仓库。
+这是 Godot 4 的 2.5D 游戏「熊熊的模拟人生」。日常开发在 `main` 上进行。外人请 **Fork 后提 Pull Request**，不要申请直接推这个仓库。代码按 MIT 修改即可；角色「一二」「布布」的原作者是抖音 @pandayier（黄小B），二次修改请保留 [NOTICE](NOTICE) 里的署名。
 
 报问题、提想法请开 [Issue](https://github.com/sunx1994/yier-bubu-life/issues/new/choose)，选 **Bug** 或 **想法**。不要开空白 Issue。
 
