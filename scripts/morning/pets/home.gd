@@ -21,7 +21,7 @@ func use_slot(restore:bool) -> void:
 	if previous!=life: _forget_companion()
 
 func _pet_walk(dt:float) -> void:
-	var p := Family.read(life) if together() else {}
+	var p := Family.read(life) if together() or life.flags.get("solo_focus",false) else {}
 	if companion and (p.is_empty() or companion.at_home!=life.place or companion.label!=p.name or companion.kind!=p.kind):
 		_forget_companion()
 	if p.is_empty() or paused or life.panel!="" or phone.page!="": return

@@ -188,7 +188,7 @@ func develop(c) -> String:
 	if not shot or shot.is_empty() or c.album.is_empty(): return ""
 	if DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(c.album))!=OK: return ""
 	var stamp := Time.get_datetime_string_from_system().replace(":","-")
-	var name := "cafe-%s-%d-d%d-m%d.png"%[stamp,Time.get_ticks_usec(),c.life.day,c.life.minutes]
+	var name := "%s-%s-%d-d%d-m%d.png"%[c.store.kind,stamp,Time.get_ticks_usec(),c.life.day,c.life.minutes]
 	return name if shot.save_png(c.album.path_join(name))==OK else ""
 
 func scene(c) -> void:

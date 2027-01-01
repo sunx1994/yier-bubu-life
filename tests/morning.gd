@@ -30,7 +30,9 @@ func fresh(classic: bool):
 	c.testing = true
 	root.add_child(c)
 	c.set_process(false)
-	key(c,KEY_E)
+	# Compare the two solo routes. The default E now wakes both in the pair scene.
+	if classic: key(c,KEY_E)
+	else: c.request("wake")
 	key(c,KEY_TAB)
 	tick(c,185)
 	check(c.life.place=="home" and c.animation=="","wake")
@@ -43,6 +45,10 @@ func finish(c) -> Array:
 	var result := [take(c)]
 	c.request("out")
 	tick(c,260)
+	if c.has_method("solo_switch"):
+		check(c.phase==c.Phase.EXIT,"door offers both choices after solo wake")
+		c.request("leave_alone")
+		tick(c,260)
 	check(c.life.place=="street","exit")
 	result.append(take(c))
 	c.free()

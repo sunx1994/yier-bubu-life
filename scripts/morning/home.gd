@@ -198,6 +198,7 @@ func walk_room(delta: float, input_dir := Vector2.ZERO) -> void:
 		stride = fmod(stride+motion.length()/10.,8.)
 
 func suggested() -> String:
+	if life.place=="bed" and timer<=0: return "wake_pair"
 	if available():
 		var extra := breakfast.suggested(self)
 		if extra!="": return extra
@@ -324,9 +325,10 @@ func commit(id: String) -> void:
 		breakfast.needs = stats
 
 func interact(id: String) -> void:
-	if id=="out" and breakfast.active and life.place=="home" and available():
+	if id=="out" and life.place=="home" and available():
 		if id not in flat.options(life) or approach(id): return
 		stop_pair()
+		breakfast.active = true
 		phase = Phase.EXIT
 		return
 	if id=="reset":

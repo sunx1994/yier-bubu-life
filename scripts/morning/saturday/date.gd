@@ -26,11 +26,15 @@ class WeekendCity extends City:
 			return
 		super.pill(c,at,title,id,symbol,selected)
 
-class WeekendShop extends Store:
+class WeekendShop extends "res://scripts/morning/together/shop.gd":
 	# Shop counters/wardrobes and cut-ins are always owned by Yier.
 	func draw_player(c,p:Vector2,sitting:bool) -> void:
-		if not c.on_date():
+		if not c.on_date() and not paired(c):
 			super.draw_player(c,p,sitting)
+			return
+		if sitting and kind=="restaurant":
+			super.draw_player(c,p,sitting)
+			c.image_at("morning/breakfast/bubu0",Plan.screen(Vector2(17.625,Dining.PLAYER_Y)),123.,.936,true)
 			return
 		var other := Plan.screen(pal.feet)
 		var behind := other.y<=Plan.screen(p).y
@@ -127,10 +131,11 @@ func can_trade_places() -> bool:
 func _process(delta:float) -> void:
 	traffic.trailing_feet = store.pal.feet if life.place=="street" and on_date() else Vector2.INF
 	super._process(delta)
-	if not on_date() or paused or phone.page!="" or life.panel!="" or timer>0: return
+	if (not on_date() and not store.paired(self)) or paused or phone.page!="" or life.panel!="" or timer>0: return
 	if life.place in ["street","store"]: follow_companion(delta)
 
 func follow_companion(delta:float,goal:=Vector2.INF) -> void:
+	if life.place=="store" and store.dinner.gathering: goal = store.seat_peer()
 	var start := store.pal.feet
 	if life.place=="street": store.pal.follow_street(self,minf(delta,.1))
 	else: store.pal.follow_room(self,minf(delta,.1),goal)

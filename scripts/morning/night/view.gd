@@ -9,6 +9,7 @@ var bedside_seen := false
 var hug_again := false
 
 func caption(id:String,l) -> String:
+	if id=="wake_pair": return "一起起床"
 	if id=="night_tuck": return "一起入睡"
 	return super.caption(id,l)
 
@@ -21,7 +22,9 @@ func draw(c) -> void:
 	if c.evening.resting or in_bed(c):
 		close_up(c)
 		if c.life.place=="bed" and c.timer<=0 and not c.paused and c.phone.page=="":
-			actions(c)
+			c.hit(Rect2(875,183,291,209),"wake_pair")
+			c.chip(Vector2(989,176),"wake","自己起床","clock",false,false)
+			if not c.life.flags.has("snooze"): c.chip(Vector2(1040,398),"snooze","再睡半小时","moon",false,false)
 			c.chip(Vector2(828,176),"wake_pair","一起起床","heart",true)
 		return
 	super.draw(c)

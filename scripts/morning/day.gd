@@ -33,12 +33,15 @@ func now(c) -> int:
 		return roundi(lerpf(c.life.minutes,c.acting.target_time,c.acting.progress(c.duration-c.timer)))
 	return c.life.minutes
 
+func street_switch(l) -> bool:
+	return l.place=="street" and (l.flags.has("off") or (l.flags.get("solo_dispatch")==true and not l.weekend()))
+
 func can_split(c) -> bool:
 	if c.life.flags.get("rain_answer")=="rain_yes": return false
 	if not active or meet in ["met","home"] or c.paused or c.phone.page!="" or c.life.panel!="": return false
 	if c.timer>0 and c.animation!="work": return false
 	if c.life.place=="office": return true
-	return c.life.place=="street" and c.life.flags.has("off") and c.store.pal.who(c.life)<0 \
+	return street_switch(c.life) and c.store.pal.who(c.life)<0 \
 		and not c.City.bikes(c.life) and not c.Traffic.in_road(c.life.position.y)
 
 func say(line: String,seconds:=2.5) -> void:

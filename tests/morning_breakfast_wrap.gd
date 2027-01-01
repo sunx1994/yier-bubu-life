@@ -262,7 +262,7 @@ func stage_a_regression() -> void:
 	c.testing = true
 	root.add_child(c)
 	c.set_process(false)
-	key(c, KEY_E)
+	c.request("wake")
 	key(c, KEY_TAB)
 	tick(c, 185)
 	check(c.life.place == "home" and not c.breakfast.active, "plain wake stays Stage A")
@@ -278,6 +278,8 @@ func stage_a_regression() -> void:
 	key(c, KEY_TAB)
 	c.request("out")
 	tick(c, 260)
+	check(c.phase == c.Phase.EXIT, "solo wake can still invite Bubu")
+	act(c,"leave_alone")
 	check(c.life.place == "street" and c.life.coins == 50, "Stage A exit")
 	c.free()
 

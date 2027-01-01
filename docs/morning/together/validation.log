@@ -1,0 +1,17 @@
+Godot 4.8 stable · AE.1 / AE.2
+无窗口执行 Godot --headless --path . -s res://tests/<脚本名>.gd
+25 组各自最后一次运行通过。修复下班同行付款问题后重跑了前 7 组。
+morning_together 60, morning_checkpoint 64, morning_day 39, morning_plans 129,
+morning_sunday_wrap 71, morning_breakfast_wrap 87, morning 44
+morning_breakfast 60, morning_saturday 80, morning_sunday 68, morning_farm 70,
+morning_pets 55, morning_lunch 82, morning_night 55, morning_memories 54,
+morning_grocery 107, morning_rain 57, morning_motor 72, morning_camp 45,
+morning_camp_wrap 172（另进程日出读档 3 项）, launcher 58, run, stores, diner, cafe
+Cursor 的 AE 有窗口结果见 ../camp/wrap/验收记录.md，本轮独立复跑 AE 无窗口和日出读档。
+
+双熊版实机输入回放，使用独立临时目录，模拟输入，固定帧率，无声。
+Godot --path . --windowed --resolution 1280x720 --audio-driver Dummy --fixed-fps 24 --disable-render-loop -s res://tests/morning_together_play.gd -- <临时目录> movie force
+solo.mp4 510 帧，0 失败。旧式独行办公室存档的读回另见 morning_together。
+同一命令末尾追加 bakery，换用新的临时目录。
+bakery.mp4 992 帧，0 失败。一二钱包 50 → 35 → 28，双份入座、合影、复购可颂、单份分享。
+两段 MP4 均以 H.264 编码，1280×720，24 fps，完整解码通过。

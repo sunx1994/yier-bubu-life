@@ -26,9 +26,11 @@ static func paint(c,s,orders:Array,stage:String,t:float,clock:float,ate:bool) ->
 	var center := Vector2(640,360).lerp(Vector2(962,448 if snap else 441),u)
 	c.lens = Transform2D(0.,Vector2.ONE*zoom,0.,Vector2(640,360)-center*zoom)
 	c.local_frame()
-	var base = c.tex("shops/cafe")
+	var base = c.tex("shops/"+s.kind)
 	c.draw_texture_rect(base,c.SCREEN,false)
 	var giver := 0 if orders[1]==1 else 1
+	var gift:int = orders[1-giver]
+	var one:bool = s.dinner.single and s.kind in s.Catalog.FOOD and (snap or c.life.panel=="duo_table")
 	# Slide the two saucers apart before the receiving bear lifts a bite.
 	var slide := smoothstep(.18,.99,t)*(1.-smoothstep(2.64,3.58,t)) if sharing else 0.
 	var lift := smoothstep(1.,1.74,t)*(1.-smoothstep(2.2,2.68,t)) if sharing else 0.
@@ -75,13 +77,16 @@ static func paint(c,s,orders:Array,stage:String,t:float,clock:float,ate:bool) ->
 		for i in 2:
 			var p := Vector2(943,462) if i==0 else Vector2(981,464)
 			var slot:int = orders[1-i]
-			if slot==1:
+			if one:
+				if i!=giver: continue
+				p = Vector2(962,465)
+			if i==giver:
 				p = p.lerp(Vector2(962.,477.),slide)
 				dish = p
 			else: p += Vector2(7. if i==1 else -7.,-10.)*slide
 			var portion := .86 if ate else .75+.11*smoothstep(.92,1.24,t) if sharing else 0.
 			Food.serve_dish(c,s,slot,p,portion if slot==1 else 0.)
-			if slot==0:
+			if slot==0 and s.kind=="cafe":
 				for k in 2:
 					var w := fposmod(clock*.71+k*.5,1.)
 					c.stroke([p+Vector2(sin(w*5.)*2.,-17.-w*13.),p+Vector2(cos(w*5.)*2.,-21.-w*13.)],Color(1,1,1,.72*sin(PI*w)),1.4)
@@ -92,7 +97,9 @@ static func paint(c,s,orders:Array,stage:String,t:float,clock:float,ate:bool) ->
 			c.stroke([paw,at],Color("977766"),2.45)
 			c.stroke([paw-Vector2(0,.4),at],Color("fff3da"),1.25)
 			c.disk(at,3.3*maxf(reach,lift),Color("f2dcc1"),Color("977766"),.55)
-			Pastry.item(c,s,1,at-Vector2(0,3),25.*smoothstep(.89,1.13,t)*(1.-bite),.09*sin(PI*lift))
+			var scale := smoothstep(.89,1.13,t)*(1.-bite)
+			if s.kind=="restaurant" and scale>.01: Food.Chef.dish(c,at-Vector2(0,3),gift,15.*scale)
+			else: Pastry.item(c,s,gift,at-Vector2(0,3),25.*scale,.09*sin(PI*lift))
 	if snap or (sharing and t>1.7):
 		var heart := 1. if snap else smoothstep(1.7,2.,t)*(1.-smoothstep(3.,3.67,t))
 		if heart>.01: c.icon("heart",Vector2(962,405-4.*heart),heart*.57)
