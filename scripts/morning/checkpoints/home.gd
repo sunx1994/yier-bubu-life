@@ -1,4 +1,4 @@
-extends "res://scripts/morning/motor/home.gd"
+extends "res://scripts/morning/swim/home.gd"
 ## Only the full pair scene owns autosaves. Replays opt in with a private path.
 const Profiles = preload("res://scripts/morning/checkpoints/profiles.gd")
 const SaveUI = preload("res://scripts/morning/checkpoints/menu.gd")
@@ -26,11 +26,82 @@ func start_profiles() -> void:
 	else:
 		profiles.autosave(self)
 
+# The normal slot does not accept a mall-in-progress. Use the same
+# street landing as Mall.exit_mall without interrupting the current date.
+func pendant_checkpoint(home:bool) -> bool:
+	if not profiles: return true
+	if home:
+		life.panel = ""
+		var safe := slot.allowed(self,false)
+		if safe: flush_progress()
+		life.panel = "pendant"
+		return safe and not profiles.failed
+	var record := slot.snapshot(self)
+	record.game.panel = ""
+	record.game.place = "street"
+	record.game.position = mall.DOOR+Vector2(0,78)
+	record.game.flags.erase("mall_floor")
+	record.game.flags.erase("mall_feet")
+	record.vertical = 1
+	var ok := slot.persist(self,slot.path+".auto",record)
+	profiles.failed = not ok
+	if ok:
+		record.erase("stamp")
+		profiles.last = record
+		profiles.saved = "自动保存  ·  "+Profiles.describe(record)
+	return ok
+
+func studio_checkpoint() -> bool:
+	if not profiles: return true
+	life.panel = ""
+	var safe := slot.allowed(self,false) and not quit_requested and save_page!="welcome"
+	if safe: flush_progress()
+	life.panel = "studio"
+	return safe and not profiles.failed
+
+func swim_checkpoint() -> bool:
+	if not profiles: return true
+	life.panel = ""
+	var safe := slot.allowed(self,false) and not quit_requested and save_page!="welcome"
+	if safe: flush_progress()
+	life.panel = "swim"
+	return safe and not profiles.failed
+
+func evening_checkpoint() -> void:
+	if not profiles: return
+	life.panel = ""
+	flush_progress()
+	life.panel = "nightlife"
+	club.save_failed = profiles.failed
+
+func route_checkpoint() -> void:
+	if not profiles: return
+	life.panel = ""
+	flush_progress()
+	life.panel = "worldtrip"
+	if profiles.failed: atlas.hint = "自动保存失败，请返回街道后手动存档。"
+
+func dream_checkpoint() -> void:
+	if not profiles: return
+	life.panel = ""
+	flush_progress()
+	life.panel = "dreams"
+	if profiles.failed: dreams.hint = "自动保存失败，请回家后手动存档。"
+
+func villa_checkpoint() -> void:
+	# Only the existing stable 2D landing is serialized. Never persist a tour or a moving van.
+	if not profiles: return
+	life.panel = ""
+	flush_progress()
+	life.panel = "villa"
+	if profiles.failed: villa.hint = "自动保存失败，回起居室后请手动存档。"
+
 func flush_progress() -> void:
 	if profiles and not quit_requested and save_page!="welcome":
 		profiles.autosave(self)
 
 func _notification(what:int) -> void:
+	super._notification(what)
 	if what in [NOTIFICATION_WM_CLOSE_REQUEST,NOTIFICATION_EXIT_TREE]:
 		flush_progress()
 

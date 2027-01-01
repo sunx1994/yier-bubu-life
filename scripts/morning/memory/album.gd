@@ -2,7 +2,7 @@ extends RefCounted
 ## Shared keepsakes live beside the original, unmodified river PNGs. The daily
 ## checkpoint can be rewound without rewinding the player's photographs.
 const PREFS := "keepsakes.json"
-const PLACES := {"river":"滨河步道","mall":"松果商场","cafe":"松果咖啡","style":"双熊衣柜","swing":"公园秋千",
+const PLACES := {"swim":"松果游泳馆","claw":"松果精品娃娃机","karaoke":"松果 KTV","bbq":"河滩烧烤","ski":"白杉滑雪场","alpine":"白杉雪山","onsen":"柚汤温泉","liner":"星潮号游轮","abroad":"蓝钟国风铃城","villa":"我们的新家","party":"家里的聚会","season":"松果镇四季","river":"滨河步道","mall":"松果商场","cafe":"松果咖啡","bakery":"烘焙坊","snackbar":"小吃店","restaurant":"街角餐厅","style":"双熊衣柜","swing":"公园秋千",
 	"express":"海风号列车","seaside":"晴海市","beach":"晴海沙滩","hotel":"听海旅店",
 	"air":"松果航空","island":"云朵岛","roastery":"两颗豆子",
 	"kitten":"家里的小猫","puppy":"家里的小狗","garden":"阳台小农场","drive":"风车湖自驾","camp":"星松营地",

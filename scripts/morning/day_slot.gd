@@ -22,6 +22,7 @@ func allowed(c,_restore:bool,from_pause:=false) -> bool:
 	var l = c.life
 	if (c.paused and not from_pause) or c.phone.page!="" or c.timer>0 or c.pending!="": return false
 	if c.phase!=c.Phase.FREE or c.has_route or c.room_dest.x>=0 or c.shift.target!="": return false
+	if c.has_method("solo_busy") and c.solo_busy(): return false
 	if l.panel=="motor": return c.motoring!=null and c.motoring.mode=="camp" and not c.motoring.asking and c.motoring.camp.stable()
 	if l.panel=="rail": return c.has_method("hotel_checkpoint") and c.hotel_checkpoint()
 	if l.panel!="": return false
@@ -124,8 +125,12 @@ func decode_shift(data,l) -> Shift:
 	if not Basket.valid_day(l,s): return null
 	# A courier can spend today's fee on groceries before saving at home.
 	var spent:int = l.flags.groceries.paid.y if l.flags.has("groceries") else 0
-	if s.order=="paid" and s.money+spent<s.JOB.fee: return null
-	if s.brown and (not s.active or s.meet in ["met","home"] or not (l.place=="office" or (l.place=="street" and l.flags.has("off")))): return null
+	var meals = l.flags.get("meal_spend",0)
+	if not meals is int or meals<0 or meals>1000000: return null
+	if s.order=="paid" and s.money+spent+meals<s.JOB.fee:
+		var deed := preload("res://scripts/morning/villa/deed.gd").state(l)
+		if deed.signed!=l.day or s.money+spent+meals+deed.share<s.JOB.fee: return null
+	if s.brown and (not s.active or s.meet in ["met","home"] or not (l.place=="office" or s.street_switch(l))): return null
 	if s.meet=="home" and l.place not in ["night","report"]: return null
 	if s.meet=="met" and (l.place!="street" or not l.flags.has("off")): return null
 	if l.place in ["night","report"] and (s.order in ["pickup","deliver"] or s.meet=="booked"): return null
@@ -150,6 +155,15 @@ func decode(c,data) -> Dictionary:
 	if not l or not stats_ok(data.get("needs")): return {}
 	var s := decode_shift(data.get("pair"),l)
 	if not s: return {}
+	for flag in ["solo_focus","solo_dispatch","solo_meet","bubu_ate"]:
+		if not l.flags.get(flag,false) is bool: return {}
+	if l.flags.get("solo_dispatch",false) and (not s.active or l.weekend()): return {}
+	if l.flags.get("solo_focus",false):
+		if s.active or l.weekend() or data.v!=3 or data.get("together")!=false: return {}
+		if l.place not in ["office","street"]: return {}
+		var room = c.PairView.new()
+		room.setup(l)
+		if not data.get("bubu") is Vector2 or not data.bubu.is_finite() or not room.can_stand(data.bubu): return {}
 	var shared = data.get("shared_bed",false)
 	if not shared is bool or (shared and l.place not in ["report","bed"]): return {}
 	if data.v==4:
@@ -192,6 +206,7 @@ func read_into(c) -> bool:
 	# No mutations before both bear states and all landing points validate.
 	if c.life.panel=="motor": c.close_motor()
 	if c.life.panel=="rail": c._leave_rail(false)
+	if c.has_method("clear_solo"): c.clear_solo()
 	c.stop_pair()
 	c.acting.release()
 	c.phone = c.PhoneView.new()

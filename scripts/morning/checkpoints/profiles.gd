@@ -16,6 +16,7 @@ func filename(index:int) -> String:
 static func describe(data:Dictionary) -> String:
 	var game:Dictionary = data.game
 	var place:String = "星松营地" if data.has("camp") else "听海旅店" if data.has("hotel") else LOCATIONS.get(game.place,"")
+	if game.flags.get("solo_focus",false): place = "布布在家"
 	return "第 %d 天    %02d:%02d    %s    %d 币" % [game.day,int(game.minutes/60),game.minutes%60,place,game.coins]
 
 func inspect_slot(c,index:int,manual_only:=false) -> Dictionary:

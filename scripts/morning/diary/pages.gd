@@ -19,6 +19,56 @@ var from_home := false
 # Title, Yier's entry, Bubu's entry, Bubu's prompt at the sofa.
 static func story(k:String,a:Array) -> Array:
 	match k:
+		"swim":
+			var who:String = ["一二","布布"][a[0]]
+			if a[1]==1 and a[2]>0:
+				return ["松果游泳馆","和布布在 25 米泳池比了一场友谊赛，%s游出了 %.2f 秒。"%[who,float(a[2])/1000.],"靠在池边递来热毛巾的时候，水珠都在发亮。","下次换我当领游，再游一趟吧！"]
+			return ["布布，陪我游一趟吧","在松果恒温游泳馆并肩游了 25 米，水清澈得能看见池底的 T 形线。","你停在水里回头等我追上来的那一刻，我一点也不怕水啦。","下次还戴这两顶泳帽去游泳吧！"]
+		"claw":
+			var chick:String = ["麦霸鸡","草莓鸡","睡帽鸡"][a[0]]
+			return ["这只我来抓",["一二","布布"][a[1]]+"抓到了"+chick+"挂件。","你把它递过来的时候，我可开心了。" if a[2] else "我从侧面看，爪子刚好抱住了它。","下次换我帮你抓，好不好？"]
+		"karaoke":
+			var title:String = preload("res://scripts/morning/nightlife/song.gd").TITLE[a[0]]
+			return ["今晚谁是麦霸？",["一二","布布"][a[1]]+"先唱了《"+title+"》，合唱得了 %d 分。"%a[2],"你的那句，我在回家路上还哼着呢。","下次换我来点歌，好不好？"]
+		"bbq":
+			return ["河滩的串灯","我们分了 %d 串烧烤，点了 %d 份卤鸭脚。"%[a[0],a[1]],"一二喝了一小杯，散步吹吹风吧。" if a[2] else "晚风里有孜然的香味。","下回也叫上朋友吧。"]
+		"ski":
+			var trail:String = ["小熊练习场","雪松森林道","白杉峰挑战赛"][a[0]]
+			var who:String = ["一二","布布"][a[1]]
+			return ["白杉雪山滑雪记",trail+"，"+who+("带我们一起滑下了山。" if not a[2] else "拿到了第 %d 名！"%a[2]),
+				"雪板在身后画了两条长长的线。","下次换我在前面带路吧。"]
+		"worldtrip":
+			var i:int = a[0]
+			return [["白杉雪山的风","一池暖意","海豚追着船跑","寄自风铃城"][i],
+				["在山顶插了一面"+("蓝" if a[1] else "红")+"色小旗。","一起泡了"+("花瓣汤" if a[1] else "柚子汤")+"。","在星潮号的"+("右舷" if a[1] else "左舷")+"发现了海豚。","从蓝钟国寄了张明信片给"+("布布" if a[1] else "一二")+"。"][i],
+				["坐在缆车里，松树都变成了小雪糕。","雪花落在毛巾上，都舍不得抖掉。","你指给我看的那一只，又跳起来了！","风车转了一圈又一圈，邮筒吞下了我们的悄悄话。"][i],"地图上还有哪儿想一起去？"]
+		"dreams":
+			var artist:String = ["一二","布布"][a[0]]
+			var work:String = ["邀请函","海报","绘本"][a[1]]
+			return [["练习本的第一页","交稿日","双熊印社开张","小小明信片","折页里的小镇"][a[2]],
+				[artist+"刚做完一张"+work+"习作。",artist+"交出了今天的"+work+"。","今天，我们有了自己的印社。","把小镇印在明信片上，卖出了第一张。","今天的画册摊开来，有整整一条街。"][a[2]],
+				["互相当读者，连练习也很开心。","收下稿费，一起去买两支新铅笔吧。","看，一二和我的名字都在招牌上。","我在背面留了写信的地方。","折好最后一页，收摊回家！"][a[2]],"下次想一起做什么？"]
+		"villa":
+			var address:String = preload("res://scripts/morning/villa/deed.gd").NAMES[a[0]]
+			var event:int = a[1]
+			return [["搬进新家啦","院子里的第一朵花","暖厅里的可可","楼上的故事","我家的合影"][event],
+				["今天和布布搬进了"+address+"。","给院子里的花浇了水。","我们在一楼煮了两杯热可可。","和布布在楼上读了半本书。","又给"+address+"添了一张照片。"][event],
+				["一二搬纸箱，我来保管两把钥匙。","明天换我照顾这片小花圃。","杯子里藏了两颗棉花糖。","把书签留在这里，下回接着读。","这一次，背景是我们自己的家。"][event],"还记得拿到钥匙的那天吗？"]
+		"party":
+			const Record = preload("res://scripts/morning/party/keepsake.gd")
+			const Names = preload("res://scripts/morning/neighbors/book.gd").NAMES
+			var guests := PackedStringArray()
+			for i in 3:
+				if a[0] & (1<<i): guests.append(Names[i])
+			var who:String = Names[a[1]/9]
+			return ["街坊来家里做客","和"+"、".join(guests)+"一起吃了"+Record.MENU[a[1]/3%3]+"。","我和一二把"+Record.GIFTS[a[1]%3]+"送给了"+who+"。","下次让谁来做客呢？"]
+		"season":
+			return [
+				["春天的花束","我们各挑一朵，最后一朵一起选。","一二把最好看的那朵留在了中间。","明年还要一起等花开。"],
+				["夏夜的小灯","我们跟着萤火，把灯一盏盏点亮。","最后那只，绕着一二的耳朵飞了好久。","还记得湖畔的萤火吗？"],
+				["秋天的果篮","一二数到三，我就把苹果摇下来。","我们接了满满一篮的秋天。","下回做苹果派吧。"],
+				["雪地里的新朋友","我们给雪熊围上了围巾。","两只熊出门，合照里却有三只。","下雪时，再去看看它吧。"]
+			][a[0]]
 		"camp":
 			if a[0]==2: return ["湖上的第一缕光","从帐篷里醒来，太阳刚好爬过山头。","我悄悄数了三下，才舍得叫醒你。","明年还来这里吧。"]
 			return ["今晚住在星空下","我们分了最后一串"+("玉米" if a[1] else "彩椒")+"，一起等到流星。","你说想再去旅行，我已经开始挑路线了。" if a[0]==0 else "你说想常常这样，一起坐到火光变小。","上回许的愿，还记得吗？"]
@@ -102,6 +152,8 @@ func choose(c,d:int,index:=0) -> void:
 	kind = "" if kinds.is_empty() else kinds[posmod(index,kinds.size())]
 	data = entries.get(kind,[])
 	words = story(kind,data)
+	if kind=="party" and preload("res://scripts/morning/party/keepsake.gd").birthday(day)==data[1]/9:
+		words[0] = preload("res://scripts/morning/neighbors/book.gd").NAMES[data[1]/9]+"的生日会"
 	photo = picture(c,kind,data)
 	link_day = 0
 	if j.links.get(day,{}).get("kind")==kind:
@@ -116,7 +168,7 @@ func choose(c,d:int,index:=0) -> void:
 	c.buttons.clear()
 
 static func picture(c,k:String,a:Array) -> ImageTexture:
-	if k not in ["mall","river","cafe"] and not (k=="pet" and a.size()==4) and not (k=="farm" and a.size()==2) and not (k in ["drive","camp"] and a.size()==3): return null
+	if k not in ["mall","river","cafe"] and not (k in ["pet","ski","karaoke","bbq","claw","swim"] and a.size()==4) and not (k=="farm" and a.size()==2) and not (k in ["drive","camp","season","party","villa","worldtrip"] and a.size()==3): return null
 	if a[-1]=="" or c.album=="": return null
 	if c.memories.directory!=c.album: c.memories.restore(c.album)
 	return c.memories._load_photo(a[-1],false)

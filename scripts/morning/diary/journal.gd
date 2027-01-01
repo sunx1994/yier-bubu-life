@@ -7,7 +7,7 @@ const Box = preload("res://scripts/morning/lunch/box.gd")
 const Toys = preload("res://scripts/mall_crane.gd")
 const Menu = preload("res://scripts/shop_catalog.gd")
 const Films = preload("res://scripts/cinema_show.gd")
-const ORDER := ["bento","rain","soup","care","film","mall","gift","cafe","river","bridge","breakfast","dinner","hug","bed","nest","free_day","pet","farm","drive","camp"]
+const ORDER := ["bento","rain","soup","care","film","mall","gift","cafe","river","bridge","breakfast","dinner","hug","bed","nest","free_day","pet","farm","drive","camp","season","party","villa","dreams","worldtrip","ski","karaoke","bbq","claw","swim"]
 const STAGES := ["刚开始合写","有了小默契","心照不宣","最好的搭档"]
 const WISH := {"breakfast":"一起吃早饭","hug":"给你一个拥抱"}
 const ARCHIVE := 104
@@ -25,10 +25,33 @@ static func filename(name,prefix:String,d:int) -> String:
 	return ""
 
 static func valid(kind,data,d:int) -> bool:
-	if not data is Array or data.size()>(4 if kind=="pet" else 3): return false
+	if not data is Array or data.size()>(4 if kind in ["pet","ski","karaoke","bbq","claw","swim"] else 3): return false
 	for v in data:
 		if not (v is bool or v is int or v is String): return false
 	match kind:
+		"karaoke","bbq","claw","swim":
+			if data.size() not in [3,4]: return false
+			for i in 3:
+				if not data[i] is int or data[i]<0: return false
+			if kind=="karaoke" and (data[0]>1 or data[1]>1 or data[2]>100): return false
+			if kind=="claw" and (data[0]>2 or data[1]>1 or data[2]>1): return false
+			if kind=="bbq" and (data[0]>3 or data[1]>288 or data[2]>1): return false
+			if kind=="swim" and (data[0]>1 or data[1]>2 or data[2]>600000): return false
+			return data.size()==3 or (data[3]!="" and filename(data[3],kind,d)==data[3])
+		"ski":
+			if data.size() not in [3,4] or not data[0] is int or data[0] not in range(3) or not data[1] is int or data[1] not in [0,1] or not data[2] is int or data[2] not in range(4): return false
+			return data.size()==3 or (data[3]!="" and filename(data[3],"ski",d)==data[3])
+		"worldtrip":
+			if data.size() not in [2,3] or not data[0] is int or data[0] not in range(4) or not data[1] is int or data[1] not in [0,1]: return false
+			return data.size()==2 or (data[2]!="" and filename(data[2],["alpine","onsen","liner","abroad"][data[0]],d)==data[2])
+		"dreams":
+			return data.size()==3 and data[0] is int and data[0] in [0,1] and data[1] is int and data[1] in range(3) and data[2] is int and data[2] in range(5)
+		"villa":
+			return data.size() in [2,3] and data[0] is int and data[0] in [0,1] and data[1] is int and data[1] in range(5) and (data.size()==2 or (data[2]!="" and filename(data[2],"villa",d)==data[2]))
+		"party":
+			return data.size() in [2,3] and preload("res://scripts/morning/party/keepsake.gd").valid(data[0],data[1],d) and (data.size()==2 or (data[2]!="" and filename(data[2],"party",d)==data[2]))
+		"season":
+			return data.size() in [2,3] and data[0] is int and data[0]==((d-1)%28)/7 and data[1] is bool and data[1]==(d%7 in [6,0]) and (data.size()==2 or (data[2]!="" and filename(data[2],"season",d)==data[2]))
 		"camp":
 			return data.size() in [2,3] and data[0] is int and data[0] in [0,1,2] and data[1] is bool and (data.size()==2 or (data[2]!="" and filename(data[2],"camp",d)==data[2]))
 		"drive":
