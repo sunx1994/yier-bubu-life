@@ -1,0 +1,12 @@
+AH 攒钱买我们的新家 · Godot 4.8 stable
+隔离双熊档与相册。以下按各无窗口脚本最后一次结果统计，合计 979 项，0 失败。
+Godot --headless --path . -s res://tests/<名称>.gd
+morning_villa 74，morning_party 121，morning_party_wrap 89，后者另起进程读回自动档 4。
+morning_checkpoint 64，morning_day 39，morning_day_edges 32，morning_night 55，morning_together 60。
+morning_seasons 109，morning_nest 69，morning_terrace 62，morning_moving 63，morning_diary 36，morning 44，launcher 58。
+两套房分别验证签约、暂停、重新进入未搬入的档、入住、原家具数据和跨天租约。夜间用布布当天配送收入补房款，核对未完成搬家和旧档校验。
+
+Godot --path . --windowed --resolution 1280x720 --audio-driver Dummy --fixed-fps 24 --disable-render-loop -s res://tests/morning_villa_play.gd -- <新临时目录> movie force
+1120x630 改用另一新临时目录及 check force。两种尺寸触发同一组实机输入，最终两轮均为 0 失败。复查并修复庭院按钮与选择页热区重叠、纸箱遮脸、楼梯口花盆与行走路线冲突。
+演示为 1280×720，24 fps，1284 帧，53.50 秒，无音轨。测试时钟还包含停止录制后退出看房的 8 帧。
+仅测试脚本赋予起始余额 220/36。先看 360 币的松风别院并触发不足提示，换 240 币的杏桃小筑。先存 20，确认付款时一二付 200、布布付 20，余 0/16。07:50 → 08:50 搬入，步行、拍照、浇花、煮可可、上楼、共读后 09:35。返回 2D，F2 保存、F3 读回，J 回看有合影的乔迁日记，F10 重返已购庭院。
