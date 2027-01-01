@@ -3,6 +3,14 @@ extends "res://scripts/phone_view.gd"
 
 func home(c) -> void:
 	super.home(c)
+	if c.has_method("open_studio") and c.life.place in ["home","night"]:
+		for i in 2:
+			var tile := Rect2(439+114*i,303,109,46)
+			var active:bool = c.hit(tile,"phone_album" if i==0 else "phone_studio")
+			c.box(tile,16,Color("ffda90") if active else PAPER,Color("c89b6c"),2,3)
+			c.text_at("双熊相册" if i==0 else "放映间",tile.get_center()-Vector2(13,0),16)
+			keycap(c,tile.get_center()+Vector2(36,0),str(3 if i==0 else 5))
+		return
 	var r := Rect2(451,305,211,43)
 	var hot:bool = c.hit(r,"phone_album")
 	c.box(r,21,Color("ffda90") if hot else PAPER,Color("c89b6c"),2,3)
@@ -11,12 +19,17 @@ func home(c) -> void:
 	keycap(c,Vector2(635,326),"3")
 
 func key(c,k:Key) -> void:
-	if page=="home" and k==KEY_3: command(c,"phone_album")
+	if page=="home" and k==KEY_5: command(c,"phone_studio")
+	elif page=="home" and k==KEY_3: command(c,"phone_album")
 	elif page=="album" and k in [KEY_LEFT,KEY_RIGHT]:
 		command(c,"album_prev" if k==KEY_LEFT else "album_next")
 	else: super.key(c,k)
 
 func command(c,id:String) -> void:
+	if page=="home" and id=="phone_studio" and c.has_method("open_studio") and c.life.place in ["home","night"]:
+		command(c,"phone_close")
+		c.open_studio()
+		return
 	if page=="home" and id in ["phone_album","frame_album"]:
 		navigate("album")
 		c.memories.browse(c.album,id=="frame_album")

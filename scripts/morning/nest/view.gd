@@ -1,4 +1,5 @@
 extends "res://scripts/morning/diary/view.gd"
+const ChickRack = preload("res://scripts/morning/hobbies/rack.gd")
 const Plan = preload("res://scripts/morning/moving/plan.gd")
 const Board = preload("res://scripts/morning/moving/board.gd")
 var positions := {}
@@ -85,6 +86,7 @@ func frame_hit(spot:String) -> Rect2:
 	return Rect2(frame_at(spot)-Vector2(56,22),Vector2(112,44))
 
 func entry(c) -> void:
+	if c.has_method("open_studio") and c.can_pet() and (c.life.souvenirs.has("studio") or c.life.souvenirs.has("pendants")): ChickRack.hit(c,self)
 	var r := Rect2(22,535,146,46)
 	c.box(r,23,Color("326f63") if c.hit(r,"nest_open") else PINE,STITCH,2,4)
 	c.icon("home",Vector2(48,558),.84)
@@ -99,6 +101,7 @@ func entry(c) -> void:
 			c.text_at("看双联相框",at-Vector2(0,47),16,c.CREAM)
 
 func mementos(c,night:bool,front:bool) -> void:
+	if not front and (c.life.souvenirs.has("studio") or c.life.souvenirs.has("pendants")): ChickRack.draw(c,night)
 	# In sofa close-ups there is no second foreground pass. Keep the shelf
 	# beneath its toy even when only the edge of the study is in the shot.
 	if not front and (c.evening.resting or c.life.panel in ["diary","friday","comfort"] or c.phase==c.Phase.PASS or (c.breakfast.sharing and c.animation in Meal.MEALS)):

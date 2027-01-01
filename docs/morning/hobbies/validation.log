@@ -1,0 +1,12 @@
+AM.1 · Godot 4.8 stable · macOS OpenGL Compatibility
+morning_hobbies 28 项通过。模拟旧档、免费围观、心愿、长按与暂停、免费和付费中断重启、余额不足、写入失败回滚、重复支付、赠品保护、两种换款、陈列、灯光、损坏字段。
+独立进程读取录像的手动档和自动档 6 项通过。检查已开盒、陈列、心愿、赠礼和待拆状态。
+9 组回归通过。morning_lunch 82、morning_rain 57、morning_memories 54、morning_nest 69、morning_checkpoint 64、morning_nightlife 35、morning 44、launcher 58、morning_terrace 62。
+1280×720 录制和 1120×630 最终快测均以启动器进入，脚本发按键、点击和拖动事件，失败数 0。两次均实点客厅陈列。1280 录制后优化了付费确认和交换按钮以防连点，免费领取路线不变。
+录像 980 帧，24 fps。H.264 和 AAC 完整解码通过。Dummy 声卡录制，用游戏 PCM 按操作帧混入摇盒、撕纸、拆出、赠送等提示音，未录系统音。非真人直播。
+测试使用私有临时路径。在项目根目录运行，每次录制用新的空文件夹。
+out=$(mktemp -d)
+godot --headless --path . -s res://tests/morning_hobbies.gd
+godot --path . --windowed --resolution 1280x720 --audio-driver Dummy --fixed-fps 24 --disable-render-loop -s res://tests/morning_hobbies_play.gd -- "$out" movie force
+godot --headless --path . -s res://tests/morning_hobbies.gd -- replay "$out"
+1120×630 复测换新目录，替换分辨率并把 movie 改为 quick。
