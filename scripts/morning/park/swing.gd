@@ -94,6 +94,7 @@ func controls(c) -> void:
 	c.box(Rect2(26,20,252,53),26,Color("163e42f2"),c.CREAM,2,3)
 	c.icon("heart",Vector2(58,46),.83)
 	c.text_at("滨河公园  ·  双人秋千",Vector2(166,46),19,c.CREAM)
+	if c.has_method("enter_swim"): c.cta(Rect2(352,22,190,46),"去游泳","swim_open","",true,18)
 	c.cta(Rect2(560,22,162,46),"去划船","lake_open","L",true,18)
 	c.cta(Rect2(737,22,187,46),"去玩风筝","meadow_open","T",true,18)
 	c.cta(Rect2(939,22,137,46),"近景" if wide else "远景","swing_view","V",true,18)
