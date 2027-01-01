@@ -1,0 +1,9 @@
+AK 白杉雪山滑雪记 · Godot 4.8 stable · 独立临时双熊档和相册
+Godot --headless --path . -s res://tests/morning_ski.gd
+39 项通过。含无 ski 字段的双熊档、读档入口、24/60/120 Hz 一致性、森林避障、刹车、摔倒恢复、暂停、换熊、跳台、半途退出、双人分道成绩、日记、存档及异常字段回退。无真实玩家存档参与。
+回归通过：morning_worldtrip 63、morning_worldtrip_wrap 103 及子进程 5、morning_checkpoint 64、morning_diary 36、morning_memories 54、morning 44、launcher 58。开发期间另跑 morning_dreams 65、morning_motor 72、morning_plans 129、morning_seasons 109，均通过。
+Godot --path . --windowed --resolution 1280x720 --audio-driver Dummy --fixed-fps 24 --disable-render-loop -s res://tests/morning_ski_play.gd -- <新临时目录> movie force
+1120×630 初测通过，后修复雪面、角色节点释放、旗门遮挡及跟滑。最终 1280×720 通过，退出无错误或警告。使用真实场景和脚本键鼠输入，录像从双熊坐缆车开始。小熊练习场换熊、正面合影，雪松森林道跳台，白杉峰布布竞速第 1 名（20.16 秒），回山顶插旗，街道 F2 和 F3。街道 07:50 到 09:40，50 币到 42 币。
+Godot --headless --path . -s res://tests/morning_ski.gd -- replay <上述临时目录>
+独立进程重读录像的手动档、自动档、两条日记、雪友和相册共 11 项通过。
+ski.mp4 无声实机，1280×720，H.264，24 fps，1785 帧，74.38 秒，全片解码通过。只保留四张精选图。
