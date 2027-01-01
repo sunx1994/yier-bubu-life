@@ -1,0 +1,21 @@
+AL.1 / AL.2   Godot 4.8 stable · macOS · OpenGL Compatibility
+测试使用临时双熊档和相册。没有使用玩家存档。
+
+morning_nightlife     35 / 35   旧档、工作日会合、邀请、换唱、长按、暂停、火候、分餐、重复点单、夜归、写盘失败和重试
+morning_nightlife replay  11 / 11   独立进程重新读取实机手动档和自动档，核对日记、饮酒限制、两张合影
+回归全部通过
+morning_ski 39 · morning_checkpoint 64 · morning_party 121 · morning_camp 45
+morning_memories 54 · morning_worldtrip 63 · morning 44 · launcher 58
+morning_diary 36 · morning_motor 72 · morning_transit 57 · morning_plans 129
+
+1280×720 录制和 1120×630 小窗口全程按键与点击回放均为 0 失败。
+周六同行，邀请三位街坊，第一首得 100 分、18 连击。拍照后转河滩，三串翻面分餐，卤鸭脚两份、毛豆、凉茶和白酒各一份，再合影，街道 F2、F3。
+50 - 6 - 9 - 4×2 - 2 - 2 - 5 = 18 币。07:50 首次消费快进至 18:00，25 + 30 + 5×5 分钟后为 19:20。
+成片 1482 帧 / 24 fps = 61.75 秒。H.264 + AAC 完整解码通过。录制用 Dummy 声卡，游戏原创 PCM 和提示音按操作帧混录。真实设备延迟、低帧率与最终建模由 Cursor 补测。
+
+复跑示例，在项目根目录执行，每次使用新的输出目录
+out=$(mktemp -d)
+godot --headless --path . -s res://tests/morning_nightlife.gd
+godot --path . --windowed --resolution 1280x720 --audio-driver Dummy --fixed-fps 24 --disable-render-loop -s res://tests/morning_nightlife_play.gd -- "$out" movie force
+godot --headless --path . -s res://tests/morning_nightlife.gd -- replay "$out"
+小窗口复测另建空目录，替换分辨率为 1120x630，省略 movie 保留 force。
