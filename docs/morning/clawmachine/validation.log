@@ -1,0 +1,11 @@
+AM.2 · Godot 4.8 stable · macOS OpenGL Compatibility
+AM.1 精修快速核查。复跑 morning_hobbies_wrap 无窗口 70 项通过，抽看精修录像。本轮未单独复跑 AM.1 两组有窗口补测。
+morning_clawmachine 无窗口 35 项通过。24/60/120 fps 三款居中、偏抓推移、滑脱入洞与落空、暂停、换手、心愿、发奖、写入失败重试、旧档、商场恢复、重复领取保护、次日解锁和配对。
+独立新进程载入最终录像临时自动档，7 项通过。验证挂件、赠送、回家、合影文件、相册图与地名、日记照片。
+回归通过。morning_hobbies 28、morning_saturday 80、morning_checkpoint 64、morning_diary 36、morning_memories 54、morning_nest 69、morning 44、launcher 58。
+1120×630 初测与 1280×720 终测均通过实际启动器、键鼠输入走到回家陈列。初测发现挂件册退出时有一个节点未释放，已修复。终测含更新后的镜头、底栏与指路，退出未再报泄漏。
+录像用独立临时存档和相册，周六入口开始，省略洗漱与往返路段。1010 帧，24 fps，游戏内 PCM 提示音按输入和抓取事件混入，H.264 + AAC 完整解码通过。
+复测命令中的 OUT 使用全新的临时目录。GODOT 为本机可执行文件。
+"$GODOT" --headless --path . -s res://tests/morning_clawmachine.gd
+"$GODOT" --path . --windowed --resolution 1280x720 --audio-driver Dummy --fixed-fps 24 --disable-render-loop -s res://tests/morning_clawmachine_play.gd -- "$OUT" movie force
+"$GODOT" --headless --path . -s res://tests/morning_clawmachine.gd -- replay "$OUT"
