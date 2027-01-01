@@ -14,7 +14,7 @@ func run() -> void:
 	var s = c.swing
 	check(s!=null and c.life.panel=="swing","opened from the street")
 	if s:
-		check(s.grove.weather==2 and s.grove.petals.instance_count>100,"Saturday shower")
+		check(s.grove.weather==0 and s.grove.petals.instance_count>0,"spring Saturday petals")
 		check(s.actors.size()==2 and s.grove.seat.get_parent()==s.grove.hinge,"shared bench")
 		key(c,KEY_H)
 		key(c,KEY_E)
@@ -50,7 +50,15 @@ func run() -> void:
 		check(c.can_swing() and not c.swing,"immediate return")
 		c.life.day = 7
 		key(c,KEY_G)
-		check(c.swing!=null and c.swing.grove.weather==3,"Sunday snow")
+		check(c.swing!=null and c.swing.grove.weather==0,"spring Sunday stays in spring")
+		key(c,KEY_K)
+		c.life.day = 23
+		key(c,KEY_G)
+		check(c.swing!=null and c.swing.grove.weather==2 and c.swing.grove.petals.instance_count>100,"Tuesday shower in winter")
+		key(c,KEY_K)
+		c.life.day = 28
+		key(c,KEY_G)
+		check(c.swing!=null and c.swing.grove.weather==3,"winter Sunday snow")
 		key(c,KEY_K)
 	c.free()
 	print("PARK ",checks," checks, ",failures," failures.")

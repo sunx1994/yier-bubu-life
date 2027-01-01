@@ -1,4 +1,6 @@
 extends SubViewport
+const SeasonClock = preload("res://scripts/morning/seasons/calendar.gd")
+const Bank = preload("res://scripts/morning/park/bank.gd")
 const Actor = preload("res://scripts/bear3d_lab/actor.gd")
 const Tailor = preload("res://scripts/morning/closet/tailor.gd")
 const RideStage = preload("res://scripts/morning/ride/stage.gd")
@@ -21,7 +23,8 @@ func setup(l,landscape:Node3D,platform:Node3D) -> void:
 	msaa_3d = Viewport.MSAA_4X
 	render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	add_child(landscape)
-	landscape.weather = posmod(l.day,4)
+	landscape.weather = SeasonClock.sky(l)
+	if landscape is Bank: landscape.time_of_year = SeasonClock.season(l.day)
 	landscape.build(l.minutes>=990)
 	for i in 2:
 		var a := Actor.new("yier" if i==0 else "bubu")

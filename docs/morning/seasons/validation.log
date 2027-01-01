@@ -1,0 +1,13 @@
+AF 松果镇的春夏秋冬 · Godot 4.8 stable
+无窗口命令 Godot --headless --path . -s res://tests/<脚本名>.gd
+以下 17 组各自最后一次运行通过，共 1081 项。AE.1 / AE.2 复核含 Cursor 补测 199 项和原专项 60 项。
+morning_seasons 109, morning_together_wrap 199, morning_together 60, morning_checkpoint 64
+morning_rain 57, morning_diary 36, morning_park 16, morning_meadow 29, morning_lake 53
+morning_neighbors 63, morning_transit 57, morning_rail 49, morning_farm 70, morning_motor 72
+morning_camp 45, morning 44, launcher 58
+旧公园测试原来要求第一周周六下雨、周日下雪，更新为春季晴天和花瓣，另测冬季周二下雨、周日下雪。
+旧档测试使用不含节日字段的隔离档，四次活动分别读回，日记和印章保留。未读取玩家档。
+
+实机命令 Godot --path . --windowed --resolution 1280x720 --audio-driver Dummy --fixed-fps 24 --disable-render-loop -s res://tests/morning_seasons_play.gd -- OUT movie force
+从启动器进入双熊版，周六同行出门。四段之间设置第 6、13、20、27 天并清除当天活动标记，保留累计印章。实际点击日历、活动、近景、合影、返回，4 张相册照片写入临时目录，0 失败。无声 H.264，1216 帧，24 fps，完整解码 50.67 秒。
+首次有窗口退出时有 RefCounted 警告。改为抵达湖畔才加载 3D 场景，复跑 launcher 和 1120×630 有窗口四季流程（用 OUT check force），均 0 失败，无退出警告。1280×720 录像录于加载调整前。

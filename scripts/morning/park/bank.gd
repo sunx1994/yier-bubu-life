@@ -3,10 +3,11 @@ extends "res://scripts/morning/ride/riverside.gd"
 const Parts = preload("res://scripts/morning/ride/riverside.gd")
 var petals := MultiMesh.new()
 var weather := 0
+var time_of_year := 0
 
 func _landscape(river:MeshInstance3D) -> void:
 	river.position.y = -.38
-	_box(0,-.56,7,110,1.1,24,"95c976")
+	_box(0,-.56,7,110,1.1,24,["95c976","85c868","e0ad5a","ecf6ff"][time_of_year])
 	_box(0,-.4,-5.01,100,.72,.18,"c49a66")
 	_ground()
 	_horizon()
@@ -47,7 +48,7 @@ func _weather(offset:=Vector3.ZERO) -> void:
 	petal.multimesh = petals
 	petal.position = offset
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color("ffbbcf")
+	mat.albedo_color = Color(["ffbbcf","ffed80","fd8338","ffffff"][time_of_year])
 	if weather!=0:
 		var key:DirectionalLight3D = get_node("Key")
 		key.shadow_opacity = .28
@@ -73,6 +74,11 @@ func _bloom(x:float,z:float,s:float,pink:bool) -> void:
 		var h := 5.43-.175*i
 		var pos := Vector3(x+sin(t)*s*1.26,h*s,z+cos(t)*s)
 		var col:String = (["ffbcc7","ff9da9","ec7c94"] if pink else ["bedf72","86c664","52a672"])[i/3]
+		if time_of_year==1: col = ["a2d55c","72bd5f","429565"][i/3]
+		if time_of_year==2: col = ["ffc844","ff9137","dd5022"][i/3]
+		if time_of_year==3:
+			col = "559182"
+			_part(1,pos+Vector3.UP*.78*s,Vector3(2.97,1.64,2.58)*s,"f5fbff")
 		_part(1,pos,Vector3(2.93,2.71,2.56)*s,col)
 	for side in [-1.,1.]:
 		_part(0,Vector3(x+side*.53*s,3.*s,z),Vector3(.26,2.,.28)*s,"9b6342",side*.62)

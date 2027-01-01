@@ -29,7 +29,7 @@ func district(p:Vector2) -> String:
 
 func toolbar(c) -> void:
 	var l=c.life
-	var sky_name:String=["晴天","多云","小雨","小雪"][posmod(l.day,4)]
+	var sky_name:String=["晴天","多云","小雨","小雪"][c.sky_kind()]
 	if c.timer>0 or l.panel!="" or c.paused: return
 	var r:=Rect2(299,24,652,56)
 	c.box(r,26,DEEP,Color("fff0c6"),1,4)

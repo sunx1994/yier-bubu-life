@@ -277,8 +277,11 @@ func draw_pet(at: Vector2, kind: int, phase: float) -> void:
 		stroke([p + Vector2(-10, -10), p + Vector2(-16, -8), p + Vector2(-12, -4)], fur, 2.4)
 	disk(p + Vector2(11, -16), 1.3, INK, INK, 1)
 
+func sky_kind() -> int:
+	return posmod(life.day,4)
+
 func paint_sky() -> void:
-	var kind := posmod(life.day, 4)
+	var kind := sky_kind()
 	if kind == 0:
 		return
 	if kind == 1:

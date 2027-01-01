@@ -3,12 +3,12 @@ extends "res://scripts/morning/park/bank.gd"
 var rotor := Node3D.new()
 
 func _ground() -> void:
-	_part(1,Vector3(0,-.088,0),Vector3(17,.2,9.6),"aad677")
+	_part(1,Vector3(0,-.088,0),Vector3(17,.2,9.6),["aad677","96c953","e7b862","e6f3ff"][time_of_year])
 	for i in 96:
 		var x := fmod(i*4.83,14.)-7.
 		var z := fmod(i*3.43,8.)-4.
 		if absf(x)<4. and absf(z)<1.: continue
-		_part(1,Vector3(x,.013,z),Vector3(.16,.016,.084),"d8e98c" if i%2 else "88bc63")
+		_part(1,Vector3(x,.013,z),Vector3(.16,.016,.084),["d8e98c" if i%2 else "88bc63","afe072","ffda77","fbffff"][time_of_year])
 
 func _furniture() -> void:
 	for side in [-1.,1.]:

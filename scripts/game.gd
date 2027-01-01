@@ -519,7 +519,7 @@ func interact(id: String) -> void:
 		vertical = 0
 		var weather := ["阳光正好，去公园坐坐吧。", "今天风好舒服。", "雨天路滑，慢点走。", "下雪了，记得戴围巾。"]
 		var hello:="下班啦？明天见！" if life.flags.has("off") else "早呀，今天也加油！"
-		var lines := ["松果广场往北街东边走。","周末去商场集章吧！" if life.weekend() else hello,weather[life.day%4]]
+		var lines := ["松果广场往北街东边走。","周末去商场集章吧！" if life.weekend() else hello,weather[sky_kind()]]
 		life.greet_note = lines[int(npc.kind)]
 		if int(npc.pet) == 0: life.greet_note = "它一见你就摇尾巴！"
 		if int(npc.pet) == 1: life.greet_note = "小白今天也在等你呢。"
