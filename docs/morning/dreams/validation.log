@@ -1,0 +1,11 @@
+AI 每个人都有自己的梦想 · Godot 4.8 stable · 双熊独立临时档
+无窗口 11 组，共 1448 项通过。Godot --headless --path . -s res://tests/<名称>.gd
+morning_dreams 65，morning_villa 74，morning_office 53，morning_plans 129，morning_checkpoint 64，morning_day 39，morning_diary 36，morning_roastery 733，morning_closet 153，morning 44，launcher 58。
+当前工作树未找到 tests/morning_villa_wrap.gd 或 docs/morning/villa/wrap/验收记录.md，未计入 Cursor 补测。
+AH 复核修正同名 can_tour 遮蔽办公室入口，住宅独立使用 can_view_villa。办公室 V、Q 与住宅 F10 和工坊 F11 分开。
+另用 AH 录像的旧手动档副本做两次独立启动，6 + 7 项通过。09:35 的已入住存档打开后练习 20 分钟，重启读取 09:55 的自动档，已练习标记、房产、花圃和两钱包均正确，旧手动档未被覆盖。
+
+Godot --path . --windowed --resolution 1280x720 --audio-driver Dummy --fixed-fps 24 --disable-render-loop -s res://tests/morning_dreams_play.gd -- <新临时目录> movie force
+1120x630 用另一新临时目录与 check force。两种窗口最终实点均为 0 失败。只重定向存档与相册，使用默认开局，未预置钱、日期、技能或订单。
+07:50 一二改选插画师、练习、交稿赚 19 币。换布布做撰稿人，交稿赚 19 币。一二出资 24 币。明信片 6 份 × 5 币，印刷费 6 币，利润 24 币各得 12 币。11:00 余额 57 和 31，技能点 4 和 3，F2/F3 存读、一页日记、重进工坊。
+视频 1280×720 H.264，24 fps，1415 帧，58.96 秒，无音轨。测试时钟的最后 8 帧用于退出工坊。
