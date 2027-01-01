@@ -1,0 +1,11 @@
+AG 街坊来家里做客 · Godot 4.8 stable · 独立临时档与相册
+无窗口 Godot --headless --path . -s res://tests/<名称>.gd
+morning_party 121，普通日和三个生日、账单、暂停、临时取消、跨天、旧档、损坏记录、同事来访和经典版。
+morning_seasons 109，morning_seasons_wrap 274，另起进程读回旧档 2。
+morning_neighbors 63，morning_diary 36，morning_checkpoint 64，morning_together 60。
+morning_camp 45，morning 44，morning_roastery 733，launcher 58。
+以上按各脚本最终结果统计，共 1609 项，0 失败。AF 两种窗口的 670 项分别见 seasons/wrap/验收记录.md，未计入。
+有窗口 Godot --path . --windowed --resolution 1280x720 --audio-driver Dummy --fixed-fps 24 --disable-render-loop -s res://tests/morning_party_play.gd -- <新的临时目录> movie force
+通过选择页进入双熊版，使用游戏自带的周六入口。洗漱后 F9，三位来客，暖心火锅，花束，吹蜡烛，合影，轮流聊天，送客，F2 保存，F3 读回，J 读生日会照片。07:50 → 08:35，50 → 38 币。
+1280×720 连续 846 帧，24 fps，35.25 秒，无声，0 失败。
+1120×630 换用新临时目录及 check force，先点击入口，改邀阿橘和麦吉、选意面、Tab 换人，举杯前退出不计费，再办生日会。1125 帧，0 失败。

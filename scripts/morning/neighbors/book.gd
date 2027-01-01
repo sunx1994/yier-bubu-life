@@ -55,6 +55,8 @@ func save_visit(i:int,taste:=-1) -> void:
 	life.souvenirs.neighbors = data
 
 func greeting(i:int) -> String:
+	var visit := preload("res://scripts/morning/party/keepsake.gd").recall(life,i)
+	if visit!="" and entry(i).last<=life.souvenirs.house_guests[i].day: return visit
 	var e := entry(i)
 	if e.taste>=0:
 		if e.last==life.day: return "又见面啦！你说的「%s」，我记着呢。"%LIKES[i][e.taste]
