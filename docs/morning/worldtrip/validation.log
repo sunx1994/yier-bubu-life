@@ -1,0 +1,11 @@
+AJ 世界这么大 · Godot 4.8 stable · 仅使用独立临时双熊档和相册
+AI 复核，重跑 morning_dreams 65 项、morning_dreams_wrap 115 项，子进程重启读档另 16 项，全部通过。未重复计算 AI 的有窗口补测。
+AJ 及相邻回归 14 组共 1128 项通过。Godot --headless --path . -s res://tests/<名称>.gd
+morning_worldtrip 74（含实机文件复读 11），morning_flight 134，morning_rail 49，morning_hotel 126，morning_islet 109，morning_transit 57，morning_diary 36，morning_checkpoint 64，morning_seasons 109，morning_villa 74，morning_dreams 65，morning_plans 129，morning 44，launcher 58。
+包含无旅行字段的双熊档、已购票未到站退出重读、手动档隔离、暂停、余额不足、跨午夜、重复奖励、周一请假首站海外、回家只读、经典版 F12。
+实机输入命令
+Godot --path . --windowed --resolution 1280x720 --audio-driver Dummy --fixed-fps 24 --disable-render-loop -s res://tests/morning_worldtrip_play.gd -- <新临时目录> movie force
+重启核对命令
+Godot --headless --path . -s res://tests/morning_worldtrip.gd -- <上述临时目录>
+1120×630 首轮发现街道入口位置冲突，改为右下角后重跑通过。后续调整了毛巾位置、码头和镜头，最终 1280×720 从选择页周六同行到四枚印章，实点、四张合影、F2、F3、F12 回看均通过。07:50 到 17:00，50 币到 6 币。两次实机的手动档、自动档、日记和四张相册图均经独立进程读取。
+worldtrip.mp4 无声连续实机，1280×720，H.264，24 fps，1461 帧，60.88 秒，ffmpeg -xerror 全片解码通过。临时帧不入仓。
